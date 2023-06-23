@@ -109,6 +109,7 @@
         "$username"
         "$hostname"
         "$directory"
+        "$nix_shell"
         "$git_branch"
         "$git_status"
         "$package"
