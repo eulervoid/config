@@ -30,7 +30,7 @@ require('lazy').setup({
   'tpope/vim-sleuth',
 
   -- Useful plugin to show you pending keybinds.
-  { 'folke/which-key.nvim',    lazy = true },
+  { 'folke/which-key.nvim',    opts = { window = { border = "single" } } },
 
   -- Adds git releated signs to the gutter
   { 'lewis6991/gitsigns.nvim', opts = {} },
