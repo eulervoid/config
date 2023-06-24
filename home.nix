@@ -1,8 +1,15 @@
-{ lib, config, pkgs, ... }:
-
+{ lib, config, pkgs, username, ... }:
+let
+  inherit (pkgs) stdenv;
+in
 {
-  home.username = "josh";
-  home.homeDirectory = "/Users/josh";
+  home.username = "${username}";
+  home.homeDirectory = (
+    if stdenv.isDarwin then
+      "/Users/${username}"
+    else
+      "/home/${username}"
+  );
 
   # Check release notes before updating 
   home.stateVersion = "23.05";

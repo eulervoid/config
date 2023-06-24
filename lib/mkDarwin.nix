@@ -24,7 +24,7 @@ darwin.lib.darwinSystem {
       home-manager.useUserPackages = true;
       home-manager.users.${username} = homeConfiguration;
     }
-    
+
     # Set minimal configuration
     {
       nix.settings.experimental-features = [ "nix-command" "flakes" ];
