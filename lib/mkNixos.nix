@@ -1,27 +1,36 @@
-hostname: { nixpkgs, home-manager, system, user, overlays }:
-
-nixpkgs.lib.nixosSystem rec {
+hostname: { 
+  nixpkgs, 
+  home-manager, 
+  system, 
+  username,
+  homeModules,
+  systemModules,
+  overlays 
+}:
+let
+  homeConfiguration = nixpkgs.lib.mkMerge homeModules;
+in
+nixpkgs.lib.nixosSystem {
   inherit system;
 
   modules = [
     # Apply our overlays
     { nixpkgs.overlays = overlays; }
 
-    # ../nixos/hardware/${hostname}.nix
-    ../nixos/configuration.nix
-    
+    # Setup home-manager with input modules
     home-manager.nixosModules.home-manager {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
-      home-manager.users.${user} = import ./home.nix;
+      home-manager.users.${username} = homeConfiguration;
     }
 
-    # expose some extra arguments for modules
+    # Set minimal configuration
     {
-      config._module.args = {
-        currentHostname = hostname;
-        currentSystem = system;
-      };
+      nix.settings.experimental-features = [ "nix-command" "flakes" ];
     }
-  ];
+  ] 
+  # Add additional system configuration modules
+  ++ systemModules;
+
+  specialArgs = { inherit username; };
 }

@@ -23,9 +23,10 @@
     in {
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
         inherit nixpkgs home-manager darwin overlays;
-        system = "x86_64-darwin";
-        user   = "josh";
-        homeModules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
+        system        = "x86_64-darwin";
+        username      = "josh";
+        homeModules   = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
+        systemModules = [];
       };
     };
 }
