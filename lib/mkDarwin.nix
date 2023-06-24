@@ -10,6 +10,7 @@ darwin.lib.darwinSystem rec {
     { 
       users.users.${user} = {
         home = "/Users/${user}";
+        shell = nixpkgs.zsh;
       };
     }
 

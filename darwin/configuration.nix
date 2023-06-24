@@ -1,5 +1,8 @@
 { pkgs, lib, inputs, ...}:
 
 {
-  nix.useDaemon = true;
+  nix = {
+    useDaemon = true;
+    settings.experimental-features = [ "nix-command" "flakes" ];
+  };
 }
