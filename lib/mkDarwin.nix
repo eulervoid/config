@@ -23,6 +23,7 @@ darwin.lib.darwinSystem {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.users.${username} = homeConfiguration;
+      home-manager.extraSpecialArgs = { inherit username; };
     }
 
     # Set minimal configuration

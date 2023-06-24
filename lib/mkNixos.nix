@@ -22,6 +22,7 @@ nixpkgs.lib.nixosSystem {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.users.${username} = homeConfiguration;
+      home-manager.extraSpecialArgs = { inherit username; };
     }
 
     # Set minimal configuration
