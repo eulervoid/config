@@ -1,5 +1,5 @@
 {
-  description = "Home Manager Config (eulervoid)";
+  description = "eulervoid systems config";
 
   inputs = {
     # Specify the sources of nixpkgs, nix-darwin and home-manager
@@ -19,14 +19,28 @@
     let
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
-      overlays = [];
-    in {
+      overlays = [ ];
+    in
+    {
+      formatter = {
+        x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixpkgs-fmt;
+        x86_64-darwin = nixpkgs.legacyPackages.x86_64-darwin.nixpkgs-fmt;
+      };
+
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
         inherit nixpkgs home-manager darwin overlays;
-        system        = "x86_64-darwin";
-        username      = "josh";
-        homeModules   = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
-        systemModules = [];
+        system = "x86_64-darwin";
+        username = "josh";
+        homeModules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
+        systemModules = [ ./darwin/configuration.nix ];
+      };
+
+      nixosConfigurations.nixos = mkNixos "nixos" {
+        inherit nixpkgs home-manager overlays;
+        system = "x86_64-linux";
+        username = "eulervoid";
+        homeModules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
+        systemModules = [ ./linux/configuration.nix ];
       };
     };
 }

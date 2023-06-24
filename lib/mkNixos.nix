@@ -1,12 +1,11 @@
-hostname: { 
-  nixpkgs, 
-  home-manager, 
-  system, 
-  username,
-  homeModules,
-  systemModules,
-  overlays 
-}:
+hostname: { nixpkgs
+          , home-manager
+          , system
+          , username
+          , homeModules
+          , systemModules
+          , overlays
+          }:
 let
   homeConfiguration = nixpkgs.lib.mkMerge homeModules;
 in
@@ -18,7 +17,8 @@ nixpkgs.lib.nixosSystem {
     { nixpkgs.overlays = overlays; }
 
     # Setup home-manager with input modules
-    home-manager.nixosModules.home-manager {
+    home-manager.nixosModules.home-manager
+    {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.users.${username} = homeConfiguration;
@@ -28,7 +28,7 @@ nixpkgs.lib.nixosSystem {
     {
       nix.settings.experimental-features = [ "nix-command" "flakes" ];
     }
-  ] 
+  ]
   # Add additional system configuration modules
   ++ systemModules;
 

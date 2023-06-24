@@ -5,8 +5,8 @@
   home.homeDirectory = "/Users/josh";
 
   # Check release notes before updating 
-  home.stateVersion = "23.05"; 
-  
+  home.stateVersion = "23.05";
+
   home.packages = with pkgs; [
     bat
     jq
@@ -64,7 +64,7 @@
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
-  
+
   programs.zsh = {
     enable = true;
     enableAutosuggestions = true;
@@ -75,7 +75,7 @@
       extended = true;
     };
     historySubstringSearch.enable = true;
-    shellAliases = {};
+    shellAliases = { };
   };
 
   programs.direnv = {
@@ -89,7 +89,7 @@
     enable = true;
     enableZshIntegration = false;
   };
-  
+
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
