@@ -8,6 +8,9 @@
       ./hardware-configuration.nix
     ];
 
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+
   # Enable Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -42,6 +45,7 @@
 
   # Enable official NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.modesetting.enable = true;
   hardware.opengl = {
     enable = true;
     driSupport = true;
@@ -97,22 +101,24 @@
       _1password-gui
       telegram-desktop
     ];
+    shell = pkgs.zsh;
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  programs.zsh.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    zsh
     git
     neovim
     ffmpeg
     pciutils
     file
+    gnumake
+    gcc
     cudatoolkit
     xorg.xhost
+    adw-gtk3
   ];
 
   # Enable the OpenSSH daemon.

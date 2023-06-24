@@ -20,6 +20,12 @@
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
       overlays = [ ];
+      homeModules = [ 
+        ./home.nix 
+        ./modules/git.nix 
+        ./modules/nvim.nix 
+        ./modules/alacritty.nix
+      ];
     in
     {
       formatter = {
@@ -28,18 +34,16 @@
       };
 
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
-        inherit nixpkgs home-manager darwin overlays;
+        inherit nixpkgs home-manager darwin overlays homeModules;
         system = "x86_64-darwin";
         username = "josh";
-        homeModules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       nixosConfigurations.nixos = mkNixos "nixos" {
-        inherit nixpkgs home-manager overlays;
+        inherit nixpkgs home-manager overlays homeModules;
         system = "x86_64-linux";
         username = "eulervoid";
-        homeModules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
         systemModules = [ ./linux/configuration.nix ];
       };
     };

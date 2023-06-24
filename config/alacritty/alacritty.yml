@@ -6,18 +6,18 @@ window:
 
 font:
   normal:
-    family: JetBrainsMono Nerd Font
+    family: JetBrains Mono
     style: Regular
 
   bold:
-    family: JetBrainsMono Nerd Font
+    family: JetBrains Mono
     style: Medium
 
   italic:
-    family: JetBrainsMono Nerd Font
+    family: JetBrains Mono
     style: Light Italic
 
-  size: 13.0
+  size: 12.0
 
 cursor:
   # Values for 'style':
