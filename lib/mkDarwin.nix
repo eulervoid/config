@@ -1,25 +1,41 @@
-hostname: { darwin, nixpkgs, home-manager, system, user, overlays }:
-
+hostname: { 
+  darwin, 
+  nixpkgs, 
+  home-manager, 
+  system, 
+  user, 
+  homeModules,
+  systemModules,
+  overlays 
+}:
+let 
+  homeConfiguration = nixpkgs.lib.mkMerge homeModules;
+in
 darwin.lib.darwinSystem rec {
   inherit system;
 
   modules = [
-    # Apply our overlays 
+    # Apply overlays 
     { nixpkgs.overlays = overlays; }
 
-    { 
-      users.users.${user} = {
-        home = "/Users/${user}";
-        shell = nixpkgs.zsh;
-      };
-    }
-
-    ../darwin/configuration.nix 
-
+    # Setup home-manager
     home-manager.darwinModules.home-manager {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
-      home-manager.users.${user} = import ../home.nix;
+      home-manager.users.${user} = homeConfiguration;
     }
-  ];
+     
+    # Set minimal configuration
+    { 
+      services.nix-daemon.enable = true;
+      nix.settings.experimental-features = [ "nix-command" "flakes" ];
+      programs.zsh.enable = true;      
+      users.users.${user} = {
+        name = "${user}";
+        home = "/Users/${user}";
+      };
+    }
+  ] 
+  # Add additional system configuration modules
+  ++ systemModules;
 }

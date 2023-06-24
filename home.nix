@@ -1,9 +1,5 @@
 { lib, config, pkgs, ... }:
 
-let 
-  isDarwin = pkgs.stdenv.isDarwin;
-  isLinux = pkgs.stdenv.isLinux;
-in
 {
   home.username = "josh";
   home.homeDirectory = "/Users/josh";

@@ -18,24 +18,14 @@
   outputs = { nixpkgs, nixpkgs-unstable, home-manager, darwin, ... }:
     let
       mkDarwin = import ./lib/mkDarwin.nix;
-      # mkNixos = import ./lib/mknixos.nix;
-      # system = "x86_64-darwin";
-      # pkgs = nixpkgs-unstable.legacyPackages.${system};
+      mkNixos = import ./lib/mkNixos.nix;
       overlays = [];
     in {
-      # homeConfigurations.josh = home-manager.lib.homeManagerConfiguration {
-      #   inherit pkgs;
-      #
-      #   modules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
-      #
-      #   # Optionally use extraSpecialArgs
-      #   # to pass through arguments to home.nix
-      # };
-
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
         inherit nixpkgs home-manager darwin overlays;
         system = "x86_64-darwin";
         user   = "josh";
+        homeModules = [ ./home.nix ./modules/git.nix ./modules/nvim.nix ];
       };
     };
 }
