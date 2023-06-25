@@ -105,6 +105,7 @@
   };
 
   programs.zsh.enable = true;
+  programs.dconf.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -119,6 +120,12 @@
     cudatoolkit
     xorg.xhost
     adw-gtk3
+    gnomeExtensions.appindicator 
+    gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
+  ];
+
+  services.udev.packages = with pkgs; [ 
+    gnome.gnome-settings-daemon 
   ];
 
   # Enable the OpenSSH daemon.

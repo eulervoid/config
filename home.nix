@@ -72,6 +72,11 @@ in
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+  
+  programs.chromium = {
+    enable = true;
+    # extensions = {}
+  };
 
   programs.zsh = {
     enable = true;

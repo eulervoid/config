@@ -41,9 +41,10 @@
       };
 
       nixosConfigurations.nixos = mkNixos "nixos" {
-        inherit nixpkgs home-manager overlays homeModules;
+        inherit nixpkgs home-manager overlays;
         system = "x86_64-linux";
         username = "eulervoid";
+        homeModules = homeModules ++ [ ./modules/gnome.nix ];
         systemModules = [ ./linux/configuration.nix ];
       };
     };
