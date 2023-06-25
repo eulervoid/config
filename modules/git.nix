@@ -2,8 +2,11 @@
 {
   programs.git = {
     enable = true;
+    lfs.enable = true;
     userName = "Joshua Peschke";
     userEmail = "joshua.peschke@gmail.com";
-    lfs.enable = true;
+    extraConfig = {
+      init.defaultBranch = "main";
+    };
   };
 }
