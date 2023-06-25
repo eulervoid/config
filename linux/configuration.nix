@@ -122,6 +122,8 @@
     adw-gtk3
     gnomeExtensions.appindicator 
     gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
+    polkit
+    polkit_gnome
   ];
 
   services.udev.packages = with pkgs; [ 
