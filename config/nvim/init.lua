@@ -120,8 +120,8 @@ vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = tr
 vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Better escape using jk in insert and terminal mode
-vim.keymap.set("i", "jk", "<ESC>", default_opts)
-vim.keymap.set("t", "jk", "<C-\\><C-n>", default_opts)
+-- vim.keymap.set("i", "jk", "<ESC>", default_opts)
+-- vim.keymap.set("t", "jk", "<C-\\><C-n>", default_opts)
 
 -- Better indent
 vim.keymap.set("v", "<", "<gv", default_opts)
@@ -137,6 +137,12 @@ vim.keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", default_opts)
 -- Move selected line / block of text in visual mode
 vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv", default_opts)
 vim.keymap.set("x", "J", ":move '>+1<CR>gv-gv", default_opts)
+
+-- Disable arrow keys to finally get used to hjkl
+vim.keymap.set("n", "<left>", "<nop>", default_opts) 
+vim.keymap.set("n", "<right>", "<nop>", default_opts) 
+vim.keymap.set("n", "<up>", "<nop>", default_opts) 
+vim.keymap.set("n", "<down>", "<nop>", default_opts) 
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()`

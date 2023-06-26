@@ -3,8 +3,8 @@
 
   inputs = {
     # Specify the sources of nixpkgs, nix-darwin and home-manager
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-23.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-23.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     darwin = {
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -15,7 +15,7 @@
     };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, darwin, ... }:
+  outputs = { nixpkgs, home-manager, darwin, ... }:
     let
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;

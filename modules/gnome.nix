@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  home.keyboard.options = ["compose:menu"];
+
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
@@ -10,6 +12,11 @@
         "appindicatorsupport@rgcjonas.gmail.com"
         "legacyschemeautoswitcher@joshimukul29.gmail.com"
       ];
+    };
+    "org/gnome/desktop/wm/keybindings" = {
+      switch-to-workspace-left = ["<Ctrl>Left"];
+      switch-to-workspace-right = ["<Ctrl>Right"];
+      toggle-overview = ["<Super>Up" "<Super>Space"];
     };
   };
 

@@ -43,6 +43,28 @@
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
+  # Enable keyd for nice keyboard remapping
+  services.keyd = {
+    enable = true;
+    settings = {
+      main = { 
+        capslock = "esc"; 
+        leftalt = "leftmeta";
+        leftmeta = "layer(german)";
+      };
+      "german:A" = {
+        a = "macro(compose a \")";
+        A = "macro(compose A \")";
+        o = "macro(compose o \")"; 
+        O = "macro(compose O \")"; 
+        u = "macro(compose u \")";
+        U = "macro(compose U \")";
+        s = "macro(compose s s)";
+        e = "macro(compose e =)";
+      };
+    };
+  };
+
   # Enable official NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
@@ -50,6 +72,11 @@
     enable = true;
     driSupport = true;
     driSupport32Bit = true;
+    extraPackages = with pkgs; [
+      nvidia-vaapi-driver
+      libvdpau-va-gl
+      vaapiVdpau
+    ];
   };
 
   # Enable GNOME Desktop Environment.
@@ -64,6 +91,10 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Enable logitech support
+  hardware.logitech.wireless.enable = true;
+  hardware.logitech.wireless.enableGraphical = true;
 
   # Enable sound with pipewire.
   sound.enable = true;
@@ -97,8 +128,6 @@
       firefox
       deno
       (blender.override { cudaSupport = true; })
-      _1password
-      _1password-gui
       telegram-desktop
     ];
     shell = pkgs.zsh;
@@ -106,6 +135,12 @@
 
   programs.zsh.enable = true;
   programs.dconf.enable = true;
+  programs._1password.enable = true;
+  programs._1password-gui = {
+    enable = true;
+    polkitPolicyOwners = ["eulervoid"];
+  };
+  security.polkit.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -124,7 +159,13 @@
     gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
     polkit
     polkit_gnome
+    xclip
   ];
+
+  # Use nvidia driver for video acceleration
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+  };
 
   services.udev.packages = with pkgs; [ 
     gnome.gnome-settings-daemon 
