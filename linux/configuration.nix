@@ -47,16 +47,16 @@
   services.keyd = {
     enable = true;
     settings = {
-      main = { 
-        capslock = "esc"; 
+      main = {
+        capslock = "esc";
         leftalt = "leftmeta";
         leftmeta = "layer(german)";
       };
       "german:A" = {
         a = "macro(compose a \")";
         A = "macro(compose A \")";
-        o = "macro(compose o \")"; 
-        O = "macro(compose O \")"; 
+        o = "macro(compose o \")";
+        O = "macro(compose O \")";
         u = "macro(compose u \")";
         U = "macro(compose U \")";
         s = "macro(compose s s)";
@@ -138,7 +138,7 @@
   programs._1password.enable = true;
   programs._1password-gui = {
     enable = true;
-    polkitPolicyOwners = ["eulervoid"];
+    polkitPolicyOwners = [ "eulervoid" ];
   };
   security.polkit.enable = true;
 
@@ -155,7 +155,7 @@
     cudatoolkit
     xorg.xhost
     adw-gtk3
-    gnomeExtensions.appindicator 
+    gnomeExtensions.appindicator
     gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
     polkit
     polkit_gnome
@@ -167,8 +167,8 @@
     LIBVA_DRIVER_NAME = "nvidia";
   };
 
-  services.udev.packages = with pkgs; [ 
-    gnome.gnome-settings-daemon 
+  services.udev.packages = with pkgs; [
+    gnome.gnome-settings-daemon
   ];
 
   # Enable the OpenSSH daemon.

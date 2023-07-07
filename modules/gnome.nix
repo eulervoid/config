@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  home.keyboard.options = ["compose:menu"];
+  home.keyboard.options = [ "compose:menu" ];
 
   dconf.settings = {
     "org/gnome/desktop/interface" = {
@@ -14,9 +14,9 @@
       ];
     };
     "org/gnome/desktop/wm/keybindings" = {
-      switch-to-workspace-left = ["<Ctrl>Left"];
-      switch-to-workspace-right = ["<Ctrl>Right"];
-      toggle-overview = ["<Super>Up" "<Super>Space"];
+      switch-to-workspace-left = [ "<Ctrl>Left" ];
+      switch-to-workspace-right = [ "<Ctrl>Right" ];
+      toggle-overview = [ "<Super>Up" "<Super>Space" ];
     };
   };
 

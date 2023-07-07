@@ -20,10 +20,10 @@
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
       overlays = [ ];
-      homeModules = [ 
-        ./home.nix 
-        ./modules/git.nix 
-        ./modules/nvim.nix 
+      homeModules = [
+        ./home.nix
+        ./modules/git.nix
+        ./modules/nvim.nix
         ./modules/alacritty.nix
       ];
     in
@@ -44,7 +44,7 @@
         inherit nixpkgs home-manager overlays;
         system = "x86_64-linux";
         username = "eulervoid";
-        homeModules = homeModules ++ [ ./modules/gnome.nix ];
+        homeModules = homeModules ++ [ ./modules/gnome.nix ./modules/chromium.nix ];
         systemModules = [ ./linux/configuration.nix ];
       };
     };

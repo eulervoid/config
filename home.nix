@@ -29,7 +29,7 @@ in
     tree
     diskonaut
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
-    dropbox
+    # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
     # # environment:
@@ -69,13 +69,6 @@ in
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
-  
-  programs.chromium = {
-    enable = true;
-    extensions = [
-      { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; }
-    ];
-  };
 
   programs.zsh = {
     enable = true;
