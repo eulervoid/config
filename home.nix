@@ -29,6 +29,7 @@ in
     tree
     diskonaut
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
+    deno
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
