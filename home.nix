@@ -66,7 +66,7 @@ in
   #
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
-    # EDITOR = "emacs";
+    EDITOR = "nvim";
   };
 
   # Let Home Manager install and manage itself.
@@ -81,7 +81,11 @@ in
       expireDuplicatesFirst = true;
       extended = true;
     };
-    historySubstringSearch.enable = true;
+    historySubstringSearch = {
+      enable = true;
+      searchDownKey = "^[[B";
+      searchUpKey = "^[[A";
+    };
     shellAliases = { };
   };
 
@@ -131,11 +135,13 @@ in
     };
   };
 
-  # disabled
   programs.atuin = {
-    enable = false;
+    enable = true;
     enableZshIntegration = true;
     enableNushellIntegration = true;
+    settings = {
+      style = "compact";
+    };
   };
 
   programs.zoxide = {

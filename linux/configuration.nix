@@ -46,25 +46,28 @@
   # Enable keyd for nice keyboard remapping
   services.keyd = {
     enable = true;
-    settings = {
-      main = {
-        capslock = "esc";
-        leftalt = "leftmeta";
-        leftmeta = "layer(german)";
-      };
-      "german:A" = {
-        a = "macro(compose a \")";
-        A = "macro(compose A \")";
-        o = "macro(compose o \")";
-        O = "macro(compose O \")";
-        u = "macro(compose u \")";
-        U = "macro(compose U \")";
-        s = "macro(compose s s)";
-        e = "macro(compose e =)";
+    keyboards.default = {
+      ids = [ "*" ];
+      settings = {
+        main = {
+          capslock = "esc";
+          leftalt = "leftmeta";
+          leftmeta = "layer(german)";
+        };
+        "german:A" = {
+          a = "macro(compose a \")";
+          A = "macro(compose A \")";
+          o = "macro(compose o \")";
+          O = "macro(compose O \")";
+          u = "macro(compose u \")";
+          U = "macro(compose U \")";
+          s = "macro(compose s s)";
+          e = "macro(compose e =)";
+        };
       };
     };
   };
-
+  
   # Enable official NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
@@ -87,6 +90,7 @@
   services.xserver = {
     layout = "us";
     xkbVariant = "";
+    xkbOptions = "compose:menu";
   };
 
   # Enable CUPS to print documents.
