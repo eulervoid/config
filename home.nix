@@ -22,6 +22,7 @@ in
     ripgrep
     ripgrep-all
     croc
+    bacon
     rclone
     restic
     comma
