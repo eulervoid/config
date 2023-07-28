@@ -35,6 +35,12 @@ require('lazy').setup({
   -- Adds git releated signs to the gutter
   { 'lewis6991/gitsigns.nvim', opts = {} },
 
+  {
+    "folke/trouble.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = {},
+  },
+
   -- Set lualine as statusline
   {
     'nvim-lualine/lualine.nvim',
@@ -139,10 +145,10 @@ vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv", default_opts)
 vim.keymap.set("x", "J", ":move '>+1<CR>gv-gv", default_opts)
 
 -- Disable arrow keys to finally get used to hjkl
-vim.keymap.set("n", "<left>", "<nop>", default_opts) 
-vim.keymap.set("n", "<right>", "<nop>", default_opts) 
-vim.keymap.set("n", "<up>", "<nop>", default_opts) 
-vim.keymap.set("n", "<down>", "<nop>", default_opts) 
+vim.keymap.set("n", "<left>", "<nop>", default_opts)
+vim.keymap.set("n", "<right>", "<nop>", default_opts)
+vim.keymap.set("n", "<up>", "<nop>", default_opts)
+vim.keymap.set("n", "<down>", "<nop>", default_opts)
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()`
