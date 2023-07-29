@@ -109,6 +109,15 @@ return {
   --   }
   -- }
   {
+    "dnlhc/glance.nvim",
+    opts = {
+      theme = {
+        enable = false,
+        mode = 'auto',
+      },
+    },
+  },
+  {
     "utilyre/barbecue.nvim",
     name = "barbecue",
     version = "*",
