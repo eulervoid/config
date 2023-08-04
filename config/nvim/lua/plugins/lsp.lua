@@ -56,77 +56,74 @@ local on_attach = function(_, bufnr)
   end, { desc = 'Format current buffer with LSP' })
 end
 
-return {
-  {
-    'neovim/nvim-lspconfig',
-    dependencies = {
-      -- Automatically install LSPs to stdpath for neovim
-      {
-        'williamboman/mason.nvim',
-        opts = {}
-      },
+return
+{
+  'neovim/nvim-lspconfig',
+  dependencies = {
+    -- Automatically install LSPs to stdpath for neovim
+    {
+      'williamboman/mason.nvim',
+      opts = {}
+    },
 
-      {
-        'williamboman/mason-lspconfig.nvim',
-        config = function(_, opts)
-          opts.ensure_installed = vim.tbl_keys(servers)
-          local capabilities = vim.lsp.protocol.make_client_capabilities()
-          capabilities = require('cmp_nvim_lsp').default_capabilities()
-          local mason_lspconfig = require('mason-lspconfig')
-          mason_lspconfig.setup {}
-          mason_lspconfig.setup_handlers {
-            function(server_name)
-              require('lspconfig')[server_name].setup {
-                capabilities = capabilities,
-                on_attach = on_attach,
-                settings = servers[server_name],
-              }
-            end,
-          }
-        end,
-        dependencies = {
-          -- Additional lua configuration, makes nvim stuff amazing!
-          { 'folke/neodev.nvim', opts = {} },
+    {
+      'williamboman/mason-lspconfig.nvim',
+      config = function(_, opts)
+        opts.ensure_installed = vim.tbl_keys(servers)
+        local capabilities = require('cmp_nvim_lsp').default_capabilities()
+        capabilities.textDocument.completion.completionItem.snippetSupport = false
+        local mason_lspconfig = require('mason-lspconfig')
+        mason_lspconfig.setup {}
+        mason_lspconfig.setup_handlers {
+          function(server_name)
+            require('lspconfig')[server_name].setup {
+              capabilities = capabilities,
+              on_attach = on_attach,
+              settings = servers[server_name],
+            }
+          end,
         }
-      },
+      end,
+      dependencies = {
+        -- Additional lua configuration, makes nvim stuff amazing!
+        { 'folke/neodev.nvim', opts = {} },
+      }
+    },
 
-      -- Useful status updates
-      {
-        'j-hui/fidget.nvim',
-        branch = "legacy",
-        opts = {}
+    -- Useful status updates
+    {
+      'j-hui/fidget.nvim',
+      branch = "legacy",
+      opts = {
+        text = {
+          spinner = "circle_halves"
+        }
+      }
+    },
+
+    -- Peek definitions, references, etc
+    {
+      "dnlhc/glance.nvim",
+      opts = {
+        theme = {
+          enable = true,
+          mode = 'auto',
+        },
       },
     },
-  },
-  -- {
-  --   'nvimdev/lspsaga.nvim',
-  --   config = function()
-  --     require('lspsaga').setup({})
-  --   end,
-  --   dependencies = {
-  --     'nvim-treesitter/nvim-treesitter', -- optional
-  --     'nvim-tree/nvim-web-devicons',     -- optional
-  --   }
-  -- }
-  {
-    "dnlhc/glance.nvim",
-    opts = {
-      theme = {
-        enable = false,
-        mode = 'auto',
+
+    -- LSP based breadcrumb
+    {
+      "utilyre/barbecue.nvim",
+      name = "barbecue",
+      version = "*",
+      dependencies = {
+        "SmiteshP/nvim-navic",
+        "nvim-tree/nvim-web-devicons",
       },
-    },
-  },
-  {
-    "utilyre/barbecue.nvim",
-    name = "barbecue",
-    version = "*",
-    dependencies = {
-      "SmiteshP/nvim-navic",
-      "nvim-tree/nvim-web-devicons", -- optional dependency
-    },
-    opts = {
-      -- configurations go here
+      opts = {
+        -- configurations go here
+      },
     },
   }
 }
