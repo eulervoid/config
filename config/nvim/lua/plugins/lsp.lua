@@ -3,16 +3,24 @@ local servers = {
   gopls = {},
   pyright = {},
   rust_analyzer = {},
-  tsserver = {},
+  denols = {
+    root_dir = require('lspconfig').util.root_pattern('deno.json', 'deno.jsonc'),
+  },
+  tsserver = {
+    root_dir = require('lspconfig').util.root_pattern('package.json'),
+    single_file_support = false,
+  },
   lua_ls = {
-    Lua = {
-      workspace = { checkThirdParty = false },
-      telemetry = { enable = false },
-      format = {
-        enable = true,
-        defaultConfig = {
-          indent_style = "space",
-          indent_size = "2",
+    settings = {
+      Lua = {
+        workspace = { checkThirdParty = false },
+        telemetry = { enable = false },
+        format = {
+          enable = true,
+          defaultConfig = {
+            indent_style = "space",
+            indent_size = "2",
+          },
         },
       },
     },
@@ -56,6 +64,10 @@ local on_attach = function(_, bufnr)
   end, { desc = 'Format current buffer with LSP' })
 end
 
+local merge = function(a, b)
+  for k, v in pairs(b) do a[k] = v end
+end
+
 return
 {
   'neovim/nvim-lspconfig',
@@ -76,11 +88,10 @@ return
         mason_lspconfig.setup {}
         mason_lspconfig.setup_handlers {
           function(server_name)
-            require('lspconfig')[server_name].setup {
-              capabilities = capabilities,
-              on_attach = on_attach,
-              settings = servers[server_name],
-            }
+            local config = servers[server_name] or {}
+            config.capabilities = capabilities
+            config.on_attach = on_attach
+            require('lspconfig')[server_name].setup(config)
           end,
         }
       end,
