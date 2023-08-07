@@ -64,12 +64,7 @@ local on_attach = function(_, bufnr)
   end, { desc = 'Format current buffer with LSP' })
 end
 
-local merge = function(a, b)
-  for k, v in pairs(b) do a[k] = v end
-end
-
-return
-{
+return {
   'neovim/nvim-lspconfig',
   dependencies = {
     -- Automatically install LSPs to stdpath for neovim
@@ -132,9 +127,7 @@ return
         "SmiteshP/nvim-navic",
         "nvim-tree/nvim-web-devicons",
       },
-      opts = {
-        -- configurations go here
-      },
+      opts = {},
     },
   }
 }

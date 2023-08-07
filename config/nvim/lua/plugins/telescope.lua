@@ -26,19 +26,27 @@ return {
     },
     config = function(_, opts)
       require('telescope').setup(opts)
-      vim.keymap.set('n', '<leader>f', require('telescope.builtin').find_files, { desc = 'Files Picker' })
-      vim.keymap.set('n', '<leader>r', require('telescope.builtin').oldfiles, { desc = 'Recent Files Picker' })
-      vim.keymap.set('n', '<leader>b', require('telescope.builtin').buffers, { desc = 'Buffers Picker' })
-      vim.keymap.set('n', '<leader>h', require('telescope.builtin').help_tags, { desc = 'Help Picker' })
-      vim.keymap.set('n', '<leader>g', require('telescope.builtin').live_grep, { desc = 'Grep Picker' })
-      vim.keymap.set('n', '<leader>d', require('telescope.builtin').diagnostics, { desc = 'Diagnostics Picker' })
-      vim.keymap.set('n', '<leader>k', require('telescope.builtin').keymaps, { desc = 'Keymaps Picker' })
+
+      local builtin = require("telescope.builtin")
+      local wk = require("which-key")
+      wk.register({
+        f = {
+          name = "find",
+          f = { builtin.find_files, "find file" },
+          a = { builtin.find_files { no_ignore = true, hidden = true }, "find all" },
+          r = { builtin.oldfiles, "find recent" },
+          b = { builtin.buffers, "find buffer" },
+          h = { builtin.help_tags, "find help tag" },
+          s = { builtin.live_grep, "find string" },
+          d = { builtin.diagnostics, "find diagnostics" },
+        },
+      }, { prefix = "<leader>" })
 
       -- Diagnostic keymaps
-      vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = "Previous Diagnostic" })
-      vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = "Next Diagnostic" })
-      vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = "Floating Diagnostic Message" })
-      vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = "Diagnostics List" })
+      vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'previous diagnostic' })
+      vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'next diagnostic' })
+      vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'floating diagnostic message' })
+      vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'diagnostics list' })
     end
   },
 
