@@ -2,12 +2,17 @@ return {
   'hrsh7th/nvim-cmp',
   dependencies = {
     'hrsh7th/cmp-nvim-lsp',
+    'hrsh7th/cmp-buffer',
+    'hrsh7th/cmp-path',
+    'hrsh7th/cmp-cmdline',
     'L3MON4D3/LuaSnip',
-    'saadparwaiz1/cmp_luasnip'
+    'saadparwaiz1/cmp_luasnip',
+    'onsails/lspkind-nvim',
   },
   config = function(_, _)
     local cmp = require('cmp')
     local luasnip = require('luasnip')
+    local lspkind = require('lspkind')
     luasnip.config.setup {}
     local opts = {
       snippet = {
@@ -27,7 +32,21 @@ return {
       sources = {
         { name = 'nvim_lsp' },
         { name = 'luasnip' },
+        { name = 'buffer' },
+        { name = 'path' },
       },
+      formatting = {
+        format = lspkind.cmp_format {
+          mode = 'symbol_text',
+          menu = {
+            buffer = '[buf]',
+            nvim_lsp = '[lsp]',
+            nvim_lua = '[lua]',
+            path = '[path]',
+            luasnip = '[snip]',
+          }
+        }
+      }
     }
     cmp.setup(opts)
   end,

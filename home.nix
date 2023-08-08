@@ -29,8 +29,8 @@ in
     broot
     tree
     diskonaut
-    (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     deno
+    (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
@@ -38,6 +38,9 @@ in
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
+    (pkgs.writeShellScriptBin "nvim-testflight" ''
+      nvim -u "${toString ./.}/config/nvim/init.lua"
+    '')
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage

@@ -1,3 +1,14 @@
+-- Check if vim was started with a custom config and adjust paths accordingly
+local script_path = debug.getinfo(1, "S").source:sub(2)
+local config_dir = vim.fn.fnamemodify(script_path, ":h")
+
+if config_dir ~= vim.fn.stdpath("config") then
+  print("Path to init.lua:", config_dir)
+  print("Running in testflight mode.")
+  vim.opt.runtimepath:remove(vim.fn.stdpath("config"))
+  vim.opt.runtimepath:append(config_dir)
+end
+
 -- Set <space> as the leader key
 -- See `:help mapleader`
 vim.g.mapleader = ' '
@@ -6,7 +17,7 @@ vim.g.maplocalleader = ' '
 -- Install package manager
 -- https://github.com/folke/lazy.nvim
 -- `:help lazy.nvim.txt` for more info
-local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
+local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
 if not vim.loop.fs_stat(lazypath) then
   vim.fn.system {
     'git',
@@ -30,10 +41,15 @@ require('lazy').setup({
   'tpope/vim-sleuth',
 
   -- Useful plugin to show you pending keybinds.
-  { 'folke/which-key.nvim',    opts = { window = { border = "single" } } },
+  {
+    'folke/which-key.nvim',
+    opts = { window = { border = "rounded" } }
+  },
 
   -- Adds git releated signs to the gutter
-  { 'lewis6991/gitsigns.nvim', opts = {} },
+  { 'lewis6991/gitsigns.nvim',   opts = {} },
+
+  { 'echasnovski/mini.surround', opts = {} },
 
   {
     "folke/trouble.nvim",
@@ -68,7 +84,7 @@ require('lazy').setup({
   },
 
   -- "gc" to comment visual regions/lines
-  { 'numToStr/Comment.nvim', opts = {} },
+  { 'numToStr/Comment.nvim', opts = {}, lazy = false },
 
   { import = 'plugins' },
 }, {})
@@ -160,6 +176,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = highlight_group,
   pattern = '*',
 })
+
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
