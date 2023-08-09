@@ -6,9 +6,22 @@ return {
     lazy = false,
     opts = {
       style = "night",
+      styles = {
+        sidebar = "dark",
+        floats = "dark",
+      },
       on_colors = function(colors)
         colors.bg = "#111111"
-      end
+      end,
+      on_highlights = function(hl, colors)
+        hl.TelescopeNormal = {
+          bg = colors.bg,
+        }
+        hl.TelescopeBorder = {
+          bg = colors.bg,
+          fg = colors.blue,
+        }
+      end,
     },
     init = function()
       vim.cmd.colorscheme "tokyonight-moon"

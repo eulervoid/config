@@ -1,20 +1,9 @@
--- Check if vim was started with a custom config and adjust paths accordingly
-local script_path = debug.getinfo(1, "S").source:sub(2)
-local config_dir = vim.fn.fnamemodify(script_path, ":h")
-
-if config_dir ~= vim.fn.stdpath("config") then
-  print("Path to init.lua:", config_dir)
-  print("Running in testflight mode.")
-  vim.opt.runtimepath:remove(vim.fn.stdpath("config"))
-  vim.opt.runtimepath:append(config_dir)
-end
-
 -- Set <space> as the leader key
 -- See `:help mapleader`
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- Install package manager
+-- Install package m  { 'ggananager
 -- https://github.com/folke/lazy.nvim
 -- `:help lazy.nvim.txt` for more info
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
@@ -49,7 +38,12 @@ require('lazy').setup({
   -- Adds git releated signs to the gutter
   { 'lewis6991/gitsigns.nvim',   opts = {} },
 
-  { 'echasnovski/mini.surround', opts = {} },
+  { 'kylechui/nvim-surround', opts = {} },
+
+  { 
+    'ggandor/leap.nvim', 
+    config = function() require'leap'.add_default_mappings() end,  
+  },
 
   {
     "folke/trouble.nvim",
@@ -176,7 +170,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = highlight_group,
   pattern = '*',
 })
-
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
