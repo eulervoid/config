@@ -50,13 +50,14 @@ return {
       wk.register({
         f = {
           name = "Find",
-          f = { find_files, "find file" },
-          a = { find_all, "find all" },
-          r = { builtin.oldfiles, "find recent" },
-          b = { builtin.buffers, "find buffer" },
-          h = { builtin.help_tags, "find help tag" },
-          s = { builtin.live_grep, "find string" },
-          d = { builtin.diagnostics, "find diagnostic" },
+          f = { find_files, "Find file" },
+          a = { find_all, "Find all" },
+          r = { builtin.oldfiles, "Find recent" },
+          b = { builtin.buffers, "Find buffer" },
+          h = { builtin.help_tags, "Find help tag" },
+          s = { builtin.live_grep, "Find string" },
+          d = { builtin.diagnostics, "Find diagnostic" },
+          k = { builtin.keymaps, "Find keymaps" },
         },
       }, { prefix = "<leader>" })
 
