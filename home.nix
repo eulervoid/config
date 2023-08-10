@@ -15,6 +15,7 @@ in
   home.stateVersion = "23.05";
 
   home.packages = with pkgs; [
+    unzip
     jetbrains-mono
     bat
     jq
@@ -30,6 +31,7 @@ in
     tree
     diskonaut
     deno
+    nodejs_20
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     # dropbox
     # # You can also create simple shell scripts directly inside your
@@ -70,6 +72,8 @@ in
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
     EDITOR = "nvim";
+    RCLONE_CONFIG_DBX_TYPE="dropbox";
+    RCLONE_CONFIG_DBX_TOKEN="op://Personal/Dropbox/rclone-token";
   };
 
   # Let Home Manager install and manage itself.
@@ -89,7 +93,13 @@ in
       searchDownKey = "^[[B";
       searchUpKey = "^[[A";
     };
-    shellAliases = { };
+    shellAliases = { 
+      rclone = "op run -- rclone";
+    };
+  };
+
+  programs.nushell = {
+    enable = true;
   };
 
   programs.direnv = {
@@ -101,7 +111,7 @@ in
 
   programs.zellij = {
     enable = true;
-    enableZshIntegration = false;
+    enableZshIntegration = true;
   };
 
   programs.starship = {
@@ -153,7 +163,4 @@ in
     enableNushellIntegration = true;
   };
 
-  programs.nushell = {
-    enable = true;
-  };
 }
