@@ -40,9 +40,6 @@ in
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
-    (pkgs.writeShellScriptBin "nvim-testflight" ''
-      nvim -u "${toString ./.}/config/nvim/init.lua"
-    '')
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -95,6 +92,7 @@ in
     };
     shellAliases = { 
       rclone = "op run -- rclone";
+      nvim-live = "NVIM_APPNAME=nvim-live nvim";
     };
   };
 
