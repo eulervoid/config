@@ -52,22 +52,23 @@
         main = {
           capslock = "esc";
           leftalt = "leftmeta";
-          leftmeta = "layer(german)";
+          leftmeta = "layer(alt)";
+          # leftmeta = "layer(german)";
         };
-        "german:A" = {
-          a = "macro(compose a \")";
-          A = "macro(compose A \")";
-          o = "macro(compose o \")";
-          O = "macro(compose O \")";
-          u = "macro(compose u \")";
-          U = "macro(compose U \")";
-          s = "macro(compose s s)";
-          e = "macro(compose e =)";
-        };
+        # "german:A" = {
+        #   a = "macro(compose a \")";
+        #   A = "macro(compose S-a \")";
+        #   o = "macro(compose o \")";
+        #   O = "macro(compose S-o \")";
+        #   u = "macro(compose u \")";
+        #   U = "macro(compose S-u \")";
+        #   s = "macro(compose s s)";
+        #   e = "macro(compose e =)";
+        # };
       };
     };
   };
-  
+
   # Enable official NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
@@ -88,11 +89,29 @@
 
   # Configure keymap in X11
   services.xserver = {
-    layout = "us";
+    layout = "us-german";
     xkbVariant = "";
-    xkbOptions = "compose:menu";
-  };
+    xkbOptions = "";
+    extraLayouts.us-german = {
+      description = "US with German Umlauts";
+      languages   = [ "eng" ];
+      symbolsFile = pkgs.writeText "us-german" ''
+        partial alphanumeric_keys
+        xkb_symbols "us-german"
+        {
+          include "us(basic)"
+          include "level3(lalt_switch)"
 
+          key <LatS> { [ s, S, ssharp ] };
+          key <LatE> { [ e, E, EuroSign ] };
+          key <LatU> { [ u, U, udiaeresis, Udiaeresis ] };
+          key <LatO> { [ o, O, odiaeresis, Odiaeresis ] };
+          key <LatA> { [ a, A, adiaeresis, Adiaeresis ] };
+        };
+      '';
+    };
+  };
+  
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -158,6 +177,8 @@
     gcc
     cudatoolkit
     xorg.xhost
+    xorg.xkbcomp
+    xorg.setxkbmap
     adw-gtk3
     gnomeExtensions.appindicator
     gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
