@@ -22,6 +22,7 @@ in
     du-dust
     ripgrep
     ripgrep-all
+    exa
     croc
     bacon
     rclone
@@ -93,6 +94,9 @@ in
     shellAliases = { 
       rclone = "op run -- rclone";
       nvim-live = "NVIM_APPNAME=nvim-live nvim";
+      ls = "exa";
+      ll = "exa -l";
+      lt = "exa --tree";
     };
   };
 
@@ -109,7 +113,7 @@ in
 
   programs.zellij = {
     enable = true;
-    enableZshIntegration = true;
+    enableZshIntegration = false;
   };
 
   programs.starship = {
