@@ -128,6 +128,7 @@ vim.o.hlsearch = false
 
 -- Make line numbers default
 vim.wo.number = true
+vim.wo.numberwidth = 5
 
 -- Enable mouse mode
 vim.o.mouse = 'a'
@@ -188,8 +189,8 @@ vim.keymap.set("n", "<S-l>", ":bnext<CR>", default_opts)
 vim.keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", default_opts)
 
 -- Move selected line / block of text in visual mode
--- vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv", default_opts)
--- vim.keymap.set("x", "J", ":move '>+1<CR>gv-gv", default_opts)
+vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv", default_opts)
+vim.keymap.set("x", "J", ":move '>+1<CR>gv-gv", default_opts)
 
 -- Disable arrow keys to finally get used to hjkl
 vim.keymap.set("n", "<left>", "<nop>", default_opts)

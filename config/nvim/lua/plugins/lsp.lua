@@ -3,6 +3,9 @@ local servers = {
   gopls = {},
   pyright = {},
   rust_analyzer = {},
+  astro = {
+    root_dir = require("lspconfig").util.root_pattern("package.json", "tsconfig.json"),
+  },
   denols = {
     root_dir = require("lspconfig").util.root_pattern("deno.json", "deno.jsonc"),
   },
