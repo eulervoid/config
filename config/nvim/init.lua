@@ -35,10 +35,12 @@ require('lazy').setup({
     opts = { window = { border = "rounded" } }
   },
 
-  -- Adds git releated signs to the gutter
-  { 'lewis6991/gitsigns.nvim', opts = {} },
+  { "dstein64/nvim-scrollview", opts = {} },
 
-  { 'kylechui/nvim-surround',  opts = {} },
+  -- Adds git releated signs to the gutter
+  { 'lewis6991/gitsigns.nvim',  opts = {} },
+
+  { 'kylechui/nvim-surround',   opts = {} },
 
   {
     "folke/flash.nvim",
