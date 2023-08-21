@@ -51,20 +51,16 @@
       settings = {
         main = {
           capslock = "esc";
-          leftalt = "leftmeta";
-          leftmeta = "layer(alt)";
-          # leftmeta = "layer(german)";
+          leftalt = "layer(meta)";
+          leftmeta = "layer(german)";
         };
-        # "german:A" = {
-        #   a = "macro(compose a \")";
-        #   A = "macro(compose S-a \")";
-        #   o = "macro(compose o \")";
-        #   O = "macro(compose S-o \")";
-        #   u = "macro(compose u \")";
-        #   U = "macro(compose S-u \")";
-        #   s = "macro(compose s s)";
-        #   e = "macro(compose e =)";
-        # };
+        "german:A" = {
+          a = "G-a";
+          o = "G-o";
+          u = "G-u";
+          s = "G-s";
+          e = "G-e";
+        };
       };
     };
   };
@@ -100,7 +96,7 @@
         xkb_symbols "us-german"
         {
           include "us(basic)"
-          include "level3(lalt_switch)"
+          include "level3(ralt_switch)"
 
           key <LatS> { [ s, S, ssharp ] };
           key <LatE> { [ e, E, EuroSign ] };
@@ -143,13 +139,6 @@
     description = "Euler Void";
     extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = with pkgs; [
-      croc
-      nushell
-      rclone
-      ripgrep
-      ripgrep-all
-      firefox
-      deno
       (blender.override { cudaSupport = true; })
       telegram-desktop
     ];
