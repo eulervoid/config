@@ -111,6 +111,9 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
+  # Enable flatpak
+  services.flatpak.enable = true;
+
   # Enable logitech support
   hardware.logitech.wireless.enable = true;
   hardware.logitech.wireless.enableGraphical = true;

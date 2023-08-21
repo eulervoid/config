@@ -44,7 +44,11 @@
         inherit nixpkgs home-manager overlays;
         system = "x86_64-linux";
         username = "eulervoid";
-        homeModules = homeModules ++ [ ./modules/gnome.nix ./modules/chromium.nix ];
+        homeModules = homeModules ++ [ 
+          ./modules/gnome.nix 
+          ./modules/chromium.nix 
+          ./modules/steam.nix
+        ];
         systemModules = [ ./linux/configuration.nix ];
       };
     };
