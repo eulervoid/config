@@ -21,7 +21,7 @@ in
     jq
     du-dust
     ripgrep
-    ripgrep-all
+    # ripgrep-all
     exa
     croc
     bacon
