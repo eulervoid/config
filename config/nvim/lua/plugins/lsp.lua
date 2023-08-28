@@ -13,6 +13,7 @@ local servers = {
     root_dir = require("lspconfig").util.root_pattern("package.json"),
     single_file_support = false,
   },
+  prettier = {},
   lua_ls = {
     settings = {
       Lua = {
