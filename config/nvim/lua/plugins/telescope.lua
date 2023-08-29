@@ -32,7 +32,9 @@ return {
       local find_files = function()
         local _, ret = utils.get_os_command_output({ "git", "rev-parse", "--is-inside-work-tree" })
         if ret == 0 then
-          builtin.git_files()
+          builtin.git_files({
+            show_untracked = true,
+          })
         else
           builtin.find_files()
         end
