@@ -1,3 +1,7 @@
+-- Disable netrw in favor of nvim-tree
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- Set <space> as the leader key
 -- See `:help mapleader`
 vim.g.mapleader = ' '
@@ -35,6 +39,7 @@ require('lazy').setup({
     opts = { window = { border = "rounded" } }
   },
 
+  -- Add scrollbars
   { "dstein64/nvim-scrollview", opts = {} },
 
   -- Adds git releated signs to the gutter
@@ -69,15 +74,13 @@ require('lazy').setup({
         "R",
         mode = { "o", "x" },
         function() require("flash").treesitter_search() end,
-        desc =
-        "Treesitter Search"
+        desc = "Treesitter Search"
       },
       {
         "<c-s>",
         mode = { "c" },
         function() require("flash").toggle() end,
-        desc =
-        "Toggle Flash Search"
+        desc = "Toggle Flash Search"
       },
     },
   },
@@ -99,6 +102,22 @@ require('lazy').setup({
         section_separators = '',
       },
     },
+  },
+
+  -- Nvim Tree
+  {
+    'nvim-tree/nvim-tree.lua',
+    event = "VeryLazy",
+    opts = {},
+    config = function(_, opts)
+      require("nvim-tree").setup(opts)
+      vim.keymap.set("n", "<leader>t", require("nvim-tree.api").tree.toggle, {
+        noremap = true,
+        silent = true,
+        nowait = true,
+        desc = "Toggle File Tree"
+      })
+    end,
   },
 
   -- IDE like breadcrumb

@@ -22,7 +22,7 @@ in
     du-dust
     ripgrep
     # ripgrep-all
-    exa
+    eza
     croc
     bacon
     rclone
@@ -94,9 +94,9 @@ in
     shellAliases = { 
       rclone = "op run -- rclone";
       nvim-live = "NVIM_APPNAME=nvim-live nvim";
-      ls = "exa";
-      ll = "exa -l";
-      lt = "exa --tree";
+      ls = "eza";
+      ll = "eza -l";
+      lt = "eza --tree";
     };
   };
 
