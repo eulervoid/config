@@ -19,6 +19,7 @@ in
     jetbrains-mono
     bat
     jq
+    hurl
     du-dust
     ripgrep
     # ripgrep-all
