@@ -31,19 +31,26 @@ return {
       },
       sources = {
         { name = 'nvim_lsp' },
+        { name = 'codeium' },
         { name = 'luasnip' },
         { name = 'buffer' },
         { name = 'path' },
       },
       formatting = {
         format = lspkind.cmp_format {
-          mode = 'symbol_text',
+          mode = 'symbol',
+          maxwidth = 50,
+          ellipsis_char = '...',
+          symbol_map = { 
+            Codeium = "" 
+          },
           menu = {
             buffer = '[buf]',
             nvim_lsp = '[lsp]',
             nvim_lua = '[lua]',
             path = '[path]',
             luasnip = '[snip]',
+            codeium = '[ai]'
           }
         }
       }
