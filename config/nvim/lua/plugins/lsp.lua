@@ -1,35 +1,37 @@
-local servers = {
-  clangd = {},
-  gopls = {},
-  pyright = {},
-  rust_analyzer = {},
-  astro = {
-    root_dir = require("lspconfig").util.root_pattern("package.json", "tsconfig.json"),
-  },
-  denols = {
-    root_dir = require("lspconfig").util.root_pattern("deno.json", "deno.jsonc"),
-  },
-  tsserver = {
-    root_dir = require("lspconfig").util.root_pattern("package.json"),
-    single_file_support = false,
-  },
-  prettier = {},
-  lua_ls = {
-    settings = {
-      Lua = {
-        workspace = { checkThirdParty = false },
-        telemetry = { enable = false },
-        format = {
-          enable = true,
-          defaultConfig = {
-            indent_style = "space",
-            indent_size = "2",
+local servers = function() 
+  return {
+    clangd = {},
+    gopls = {},
+    pyright = {},
+    rust_analyzer = {},
+    astro = {
+      root_dir = require("lspconfig").util.root_pattern("package.json", "tsconfig.json"),
+    },
+    denols = {
+      root_dir = require("lspconfig").util.root_pattern("deno.json", "deno.jsonc"),
+    },
+    tsserver = {
+      root_dir = require("lspconfig").util.root_pattern("package.json"),
+      single_file_support = false,
+    },
+    prettier = {},
+    lua_ls = {
+      settings = {
+        Lua = {
+          workspace = { checkThirdParty = false },
+          telemetry = { enable = false },
+          format = {
+            enable = true,
+            defaultConfig = {
+              indent_style = "space",
+              indent_size = "2",
+            },
           },
         },
       },
     },
-  },
-}
+  }
+end
 
 local on_attach = function(_, bufnr)
   local wk = require("which-key")
@@ -91,6 +93,7 @@ return {
     {
       "williamboman/mason-lspconfig.nvim",
       config = function(_, opts)
+        local servers = servers();
         opts.ensure_installed = vim.tbl_keys(servers)
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
         capabilities.textDocument.completion.completionItem.snippetSupport = false
