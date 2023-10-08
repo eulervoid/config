@@ -144,6 +144,7 @@
     packages = with pkgs; [
       (blender.override { cudaSupport = true; })
       telegram-desktop
+      gnome.gnome-software
     ];
     shell = pkgs.zsh;
   };

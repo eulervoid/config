@@ -47,7 +47,6 @@
         homeModules = homeModules ++ [ 
           ./modules/gnome.nix 
           ./modules/chromium.nix 
-          ./modules/steam.nix
         ];
         systemModules = [ ./linux/configuration.nix ];
       };
