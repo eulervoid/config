@@ -84,7 +84,7 @@ local plugin = {
     ft('javascript,javascriptreact,javascript.jsx,typescriptreact,typescript.tsx,astro'):fmt('prettier')
     require("guard").setup({
       fmt_on_save = true,
-      lsp_as_default_formatter = true,
+      lsp_as_default_formatter = false,
     })
   end
 }
