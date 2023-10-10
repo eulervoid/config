@@ -1,4 +1,7 @@
 local servers = function() 
+  -- efm language configs
+  local languages = require('efmls-configs.defaults').languages()
+
   return {
     clangd = {},
     gopls = {},
@@ -14,7 +17,17 @@ local servers = function()
       root_dir = require("lspconfig").util.root_pattern("package.json"),
       single_file_support = false,
     },
-    prettier = {},
+    efm = {
+      filetypes = vim.tbl_keys(languages),
+      settings = {
+        rootMarkers = { '.git/' },
+        languages = languages,
+      },
+      init_options = {
+        documentFormatting = true,
+        documentRangeFormatting = true,
+      },
+    },
     lua_ls = {
       settings = {
         Lua = {
@@ -112,6 +125,11 @@ return {
         -- Additional lua configuration, makes nvim stuff amazing!
         { "folke/neodev.nvim", opts = {} },
       }
+    },
+
+    {
+      'creativenull/efmls-configs-nvim',
+      version = 'v1.x.x',
     },
 
     -- Useful status updates

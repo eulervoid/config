@@ -3,7 +3,7 @@
 -- Use your language server to automatically format your code on save.
 -- Adds additional commands as well to manage the behavior
 
-local custom = {
+return {
   'neovim/nvim-lspconfig',
   config = function()
     -- Switch for controlling whether you want autoformatting.
@@ -60,33 +60,21 @@ local custom = {
               return
             end
 
-            vim.lsp.buf.format {
-              async = false,
-              filter = function(c)
-                return c.id == client.id
-              end,
-            }
+            local efm = vim.lsp.get_active_clients({ name = 'efm', bufnr = bufnr })
+
+            if not vim.tbl_isempty(efm) then
+              vim.lsp.buf.format({ name = 'efm' })
+            else
+              vim.lsp.buf.format {
+                async = false,
+                filter = function(c)
+                  return c.id == client.id
+                end,
+              }
+            end
           end,
         })
       end,
     })
   end,
 }
-
-local plugin = {
-  "nvimdev/guard.nvim",
-  -- Builtin configuration, optional
-  dependencies = {
-    "nvimdev/guard-collection",
-  },
-  config = function()
-    local ft = require("guard.filetype")
-    ft('javascript,javascriptreact,javascript.jsx,typescriptreact,typescript.tsx,astro'):fmt('prettier')
-    require("guard").setup({
-      fmt_on_save = true,
-      lsp_as_default_formatter = false,
-    })
-  end
-}
-
-return plugin
