@@ -47,6 +47,7 @@
         homeModules = homeModules ++ [ 
           ./modules/gnome.nix 
           ./modules/chromium.nix 
+          ./modules/rust.nix
         ];
         systemModules = [ ./linux/configuration.nix ];
       };
