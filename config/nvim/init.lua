@@ -4,39 +4,39 @@ vim.g.loaded_netrwPlugin = 1
 
 -- Set <space> as the leader key
 -- See `:help mapleader`
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
 -- Install package m  { 'ggananager
 -- https://github.com/folke/lazy.nvim
 -- `:help lazy.nvim.txt` for more info
-local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system {
-    'git',
-    'clone',
-    '--filter=blob:none',
-    'https://github.com/folke/lazy.nvim.git',
-    '--branch=stable', -- latest stable release
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git",
+    "--branch=stable", -- latest stable release
     lazypath,
-  }
+  })
 end
 vim.opt.rtp:prepend(lazypath)
 
 -- Plugins
-require('lazy').setup({
+require("lazy").setup({
 
   -- Git related plugins
-  'tpope/vim-fugitive',
-  'tpope/vim-rhubarb',
+  "tpope/vim-fugitive",
+  "tpope/vim-rhubarb",
 
   -- Detect tabstop and shiftwidth automatically
-  'tpope/vim-sleuth',
+  "tpope/vim-sleuth",
 
   -- Useful plugin to show you pending keybinds.
   {
-    'folke/which-key.nvim',
-    opts = { window = { border = "rounded" } }
+    "folke/which-key.nvim",
+    opts = { window = { border = "rounded" } },
   },
 
   -- Add scrollbars
@@ -44,13 +44,13 @@ require('lazy').setup({
 
   -- Adds git releated signs to the gutter
   {
-    'lewis6991/gitsigns.nvim',
+    "lewis6991/gitsigns.nvim",
     opts = {
-      current_line_blame = true
-    }
+      current_line_blame = true,
+    },
   },
 
-  { 'kylechui/nvim-surround',   opts = {} },
+  { "kylechui/nvim-surround", opts = {} },
 
   {
     "folke/flash.nvim",
@@ -60,32 +60,42 @@ require('lazy').setup({
       {
         "s",
         mode = { "n", "x", "o" },
-        function() require("flash").jump() end,
-        desc = "Flash"
+        function()
+          require("flash").jump()
+        end,
+        desc = "Flash",
       },
       {
         "S",
         mode = { "n", "o", "x" },
-        function() require("flash").treesitter() end,
-        desc = "Flash Treesitter"
+        function()
+          require("flash").treesitter()
+        end,
+        desc = "Flash Treesitter",
       },
       {
         "r",
         mode = "o",
-        function() require("flash").remote() end,
-        desc = "Remote Flash"
+        function()
+          require("flash").remote()
+        end,
+        desc = "Remote Flash",
       },
       {
         "R",
         mode = { "o", "x" },
-        function() require("flash").treesitter_search() end,
-        desc = "Treesitter Search"
+        function()
+          require("flash").treesitter_search()
+        end,
+        desc = "Treesitter Search",
       },
       {
         "<c-s>",
         mode = { "c" },
-        function() require("flash").toggle() end,
-        desc = "Toggle Flash Search"
+        function()
+          require("flash").toggle()
+        end,
+        desc = "Toggle Flash Search",
       },
     },
   },
@@ -98,20 +108,20 @@ require('lazy').setup({
 
   -- Set lualine as statusline
   {
-    'nvim-lualine/lualine.nvim',
+    "nvim-lualine/lualine.nvim",
     opts = {
       options = {
         icons_enabled = true,
-        theme = 'auto',
-        component_separators = '',
-        section_separators = '',
+        theme = "auto",
+        component_separators = "",
+        section_separators = "",
       },
     },
   },
 
   -- Nvim Tree
   {
-    'nvim-tree/nvim-tree.lua',
+    "nvim-tree/nvim-tree.lua",
     event = "VeryLazy",
     opts = {},
     config = function(_, opts)
@@ -120,7 +130,7 @@ require('lazy').setup({
         noremap = true,
         silent = true,
         nowait = true,
-        desc = "Toggle File Tree"
+        desc = "Toggle File Tree",
       })
     end,
   },
@@ -131,11 +141,11 @@ require('lazy').setup({
 
   -- Add indentation guides even on blank lines
   {
-    'lukas-reineke/indent-blankline.nvim',
-    main = 'ibl',
+    "lukas-reineke/indent-blankline.nvim",
+    main = "ibl",
     opts = {
       indent = {
-        char = '┊',
+        char = "┊",
       },
       scope = {
         show_start = false,
@@ -146,9 +156,9 @@ require('lazy').setup({
   },
 
   -- "gc" to comment visual regions/lines
-  { 'numToStr/Comment.nvim', opts = {}, lazy = false },
+  { "numToStr/Comment.nvim", opts = {}, lazy = false },
 
-  { import = 'plugins' },
+  { import = "plugins" },
 }, {})
 
 -- [[ Setting options ]]
@@ -162,11 +172,11 @@ vim.wo.number = true
 vim.wo.numberwidth = 5
 
 -- Enable mouse mode
-vim.o.mouse = 'a'
+vim.o.mouse = "a"
 
 -- Sync clipboard between OS and Neovim.
 -- See `:help 'clipboard'`
-vim.o.clipboard = 'unnamedplus'
+vim.o.clipboard = "unnamedplus"
 
 -- Enable break indent
 vim.o.breakindent = true
@@ -179,7 +189,7 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 
 -- Keep signcolumn on by default
-vim.wo.signcolumn = 'yes'
+vim.wo.signcolumn = "yes"
 
 -- Decrease update time
 vim.o.updatetime = 250
@@ -187,7 +197,7 @@ vim.o.timeout = true
 vim.o.timeoutlen = 300
 
 -- Set completeopt to have a better completion experience
-vim.o.completeopt = 'menuone,noselect'
+vim.o.completeopt = "menuone,noselect"
 
 -- Use better colors
 vim.o.termguicolors = true
@@ -198,11 +208,11 @@ local default_opts = { noremap = true, silent = true }
 
 -- Keymaps for better default experience
 -- See `:help vim.keymap.set()`
-vim.keymap.set({ 'n', 'v' }, '<space>', '<nop>', { silent = true })
+vim.keymap.set({ "n", "v" }, "<space>", "<nop>", { silent = true })
 
 -- Remap for dealing with word wrap
-vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
-vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
+vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
+vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Better escape using jk in insert and terminal mode
 -- vim.keymap.set("i", "jk", "<ESC>", default_opts)
@@ -231,13 +241,13 @@ vim.keymap.set("n", "<down>", "<nop>", default_opts)
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()`
-local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
-vim.api.nvim_create_autocmd('TextYankPost', {
+local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
+vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
     vim.highlight.on_yank()
   end,
   group = highlight_group,
-  pattern = '*',
+  pattern = "*",
 })
 
 -- Set diagnostic signs
