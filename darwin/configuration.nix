@@ -8,6 +8,13 @@
 
   programs.zsh.enable = true;
 
+  homebrew = {
+    enable = true;
+    casks = [
+      "alacritty"
+    ];
+  };
+
   services.nix-daemon.enable = true;
 }
 
