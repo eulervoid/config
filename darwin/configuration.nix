@@ -12,6 +12,7 @@
     enable = true;
     casks = [
       "alacritty"
+      "rio"
     ];
   };
 

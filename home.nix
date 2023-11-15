@@ -16,7 +16,6 @@ in
 
   home.packages = with pkgs; [
     unzip
-    jetbrains-mono
     bat
     jq
     hurl
@@ -34,6 +33,9 @@ in
     diskonaut
     deno
     nodejs_20
+    bun
+    ffmpeg
+    jetbrains-mono
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     # dropbox
     # # You can also create simple shell scripts directly inside your
