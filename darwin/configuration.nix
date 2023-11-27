@@ -1,4 +1,4 @@
-{ pkgs, lib, username, ... }:
+{ username, ... }:
 
 {
   users.users.${username} = {
@@ -13,6 +13,9 @@
     casks = [
       "alacritty"
       "rio"
+      "raycast"
+      # "1password"
+      "1password-cli"
     ];
   };
 

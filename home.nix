@@ -21,7 +21,8 @@ in
     hurl
     du-dust
     ripgrep
-    # ripgrep-all
+    fzf
+    ripgrep-all
     eza
     croc
     bacon
@@ -37,6 +38,7 @@ in
     ffmpeg
     jetbrains-mono
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
+    rustup
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
@@ -73,8 +75,12 @@ in
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
     EDITOR = "nvim";
-    RCLONE_CONFIG_DBX_TYPE="dropbox";
-    RCLONE_CONFIG_DBX_TOKEN="op://Personal/Dropbox/rclone-token";
+    RCLONE_CONFIG_DBX_TYPE = "dropbox";
+    RCLONE_CONFIG_DBX_TOKEN = "op://Personal/Dropbox/rclone-token";
+    RCLONE_CONFIG_WEB_TYPE = "sftp";
+    RCLONE_CONFIG_WEB_HOST = "op://Personal/eulervoid.com/URL";
+    RCLONE_CONFIG_WEB_USER = "op://Personal/eulervoid.com/username";
+    RCLONE_CONFIG_WEB_PASS = "op://Personal/eulervoid.com/password-rclone-obscured";
   };
 
   # Let Home Manager install and manage itself.

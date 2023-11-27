@@ -40,7 +40,7 @@ require("lazy").setup({
   },
 
   -- Add scrollbars
-  { "dstein64/nvim-scrollview", opts = {} },
+  -- { "dstein64/nvim-scrollview", opts = {} },
 
   -- Adds git releated signs to the gutter
   {
@@ -50,7 +50,18 @@ require("lazy").setup({
     },
   },
 
-  { "kylechui/nvim-surround", opts = {} },
+  {
+    "kylechui/nvim-surround",
+    version = "*",
+    event = "VeryLazy",
+    opts = {},
+  },
+
+  -- {
+  --   "kevinhwang91/nvim-bqf",
+  --   event = "VeryLazy",
+  --   opts = {},
+  -- },
 
   {
     "folke/flash.nvim",
@@ -134,6 +145,26 @@ require("lazy").setup({
       })
     end,
   },
+
+  -- {
+  --   "nvim-neo-tree/neo-tree.nvim",
+  --   branch = "v3.x",
+  --   dependencies = {
+  --     "nvim-lua/plenary.nvim",
+  --     "nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
+  --     "MunifTanjim/nui.nvim",
+  --     -- "3rd/image.nvim", -- Optional image support in preview window: See `# Preview Mode` for more information
+  --   },
+  --   config = function(_, opts)
+  --     require("neo-tree").setup(opts)
+  --     vim.keymap.set("n", "<leader>t", ":Neotree toggle<cr>", {
+  --       noremap = true,
+  --       silent = true,
+  --       nowait = true,
+  --       desc = "Toggle File Tree",
+  --     })
+  --   end,
+  -- },
 
   -- IDE like breadcrumb
   -- currently still requires neovim nightly (0.10.x)
