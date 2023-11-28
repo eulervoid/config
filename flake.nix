@@ -40,6 +40,13 @@
         systemModules = [ ./darwin/configuration.nix ];
       };
 
+      darwinConfigurations.namioka = mkDarwin "namioka" {
+        inherit nixpkgs home-manager darwin overlays homeModules;
+        system = "aarch64-darwin";
+        username = "eulervoid";
+        systemModules = [ ./darwin/configuration.nix ];
+      };
+
       nixosConfigurations.nixos = mkNixos "nixos" {
         inherit nixpkgs home-manager overlays;
         system = "x86_64-linux";

@@ -14,8 +14,10 @@
       "alacritty"
       "rio"
       "raycast"
-      # "1password"
+      "1password"
       "1password-cli"
+      "telegram"
+      "signal"
     ];
   };
 
