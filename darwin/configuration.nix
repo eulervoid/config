@@ -18,6 +18,8 @@
       "1password-cli"
       "telegram"
       "signal"
+      "dropbox"
+      "figma"
     ];
   };
 
