@@ -15,6 +15,7 @@ in
   home.stateVersion = "23.05";
 
   home.packages = with pkgs; [
+    gh
     direnv 
     unzip
     bat

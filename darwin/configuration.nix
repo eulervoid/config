@@ -22,6 +22,8 @@
       "spotify"
       "dropbox"
       "figma"
+      "obsidian"
+      "blender"
     ];
   };
 

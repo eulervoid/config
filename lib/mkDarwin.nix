@@ -6,6 +6,7 @@ hostname: { darwin
           , homeModules
           , systemModules
           , overlays
+          , ...
           }:
 let
   homeConfiguration = nixpkgs.lib.mkMerge homeModules;

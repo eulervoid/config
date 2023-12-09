@@ -1,8 +1,8 @@
 { ... }:
 {
-  programs.alacritty = {
-    enable = true;
-  };
+  # programs.alacritty = {
+  #   enable = true;
+  # };
 
   home.file.".config/alacritty" = {
     source = ../config/alacritty;

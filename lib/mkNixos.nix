@@ -5,6 +5,7 @@ hostname: { nixpkgs
           , homeModules
           , systemModules
           , overlays
+          , ...
           }:
 let
   homeConfiguration = nixpkgs.lib.mkMerge homeModules;

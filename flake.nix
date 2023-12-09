@@ -3,8 +3,8 @@
 
   inputs = {
     # Specify the sources of nixpkgs, nix-darwin and home-manager
-    # nixpkgs.url = "github:nixos/nixpkgs/nixos-23.05";
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-23.11";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     darwin = {
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -15,7 +15,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, darwin, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, darwin, ... }:
     let
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
@@ -31,24 +31,25 @@
       formatter = {
         x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixpkgs-fmt;
         x86_64-darwin = nixpkgs.legacyPackages.x86_64-darwin.nixpkgs-fmt;
+        aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixpkgs-fmt;
       };
 
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
-        inherit nixpkgs home-manager darwin overlays homeModules;
+        inherit nixpkgs nixpkgs-unstable home-manager darwin overlays homeModules;
         system = "x86_64-darwin";
         username = "josh";
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       darwinConfigurations.namioka = mkDarwin "namioka" {
-        inherit nixpkgs home-manager darwin overlays homeModules;
+        inherit nixpkgs nixpkgs-unstable home-manager darwin overlays homeModules;
         system = "aarch64-darwin";
         username = "eulervoid";
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       nixosConfigurations.nixos = mkNixos "nixos" {
-        inherit nixpkgs home-manager overlays;
+        inherit nixpkgs nixpkgs-unstable home-manager overlays;
         system = "x86_64-linux";
         username = "eulervoid";
         homeModules = homeModules ++ [ 
