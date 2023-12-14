@@ -24,6 +24,7 @@
       "figma"
       "obsidian"
       "blender"
+      "transmission"
     ];
   };
 
