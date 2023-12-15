@@ -109,6 +109,12 @@ in
       ll = "eza -l";
       lt = "eza --tree";
     };
+    initExtra = ''
+      # Make sure brew is on the PATH for Apple Silicon
+      if [[ $(uname -m) == 'arm64' ]]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      fi
+    '';
   };
 
   programs.nushell = {
