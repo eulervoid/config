@@ -10,6 +10,7 @@
 
   homebrew = {
     enable = true;
+    autoupdate = true;
     casks = [
       "alacritty"
       "rio"
@@ -25,6 +26,7 @@
       "obsidian"
       "blender"
       "transmission"
+      "remarkable"
     ];
   };
 
