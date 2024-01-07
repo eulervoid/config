@@ -10,7 +10,6 @@
 
   homebrew = {
     enable = true;
-    autoupdate = true;
     casks = [
       "alacritty"
       "rio"
@@ -27,6 +26,7 @@
       "blender"
       "transmission"
       "remarkable"
+      "vlc"
     ];
   };
 

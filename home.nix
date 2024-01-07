@@ -31,7 +31,6 @@ in
     rclone
     restic
     comma
-    broot
     tree
     diskonaut
     deno
@@ -41,6 +40,7 @@ in
     jetbrains-mono
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     rustup
+    fd
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
