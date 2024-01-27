@@ -27,6 +27,8 @@
       "transmission"
       "remarkable"
       "vlc"
+      "obs"
+      "notion"
     ];
   };
 
