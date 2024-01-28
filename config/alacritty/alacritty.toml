@@ -1,3 +1,4 @@
+import = ["~/.config/alacritty/tokyonight.toml"]
 live_config_reload = true
 
 [window]
@@ -9,30 +10,6 @@ padding = { x = 0, y = 0 }
 
 [bell]
 duration = 50
-
-[colors]
-cursor = { cursor = "#29b8db", text = "#F0F0F0" }
-primary = { background = "#0F0F0F", foreground = "#F0F0F0" }
-
-[colors.normal]
-black = "#000000"
-blue = "#52A7F6"
-cyan = "#52A7F6"
-green = "#44DDA5"
-magenta = "#DF96F9"
-red = "#FF7799"
-white = "#e5e5e5"
-yellow = "#F9CA6A"
-
-[colors.bright]
-black = "#666666"
-blue = "#52A7F6"
-cyan = "#29b8db"
-green = "#23d18b"
-magenta = "#F878DE"
-red = "#FF7722"
-white = "#e5e5e5"
-yellow = "#F9CA6A"
 
 [font]
 size = 12.0
@@ -48,4 +25,3 @@ style = "Light Italic"
 [font.normal]
 family = "JetBrainsMono Nerd Font"
 style = "Regular"
-
