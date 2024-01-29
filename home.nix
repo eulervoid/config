@@ -114,6 +114,9 @@ in
       if [[ $(uname -m) == 'arm64' ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"
       fi
+      
+      # Add cargo bin directory to PATH
+      export PATH="$PATH:$HOME/.cargo/bin"
     '';
   };
 
