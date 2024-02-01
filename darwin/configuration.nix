@@ -30,6 +30,7 @@
       "vlc"
       "obs"
       "notion"
+      "keka"
     ];
   };
 
