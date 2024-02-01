@@ -41,6 +41,10 @@ in
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     rustup
     fd
+    ouch
+    nix-init
+    nix-update
+    nurl
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
