@@ -22,6 +22,7 @@
       "spotify"
       "dropbox"
       "figma"
+      "framer"
       "obsidian"
       "blender"
       "transmission"
