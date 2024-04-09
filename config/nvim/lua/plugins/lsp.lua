@@ -1,15 +1,14 @@
 local servers = function()
 	-- efm language configs
 	local prettier = require("efmls-configs.formatters.prettier")
-  local ruff = require("efmls-configs.formatters.ruff")
 	local languages = require("efmls-configs.defaults").languages()
 	languages.astro = { prettier }
-  languages.python = { ruff }
 
 	return {
 		clangd = {},
 		gopls = {},
 		pyright = {},
+    ruff_lsp = {},
 		rust_analyzer = {},
 		astro = {
 			root_dir = require("lspconfig").util.root_pattern("package.json", "tsconfig.json"),

@@ -1,4 +1,4 @@
-{ lib, config, pkgs, username, ... }:
+{ lib, pkgs, username, ... }:
 let
   inherit (pkgs) stdenv;
 in
@@ -45,6 +45,7 @@ in
     nix-init
     nix-update
     nurl
+    helix
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
@@ -94,7 +95,7 @@ in
 
   programs.zsh = {
     enable = true;
-    enableAutosuggestions = true;
+    autosuggestion.enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
     history = {
