@@ -146,6 +146,7 @@ require("lazy").setup({
     end,
   },
 
+
   -- {
   --   "nvim-neo-tree/neo-tree.nvim",
   --   branch = "v3.x",
@@ -169,6 +170,12 @@ require("lazy").setup({
   -- IDE like breadcrumb
   -- currently still requires neovim nightly (0.10.x)
   -- { 'Bekaboo/dropbar.nvim', opts={} },
+  
+  -- Dressing.nvim
+  {
+    'stevearc/dressing.nvim',
+    opts = {},
+  },
 
   -- Add indentation guides even on blank lines
   {
