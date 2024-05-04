@@ -126,6 +126,8 @@ in
     '';
   };
 
+  programs.fzf.enable = true;
+
   programs.nushell = {
     enable = true;
   };
