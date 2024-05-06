@@ -15,15 +15,21 @@ in
   home.stateVersion = "23.05";
 
   home.packages = with pkgs; [
-    gh
+    gh                # github cli
+    bat               # cat with syntax highlighting
+    xh                # send http requests
+    jq                # json query tool
+    jless             # less for json with folding
+    htmlq             # html query tool
+    yazi              # cli file browser
+    kondo             # clean up build artifacts
+    rnr               # batch renamer
+    hurl              # http client and testing
     direnv 
     unzip
-    bat
-    jq
-    hurl
     du-dust
+    fd
     ripgrep
-    fzf
     ripgrep-all
     eza
     croc
@@ -33,14 +39,18 @@ in
     comma
     tree
     diskonaut
+    difftastic
+
+    # programming languages
     deno
     nodejs_20
     bun
+    rustup
+    go
+
     ffmpeg
     jetbrains-mono
     (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
-    rustup
-    fd
     ouch
     nix-init
     nix-update
@@ -193,4 +203,17 @@ in
     enableNushellIntegration = true;
   };
 
+  programs.beets = {
+    enable = true;
+    settings = {
+      directory = "~/Music/Beets";
+      library = "~/Music/Beets/library.db";
+      import = { copy = true; };
+      paths = {
+        default = "$artist/$artist - $title";
+        comp = "$artist/$artist - $title";
+        singleton = "$artist/$artist - $title";
+      };
+    };
+  };
 }

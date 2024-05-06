@@ -31,6 +31,7 @@
       "obs"
       "notion"
       "keka"
+      "soulseek"
     ];
   };
 

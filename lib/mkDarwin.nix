@@ -30,6 +30,7 @@ darwin.lib.darwinSystem {
     # Set minimal configuration
     {
       nix.settings.experimental-features = [ "nix-command" "flakes" ];
+      nixpkgs.config.allowUnsupportedSystem = true;
     }
   ]
   # Add additional system configuration modules
