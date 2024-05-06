@@ -40,6 +40,7 @@ in
     tree
     diskonaut
     difftastic
+    lazygit
 
     # programming languages
     deno

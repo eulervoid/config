@@ -56,11 +56,11 @@ local on_attach = function(client, bufnr)
 
   wk.register({
     g = {
-      name = "goto",
-      d = { vim.lsp.buf.definition, "Definition" },
-      t = { vim.lsp.buf.type_definition, "Type definition" },
+      name = "Goto",
+      d = { telescope_builtin.lsp_definitions, "Definition" },
+      t = { telescope_builtin.lsp_type_definitions, "Type definition" },
       r = { telescope_builtin.lsp_references, "References" },
-      I = { vim.lsp.buf.implementation, "Implementation" },
+      I = { telescope_builtin.lsp_implementation, "Implementation" },
       D = { vim.lsp.buf.declaration, "Declaration" },
     },
     K = { vim.lsp.buf.hover, "Hover documentation" },
@@ -71,13 +71,13 @@ local on_attach = function(client, bufnr)
     r = { vim.lsp.buf.rename, "Rename" },
     a = { vim.lsp.buf.code_action, "Code action" },
     w = {
-      name = "workspace",
+      name = "Workspace",
       a = { vim.lsp.buf.add_workspace_folder, "Add folder" },
       r = { vim.lsp.buf.remove_workspace_folder, "Remove folder" },
       l = { list_workspace_folders, "List folders" },
     },
     l = {
-      name = "lsp",
+      name = "Lsp",
       r = { lsp_restart, "Restart" },
       f = { vim.lsp.buf.format, "Format" },
     },
