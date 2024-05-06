@@ -48,6 +48,7 @@ in
     bun
     rustup
     go
+    python312
 
     ffmpeg
     jetbrains-mono
