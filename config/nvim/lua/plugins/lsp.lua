@@ -1,9 +1,4 @@
 local servers = function()
-  -- efm language configs
-  local prettier = require("efmls-configs.formatters.prettier")
-  local languages = require("efmls-configs.defaults").languages()
-  languages.astro = { prettier }
-
   return {
     clangd = {},
     gopls = {},
@@ -20,16 +15,9 @@ local servers = function()
       root_dir = require("lspconfig").util.root_pattern("package.json"),
       single_file_support = false,
     },
-    efm = {
-      filetypes = vim.tbl_keys(languages),
-      settings = {
-        rootMarkers = { ".git/" },
-        languages = languages,
-      },
-      init_options = {
-        documentFormatting = true,
-        documentRangeFormatting = true,
-      },
+    biome = {
+      root_dir = require("lspconfig").util.root_pattern("biome.json", "biome.jsonc"),
+      single_file_support = false,
     },
     lua_ls = {
       settings = {
@@ -110,27 +98,29 @@ return {
     -- Automatically install LSPs to stdpath for neovim
     {
       "williamboman/mason.nvim",
-      opts = {},
+      config = true,
     },
 
     {
       "williamboman/mason-lspconfig.nvim",
       config = function(_, opts)
-        opts.ensure_installed = vim.tbl_keys(servers())
-        local capabilities = require("cmp_nvim_lsp").default_capabilities()
-        capabilities.textDocument.completion.completionItem.snippetSupport = false
-        local mason_lspconfig = require("mason-lspconfig")
-        mason_lspconfig.setup({})
-        mason_lspconfig.setup_handlers({
-          function(server_name)
-            local config = servers()[server_name] or {}
-            config.capabilities = capabilities
-            config.on_attach = on_attach
-            require("lspconfig")[server_name].setup(config)
-          end,
+        local capabilities = vim.lsp.protocol.make_client_capabilities()
+        capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
+        -- capabilities.textDocument.completion.completionItem.snippetSupport = false
+        require("mason-tool-installer").setup({ ensure_installed = vim.tbl_keys(servers() or {}) })
+        require("mason-lspconfig").setup({
+          handlers = {
+            function(server_name)
+              local config = servers()[server_name] or {}
+              config.capabilities = capabilities
+              config.on_attach = on_attach
+              require("lspconfig")[server_name].setup(config)
+            end,
+          }
         })
       end,
       dependencies = {
+        'WhoIsSethDaniel/mason-tool-installer.nvim',
         -- Additional lua configuration, makes nvim stuff amazing!
         { "folke/neodev.nvim", opts = {} },
       },
