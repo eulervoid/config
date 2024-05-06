@@ -60,14 +60,22 @@ return {
           s = { builtin.live_grep, "Find string" },
           d = { builtin.diagnostics, "Find diagnostic" },
           k = { builtin.keymaps, "Find keymaps" },
+          t = { builtin.treesitter, "Find treesitter" },
+          p = { builtin.builtin, "Find picker" },
+        },
+        g = {
+          name = "Git",
+          c = { builtin.git_commits, "Git commits" },
+          b = { builtin.git_bcommits, "Git branch" },
+          s = { builtin.git_status, "Git status" },
         },
       }, { prefix = "<leader>" })
 
       -- Diagnostic keymaps
-      vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "previous diagnostic" })
-      vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "next diagnostic" })
-      vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "floating diagnostic message" })
-      vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "diagnostics list" })
+      vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+      vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+      vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Floating diagnostic message" })
+      vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
     end
   },
 

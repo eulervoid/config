@@ -21,6 +21,12 @@ return {
           bg = colors.bg,
           fg = colors.blue,
         }
+        local prompt = {
+          bg = colors.bg,
+          fg = colors.red,
+        }
+        hl.TelescopePromptBorder = prompt
+        hl.TelescopePromptTitle = prompt
       end,
     },
     init = function()

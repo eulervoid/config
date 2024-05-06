@@ -7,6 +7,8 @@ vim.g.loaded_netrwPlugin = 1
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+vim.g.have_nerd_font = true
+
 -- Install package m  { 'ggananager
 -- https://github.com/folke/lazy.nvim
 -- `:help lazy.nvim.txt` for more info
@@ -26,21 +28,34 @@ vim.opt.rtp:prepend(lazypath)
 -- Plugins
 require("lazy").setup({
 
-  -- Git related plugins
-  "tpope/vim-fugitive",
-  "tpope/vim-rhubarb",
-
   -- Detect tabstop and shiftwidth automatically
   "tpope/vim-sleuth",
+
+  -- Command palette and notifications
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    opts = {
+      -- add any options here
+    },
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+    }
+  },
+
+  -- Nicer dialogs, like rename
+  {
+    'stevearc/dressing.nvim',
+    opts = {},
+  },
 
   -- Useful plugin to show you pending keybinds.
   {
     "folke/which-key.nvim",
+    event = "VimEnter",
     opts = { window = { border = "rounded" } },
   },
-
-  -- Add scrollbars
-  -- { "dstein64/nvim-scrollview", opts = {} },
 
   -- Adds git releated signs to the gutter
   {
@@ -50,19 +65,14 @@ require("lazy").setup({
     },
   },
 
-  {
-    "kylechui/nvim-surround",
-    version = "*",
-    event = "VeryLazy",
-    opts = {},
-  },
-
+  -- Better quick fix list
   -- {
   --   "kevinhwang91/nvim-bqf",
   --   event = "VeryLazy",
   --   opts = {},
   -- },
 
+  -- Jump around
   {
     "folke/flash.nvim",
     event = "VeryLazy",
@@ -111,6 +121,8 @@ require("lazy").setup({
     },
   },
 
+  -- Step through diagnostics
+  -- Needs keymaps..
   {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -146,36 +158,10 @@ require("lazy").setup({
     end,
   },
 
-
-  -- {
-  --   "nvim-neo-tree/neo-tree.nvim",
-  --   branch = "v3.x",
-  --   dependencies = {
-  --     "nvim-lua/plenary.nvim",
-  --     "nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
-  --     "MunifTanjim/nui.nvim",
-  --     -- "3rd/image.nvim", -- Optional image support in preview window: See `# Preview Mode` for more information
-  --   },
-  --   config = function(_, opts)
-  --     require("neo-tree").setup(opts)
-  --     vim.keymap.set("n", "<leader>t", ":Neotree toggle<cr>", {
-  --       noremap = true,
-  --       silent = true,
-  --       nowait = true,
-  --       desc = "Toggle File Tree",
-  --     })
-  --   end,
-  -- },
-
   -- IDE like breadcrumb
   -- currently still requires neovim nightly (0.10.x)
   -- { 'Bekaboo/dropbar.nvim', opts={} },
-  
-  -- Dressing.nvim
-  {
-    'stevearc/dressing.nvim',
-    opts = {},
-  },
+
 
   -- Add indentation guides even on blank lines
   {
@@ -196,6 +182,26 @@ require("lazy").setup({
   -- "gc" to comment visual regions/lines
   { "numToStr/Comment.nvim", opts = {}, lazy = false },
 
+  { -- Collection of various small independent plugins/modules
+    'echasnovski/mini.nvim',
+    config = function()
+      -- Better Around/Inside textobjects
+      --
+      -- Examples:
+      --  - va)  - [V]isually select [A]round [)]paren
+      --  - yinq - [Y]ank [I]nside [N]ext [']quote
+      --  - ci'  - [C]hange [I]nside [']quote
+      require('mini.ai').setup { n_lines = 500 }
+
+      -- Add/delete/replace surroundings (brackets, quotes, etc.)
+      --
+      -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
+      -- - sd'   - [S]urround [D]elete [']quotes
+      -- - sr)'  - [S]urround [R]eplace [)] [']
+      require('mini.surround').setup()
+    end
+  },
+
   { import = "plugins" },
 }, {})
 
@@ -203,46 +209,61 @@ require("lazy").setup({
 -- See `:help vim.o`
 
 -- Set highlight on search
-vim.o.hlsearch = false
+vim.opt.hlsearch = false
 
 -- Make line numbers default
-vim.wo.number = true
-vim.wo.numberwidth = 5
+vim.opt.number = true
+vim.opt.numberwidth = 5
 
 -- Enable mouse mode
-vim.o.mouse = "a"
+vim.opt.mouse = "a"
 
 -- Sync clipboard between OS and Neovim.
 -- See `:help 'clipboard'`
-vim.o.clipboard = "unnamedplus"
+vim.opt.clipboard = "unnamedplus"
 
 -- Enable break indent
-vim.o.breakindent = true
+vim.opt.breakindent = true
 
 -- Save undo history
-vim.o.undofile = true
+vim.opt.undofile = true
 
 -- Case insensitive searching UNLESS /C or capital in search
-vim.o.ignorecase = true
-vim.o.smartcase = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
 
 -- Keep signcolumn on by default
-vim.wo.signcolumn = "yes"
+vim.opt.signcolumn = "yes"
 
 -- Decrease update time
-vim.o.updatetime = 250
-vim.o.timeout = true
-vim.o.timeoutlen = 300
+vim.opt.updatetime = 250
+vim.opt.timeout = true
+vim.opt.timeoutlen = 300
 
 -- Set completeopt to have a better completion experience
-vim.o.completeopt = "menuone,noselect"
+vim.opt.completeopt = "menuone,noselect"
 
--- Use better colors
-vim.o.termguicolors = true
+-- Configure how new splits should be opened
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+
+-- Sets how neovim will display certain whitespace characters in the editor.
+--  See `:help 'list'`
+--  and `:help 'listchars'`
+-- vim.opt.list = true
+-- vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+
+-- Preview substitutions live, as you type!
+vim.opt.inccommand = 'split'
+
+-- Show which line your cursor is on
+vim.opt.cursorline = true
+
+-- Minimal number of screen lines to keep above and below the cursor.
+vim.opt.scrolloff = 10
+
 
 -- [[ Basic Keymaps ]]
-
-local default_opts = { noremap = true, silent = true }
 
 -- Keymaps for better default experience
 -- See `:help vim.keymap.set()`
@@ -253,40 +274,40 @@ vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = tr
 vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Better escape using jk in insert and terminal mode
--- vim.keymap.set("i", "jk", "<ESC>", default_opts)
--- vim.keymap.set("t", "jk", "<C-\\><C-n>", default_opts)
+-- vim.keymap.set("i", "jk", "<ESC>")
+-- vim.keymap.set("t", "jk", "<C-\\><C-n>")
 
 -- Better indent
-vim.keymap.set("v", "<", "<gv", default_opts)
-vim.keymap.set("v", ">", ">gv", default_opts)
+vim.keymap.set("v", "<", "<gv")
+vim.keymap.set("v", ">", ">gv")
 
 -- Switch buffer
-vim.keymap.set("n", "<S-h>", ":bprevious<CR>", default_opts)
-vim.keymap.set("n", "<S-l>", ":bnext<CR>", default_opts)
+vim.keymap.set("n", "<S-h>", ":bprevious<CR>")
+vim.keymap.set("n", "<S-l>", ":bnext<CR>")
 
 -- Cancel search highlighting with ESC
-vim.keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", default_opts)
+vim.keymap.set("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>")
 
 -- Move selected line / block of text in visual mode
-vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv", default_opts)
-vim.keymap.set("x", "J", ":move '>+1<CR>gv-gv", default_opts)
+vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv")
+vim.keymap.set("x", "J", ":move '>+1<CR>gv-gv")
 
 -- Disable arrow keys to finally get used to hjkl
-vim.keymap.set("n", "<left>", "<nop>", default_opts)
-vim.keymap.set("n", "<right>", "<nop>", default_opts)
-vim.keymap.set("n", "<up>", "<nop>", default_opts)
-vim.keymap.set("n", "<down>", "<nop>", default_opts)
+vim.keymap.set("n", "<left>", "<nop>")
+vim.keymap.set("n", "<right>", "<nop>")
+vim.keymap.set("n", "<up>", "<nop>")
+vim.keymap.set("n", "<down>", "<nop>")
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()`
-local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.highlight.on_yank()
-  end,
-  group = highlight_group,
-  pattern = "*",
-})
+-- local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
+-- vim.api.nvim_create_autocmd("TextYankPost", {
+--   callback = function()
+--     vim.highlight.on_yank()
+--   end,
+--   group = highlight_group,
+--   pattern = "*",
+-- })
 
 -- Set diagnostic signs
 local signs = {
