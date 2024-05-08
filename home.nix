@@ -20,6 +20,7 @@ in
     xh                # send http requests
     jq                # json query tool
     jless             # less for json with folding
+    fx                # better jless with the option to view strings
     htmlq             # html query tool
     yazi              # cli file browser
     kondo             # clean up build artifacts
