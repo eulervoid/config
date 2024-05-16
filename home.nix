@@ -42,6 +42,8 @@ in
     diskonaut
     difftastic
     lazygit
+    lazydocker
+    age
 
     # programming languages
     deno
