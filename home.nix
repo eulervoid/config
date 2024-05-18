@@ -219,6 +219,14 @@ in
         comp = "$artist/$artist - $title";
         singleton = "$artist/$artist - $title";
       };
+      plugins = ["spotify" "fromfilename" "smartplaylist"];
+      smartplaylist = {
+        playlist_dir = "~/Music/Beets/_Playlists";
+        playlists = [{
+          name = "shell_only.m3u";
+          query = "comments:shell_only";
+        }];
+      };
     };
   };
 }
