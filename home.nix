@@ -26,6 +26,7 @@ in
     kondo             # clean up build artifacts
     rnr               # batch renamer
     hurl              # http client and testing
+    serpl             # project wide search and replace
     direnv 
     unzip
     du-dust

@@ -126,11 +126,6 @@ return {
       },
     },
 
-    {
-      "creativenull/efmls-configs-nvim",
-      version = "v1.x.x",
-    },
-
     -- Useful status updates
     {
       "j-hui/fidget.nvim",
