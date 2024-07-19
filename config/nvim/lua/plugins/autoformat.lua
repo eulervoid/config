@@ -1,20 +1,20 @@
 return { -- Autoformat
-  'stevearc/conform.nvim',
+  "stevearc/conform.nvim",
   lazy = false,
   keys = {
     {
-      '<leader>f',
+      "<leader>cf",
       function()
-        require('conform').format { async = true, lsp_fallback = true }
+        require("conform").format { async = true, lsp_fallback = true }
       end,
-      mode = '',
-      desc = '[F]ormat buffer',
+      mode = "",
+      desc = "Format buffer",
     },
   },
   opts = {
     notify_on_error = false,
     format_on_save = function(bufnr)
-      -- Disable "format_on_save lsp_fallback" for languages that don't
+      -- Disable "format_on_save lsp_fallback" for languages that don"t
       -- have a well standardized coding style. You can add additional
       -- languages here or re-enable it for the disabled ones.
       local disable_filetypes = { c = true, cpp = true }
@@ -24,7 +24,7 @@ return { -- Autoformat
       }
     end,
     formatters_by_ft = {
-      lua = { 'stylua' },
+      lua = { "stylua" },
       python = { "ruff" },
       javascript = { "biome" },
       javascriptreact = { "biome" },

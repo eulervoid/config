@@ -41,11 +41,6 @@ local on_attach = function(client, bufnr)
   local wk = require("which-key")
   local telescope_builtin = require("telescope.builtin")
 
-  -- Key mapping helper
-  local nmap = function(keys, func, desc)
-    vim.keymap.set("n", keys, func, { buffer = bufnr, desc = desc })
-  end
-
   local list_workspace_folders = function()
     print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
   end
@@ -54,36 +49,25 @@ local on_attach = function(client, bufnr)
     vim.cmd("LspRestart " .. client.id)
   end
 
-  wk.register({
-    g = {
-      name = "Goto",
-      d = { telescope_builtin.lsp_definitions, "Definition" },
-      t = { telescope_builtin.lsp_type_definitions, "Type definition" },
-      r = { telescope_builtin.lsp_references, "References" },
-      I = { telescope_builtin.lsp_implementation, "Implementation" },
-      D = { vim.lsp.buf.declaration, "Declaration" },
-    },
-    K = { vim.lsp.buf.hover, "Hover documentation" },
-    ["C-k"] = { vim.lsp.buf.signature_help, "Signature documentation" },
-  }, { buffer = bufnr })
-
-  wk.register({
-    r = { vim.lsp.buf.rename, "Rename" },
-    a = { vim.lsp.buf.code_action, "Code action" },
-    w = {
-      name = "Workspace",
-      a = { vim.lsp.buf.add_workspace_folder, "Add folder" },
-      r = { vim.lsp.buf.remove_workspace_folder, "Remove folder" },
-      l = { list_workspace_folders, "List folders" },
-    },
-    l = {
-      name = "Lsp",
-      r = { lsp_restart, "Restart" },
-      f = { vim.lsp.buf.format, "Format" },
-    },
-  }, {
-    prefix = "<leader>",
+  wk.add({
     buffer = bufnr,
+    { "g",          group = "Go to" },
+    { "gd",         telescope_builtin.lsp_definitions,      desc = "Definition" },
+    { "gt",         telescope_builtin.lsp_type_definitions, desc = "Type definition" },
+    { "gr",         telescope_builtin.lsp_references,       desc = "References" },
+    { "gI",         telescope_builtin.lsp_implementation,   desc = "Implementation" },
+    { "gD",         vim.lsp.buf.declaration,                desc = "Declaration" },
+    { "K",          vim.lsp.buf.hover,                      desc = "Hover documentation" },
+    { "C-k",        vim.lsp.buf.signature_help,             desc = "Signature documentation" },
+    { "<leader>r",  vim.lsp.buf.rename,                     desc = "Rename" },
+    { "<leader>a",  vim.lsp.buf.code_action,                desc = "Code action" },
+    { "<leader>w",  group = "Workspace" },
+    { "<leader>wa", vim.lsp.buf.add_workspace_folder,       desc = "Add folder" },
+    { "<leader>wr", vim.lsp.buf.remove_workspace_folder,    desc = "Remove folder" },
+    { "<leader>wl", list_workspace_folders,                 desc = "List folders" },
+    { "<leader>l",  group = "Lsp" },
+    { "<leader>lr", lsp_restart,                            desc = "Restart" },
+    { "<leader>lf", vim.lsp.buf.format,                     desc = "Format" },
   })
 
   -- Create a command `:Format` local to the LSP buffer
@@ -129,12 +113,7 @@ return {
     -- Useful status updates
     {
       "j-hui/fidget.nvim",
-      branch = "legacy",
-      opts = {
-        text = {
-          spinner = "circle_halves",
-        },
-      },
+      opts = {},
     },
 
     -- Peek definitions, references, etc

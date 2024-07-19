@@ -49,33 +49,25 @@ return {
       end
 
       local wk = require("which-key")
-      wk.register({
-        f = {
-          name = "Find",
-          f = { find_files, "Find file" },
-          a = { find_all, "Find all" },
-          r = { builtin.oldfiles, "Find recent" },
-          b = { builtin.buffers, "Find buffer" },
-          h = { builtin.help_tags, "Find help tag" },
-          s = { builtin.live_grep, "Find string" },
-          d = { builtin.diagnostics, "Find diagnostic" },
-          k = { builtin.keymaps, "Find keymaps" },
-          t = { builtin.treesitter, "Find treesitter" },
-          p = { builtin.builtin, "Find picker" },
-        },
-        g = {
-          name = "Git",
-          c = { builtin.git_commits, "Git commits" },
-          b = { builtin.git_bcommits, "Git branch" },
-          s = { builtin.git_status, "Git status" },
-        },
-      }, { prefix = "<leader>" })
-
-      -- Diagnostic keymaps
-      vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
-      vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
-      vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Floating diagnostic message" })
-      vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
+      wk.add({
+        -- Find
+        { "<leader>f",  group = "Find" },
+        { "<leader>ff", find_files,           desc = "Find file" },
+        { "<leader>fa", find_all,             desc = "Find all" },
+        { "<leader>fr", builtin.oldfiles,     desc = "Find recent" },
+        { "<leader>fb", builtin.buffers,      desc = "Find buffer" },
+        { "<leader>fh", builtin.help_tags,    desc = "Find help tag" },
+        { "<leader>fs", builtin.live_grep,    desc = "Find string" },
+        { "<leader>fd", builtin.diagnostics,  desc = "Find diagnostic" },
+        { "<leader>fk", builtin.keymaps,      desc = "Find keymaps" },
+        { "<leader>ft", builtin.treesitter,   desc = "Find treesitter" },
+        { "<leader>fp", builtin.builtin,      desc = "Find picker" },
+        -- Git
+        { "<leader>g",  group = "Git" },
+        { "<leader>gc", builtin.git_commits,  desc = "Git commits" },
+        { "<leader>gb", builtin.git_bcommits, desc = "Git branch" },
+        { "<leader>gs", builtin.git_status,   desc = "Git status" },
+      })
     end
   },
 

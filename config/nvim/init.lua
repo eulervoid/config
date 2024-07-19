@@ -35,9 +35,7 @@ require("lazy").setup({
   {
     "folke/noice.nvim",
     event = "VeryLazy",
-    opts = {
-      -- add any options here
-    },
+    opts = {},
     dependencies = {
       "MunifTanjim/nui.nvim",
       "rcarriga/nvim-notify",
@@ -47,6 +45,7 @@ require("lazy").setup({
   -- Nicer dialogs, like rename
   {
     'stevearc/dressing.nvim',
+    event = "VeryLazy",
     opts = {},
   },
 
@@ -54,7 +53,7 @@ require("lazy").setup({
   {
     "folke/which-key.nvim",
     event = "VimEnter",
-    opts = { window = { border = "rounded" } },
+    opts = { win = { border = "rounded" } },
   },
 
   -- Adds git releated signs to the gutter
@@ -65,59 +64,26 @@ require("lazy").setup({
     },
   },
 
-  -- Better quick fix list
-  -- {
-  --   "kevinhwang91/nvim-bqf",
-  --   event = "VeryLazy",
-  --   opts = {},
-  -- },
+  {
+    'Wansmer/treesj',
+    keys = {
+      { "<leader>j", mode = { "n" }, function() require("treesj").toggle() end, desc = "Join Toggle" },
+    },
+    opts = { use_default_keymaps = false },
+  },
 
   -- Jump around
   {
     "folke/flash.nvim",
     event = "VeryLazy",
     opts = {},
+    -- stylua: ignore
     keys = {
-      {
-        "s",
-        mode = { "n", "x", "o" },
-        function()
-          require("flash").jump()
-        end,
-        desc = "Flash",
-      },
-      {
-        "S",
-        mode = { "n", "o", "x" },
-        function()
-          require("flash").treesitter()
-        end,
-        desc = "Flash Treesitter",
-      },
-      {
-        "r",
-        mode = "o",
-        function()
-          require("flash").remote()
-        end,
-        desc = "Remote Flash",
-      },
-      {
-        "R",
-        mode = { "o", "x" },
-        function()
-          require("flash").treesitter_search()
-        end,
-        desc = "Treesitter Search",
-      },
-      {
-        "<c-s>",
-        mode = { "c" },
-        function()
-          require("flash").toggle()
-        end,
-        desc = "Toggle Flash Search",
-      },
+      { "m",     mode = { "n", "x", "o" }, function() require("flash").jump() end,              desc = "Flash" },
+      { "M",     mode = { "n", "x", "o" }, function() require("flash").treesitter() end,        desc = "Flash Treesitter" },
+      { "n",     mode = { "o" },           function() require("flash").remote() end,            desc = "Remote Flash" },
+      { "N",     mode = { "o", "x" },      function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
+      { "<c-s>", mode = { "c" },           function() require("flash").toggle() end,            desc = "Toggle Flash Search" },
     },
   },
 
@@ -146,22 +112,11 @@ require("lazy").setup({
   {
     "nvim-tree/nvim-tree.lua",
     event = "VeryLazy",
+    keys = {
+      { "<leader>t", mode = "n", "<cmd>NvimTreeToggle<cr>", desc = "Toggle Tree" }
+    },
     opts = {},
-    config = function(_, opts)
-      require("nvim-tree").setup(opts)
-      vim.keymap.set("n", "<leader>t", require("nvim-tree.api").tree.toggle, {
-        noremap = true,
-        silent = true,
-        nowait = true,
-        desc = "Toggle File Tree",
-      })
-    end,
   },
-
-  -- IDE like breadcrumb
-  -- currently still requires neovim nightly (0.10.x)
-  -- { 'Bekaboo/dropbar.nvim', opts={} },
-
 
   -- Add indentation guides even on blank lines
   {
@@ -294,6 +249,12 @@ vim.keymap.set("n", "<left>", "<nop>")
 vim.keymap.set("n", "<right>", "<nop>")
 vim.keymap.set("n", "<up>", "<nop>")
 vim.keymap.set("n", "<down>", "<nop>")
+
+-- Diagnostics
+vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Floating diagnostic message" })
+vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()`
