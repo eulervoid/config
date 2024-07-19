@@ -24,6 +24,7 @@ return {
       'tsx',
       'typescript',
       'vim',
+      'vimdoc',
       'ledger',
       'markdown',
       'markdown_inline',
@@ -31,7 +32,8 @@ return {
       'yaml',
       'astro',
       'json',
-      'nix'
+      'nix',
+      'regex',
     },
     auto_install = false,
     highlight = { enable = true },

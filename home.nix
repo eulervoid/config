@@ -45,10 +45,12 @@ in
     lazygit
     lazydocker
     age
+    wget
 
     # programming languages
     deno
-    nodejs_20
+    nodejs_22
+    pnpm
     bun
     rustup
     go
