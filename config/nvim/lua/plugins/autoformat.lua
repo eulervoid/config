@@ -1,6 +1,6 @@
 return { -- Autoformat
   "stevearc/conform.nvim",
-  lazy = false,
+  lazy = "VeryLazy",
   keys = {
     {
       "<leader>cf",
@@ -26,11 +26,21 @@ return { -- Autoformat
     formatters_by_ft = {
       lua = { "stylua" },
       python = { "ruff" },
-      javascript = { "biome" },
-      javascriptreact = { "biome" },
-      typescript = { "biome" },
-      typescriptreact = { "biome" },
-      json = { "biome" }
+      javascript = { "prettierd", "biome", stop_after_first = true },
+      javascriptreact = { "prettierd", "biome", stop_after_first = true },
+      typescript = { "prettierd", "biome", stop_after_first = true },
+      typescriptreact = { "prettierd", "biome", stop_after_first = true },
+      json = { "prettierd", "biome", stop_after_first = true },
     },
-  },
+    formatters = {
+      prettierd = function ()
+        return {
+          command = "prettierd",
+          -- only run when prettierrc is in root
+          cwd = require("conform.util").root_file({ ".prettierrc.mjs" }),
+          require_cwd = true,
+        }
+      end
+    }
+  }
 }
