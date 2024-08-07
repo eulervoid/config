@@ -39,18 +39,18 @@ require("lazy").setup({
     dependencies = {
       "MunifTanjim/nui.nvim",
       "rcarriga/nvim-notify",
-    }
+    },
   },
 
   {
     "folke/todo-comments.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
-    opts = {}
+    opts = {},
   },
 
   -- Nicer dialogs, like rename
   {
-    'stevearc/dressing.nvim',
+    "stevearc/dressing.nvim",
     event = "VeryLazy",
     opts = {},
   },
@@ -71,9 +71,16 @@ require("lazy").setup({
   },
 
   {
-    'Wansmer/treesj',
+    "Wansmer/treesj",
     keys = {
-      { "<leader>j", mode = { "n" }, function() require("treesj").toggle() end, desc = "Join Toggle" },
+      {
+        "<leader>j",
+        mode = { "n" },
+        function()
+          require("treesj").toggle()
+        end,
+        desc = "Join Toggle",
+      },
     },
     opts = { use_default_keymaps = false },
   },
@@ -119,7 +126,7 @@ require("lazy").setup({
     "nvim-tree/nvim-tree.lua",
     event = "VeryLazy",
     keys = {
-      { "<leader>t", mode = "n", "<cmd>NvimTreeToggle<cr>", desc = "Toggle Tree" }
+      { "<leader>t", mode = "n", "<cmd>NvimTreeToggle<cr>", desc = "Toggle Tree" },
     },
     opts = {},
   },
@@ -141,7 +148,7 @@ require("lazy").setup({
   },
 
   { -- Collection of various small independent plugins/modules
-    'echasnovski/mini.nvim',
+    "echasnovski/mini.nvim",
     config = function()
       -- Better Around/Inside textobjects
       --
@@ -149,15 +156,15 @@ require("lazy").setup({
       --  - va)  - [V]isually select [A]round [)]paren
       --  - yinq - [Y]ank [I]nside [N]ext [']quote
       --  - ci'  - [C]hange [I]nside [']quote
-      require('mini.ai').setup { n_lines = 500 }
+      require("mini.ai").setup({ n_lines = 500 })
 
       -- Add/delete/replace surroundings (brackets, quotes, etc.)
       --
       -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
       -- - sd'   - [S]urround [D]elete [']quotes
       -- - sr)'  - [S]urround [R]eplace [)] [']
-      require('mini.surround').setup()
-    end
+      require("mini.surround").setup()
+    end,
   },
 
   { import = "plugins" },
@@ -212,14 +219,13 @@ vim.opt.splitbelow = true
 -- vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Preview substitutions live, as you type!
-vim.opt.inccommand = 'split'
+vim.opt.inccommand = "split"
 
 -- Show which line your cursor is on
 vim.opt.cursorline = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
-
 
 -- [[ Basic Keymaps ]]
 

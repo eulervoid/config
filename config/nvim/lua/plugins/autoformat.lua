@@ -1,6 +1,7 @@
 return { -- Autoformat
   "stevearc/conform.nvim",
-  lazy = "VeryLazy",
+  event = { "BufWritePre" },
+  cmd = { "ConformInfo" },
   keys = {
     {
       "<leader>cf",
@@ -17,7 +18,14 @@ return { -- Autoformat
       -- Disable "format_on_save lsp_fallback" for languages that don"t
       -- have a well standardized coding style. You can add additional
       -- languages here or re-enable it for the disabled ones.
-      local disable_filetypes = { c = true, cpp = true }
+      local disable_filetypes = {
+        c = true,
+        cpp = true,
+        typescript = true,
+        javascript = true,
+        typescriptreact = true,
+        javascriptreact = true,
+      }
       return {
         timeout_ms = 500,
         lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
@@ -33,7 +41,7 @@ return { -- Autoformat
       json = { "prettierd", "biome", stop_after_first = true },
     },
     formatters = {
-      prettierd = function ()
+      prettierd = function()
         return {
           command = "prettierd",
           -- only run when prettierrc is in root
