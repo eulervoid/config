@@ -8,12 +8,15 @@ return { -- Autoformat
       function()
         require("conform").format { async = true, lsp_fallback = true }
       end,
-      mode = "",
+      mode = "n",
       desc = "Format buffer",
     },
   },
   opts = {
-    notify_on_error = false,
+    -- notify_on_error = false,
+    default_format_opts = {
+      lsp_format = "fallback",
+    },
     format_on_save = function(bufnr)
       -- Disable "format_on_save lsp_fallback" for languages that don"t
       -- have a well standardized coding style. You can add additional
