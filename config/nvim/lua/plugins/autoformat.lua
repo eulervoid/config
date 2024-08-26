@@ -6,15 +6,18 @@ return { -- Autoformat
     {
       "<leader>cf",
       function()
-        require("conform").format { async = true, lsp_fallback = true }
+        require("conform").format({ async = false, lsp_fallback = true })
       end,
       mode = "n",
       desc = "Format buffer",
     },
   },
   opts = {
-    -- notify_on_error = false,
+    notify_on_error = false,
     default_format_opts = {
+      timeout_ms = 1000,
+      async = false,
+      quiet = false,
       lsp_format = "fallback",
     },
     format_on_save = function(bufnr)
@@ -36,7 +39,7 @@ return { -- Autoformat
     end,
     formatters_by_ft = {
       lua = { "stylua" },
-      python = { "ruff" },
+      python = { "ruff_format", "ruff_organize_imports" },
       javascript = { "prettierd", "biome", stop_after_first = true },
       javascriptreact = { "prettierd", "biome", stop_after_first = true },
       typescript = { "prettierd", "biome", stop_after_first = true },
@@ -51,7 +54,7 @@ return { -- Autoformat
           cwd = require("conform.util").root_file({ ".prettierrc.mjs" }),
           require_cwd = true,
         }
-      end
-    }
-  }
+      end,
+    },
+  },
 }
