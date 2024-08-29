@@ -46,6 +46,13 @@ in
     lazydocker
     age
     wget
+    ffmpeg
+    ouch            # compression
+    nix-init
+    nix-update
+    nurl
+    helix
+    hledger
 
     # programming languages
     deno
@@ -57,15 +64,7 @@ in
     python312
     gleam
 
-    ffmpeg
-    jetbrains-mono
-    (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
-    ouch
-    nix-init
-    nix-update
-    nurl
-    helix
-    hledger
+    jetbrains-mono (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
     # dropbox
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
