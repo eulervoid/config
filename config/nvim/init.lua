@@ -212,6 +212,12 @@ vim.opt.completeopt = "menuone,noselect"
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
+-- Indentation defaults
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 4
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`

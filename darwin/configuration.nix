@@ -12,7 +12,7 @@
     enable = true;
     casks = [
       "alacritty"
-      "rio"
+      "wezterm"
       "raycast"
       "1password"
       "1password-cli"
