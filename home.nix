@@ -19,6 +19,7 @@ in
     bat               # cat with syntax highlighting
     xh                # send http requests
     jq                # json query tool
+    jd-diff-patch     # json diff and patch
     jless             # less for json with folding
     fx                # better jless with the option to view strings
     htmlq             # html query tool
