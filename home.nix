@@ -33,7 +33,7 @@ in
     du-dust
     fd
     ripgrep
-    ripgrep-all
+    # ripgrep-all
     eza
     croc
     bacon

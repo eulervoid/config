@@ -16,6 +16,8 @@
       init.defaultBranch = "main";
       gpg.format = "ssh";
       gpg.ssh.program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+      push.default = "simple";
+      push.autoSetupRemote = "true";
     };
   };
 }

@@ -1,3 +1,4 @@
+[general]
 import = ["~/.config/alacritty/tokyonight.toml"]
 live_config_reload = true
 
