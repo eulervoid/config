@@ -33,6 +33,7 @@ in
     du-dust
     fd
     ripgrep
+    ast-grep
     # ripgrep-all
     eza
     croc
@@ -62,8 +63,8 @@ in
     bun
     rustup
     go
-    python312
     gleam
+    uv
 
     jetbrains-mono (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
 
@@ -212,25 +213,25 @@ in
     enableNushellIntegration = true;
   };
 
-  programs.beets = {
-    enable = true;
-    settings = {
-      directory = "~/Music/Beets";
-      library = "~/Music/Beets/library.db";
-      import = { copy = true; };
-      paths = {
-        default = "$artist/$artist - $title";
-        comp = "$artist/$artist - $title";
-        singleton = "$artist/$artist - $title";
-      };
-      plugins = ["spotify" "fromfilename" "smartplaylist"];
-      smartplaylist = {
-        playlist_dir = "~/Music/Beets/_Playlists";
-        playlists = [{
-          name = "shell_only.m3u";
-          query = "comments:shell_only";
-        }];
-      };
-    };
-  };
+  # programs.beets = {
+  #   enable = true;
+  #   settings = {
+  #     directory = "~/Music/Beets";
+  #     library = "~/Music/Beets/library.db";
+  #     import = { copy = true; };
+  #     paths = {
+  #       default = "$artist/$artist - $title";
+  #       comp = "$artist/$artist - $title";
+  #       singleton = "$artist/$artist - $title";
+  #     };
+  #     plugins = ["spotify" "fromfilename" "smartplaylist"];
+  #     smartplaylist = {
+  #       playlist_dir = "~/Music/Beets/_Playlists";
+  #       playlists = [{
+  #         name = "shell_only.m3u";
+  #         query = "comments:shell_only";
+  #       }];
+  #     };
+  #   };
+  # };
 }

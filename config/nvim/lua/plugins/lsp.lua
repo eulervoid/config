@@ -51,26 +51,26 @@ local on_attach = function(client, bufnr)
 
   wk.add({
     buffer = bufnr,
-    { "g",          group = "Go to" },
-    { "gd",         telescope_builtin.lsp_definitions,      desc = "Definition" },
-    { "gt",         telescope_builtin.lsp_type_definitions, desc = "Type definition" },
-    { "gr",         telescope_builtin.lsp_references,       desc = "References" },
-    { "gI",         telescope_builtin.lsp_implementation,   desc = "Implementation" },
-    { "gD",         vim.lsp.buf.declaration,                desc = "Declaration" },
-    { "K",          vim.lsp.buf.hover,                      desc = "Hover documentation" },
-    { "gK",         vim.lsp.buf.signature_help,             desc = "Signature documentation" },
-    { "c-k",        vim.lsp.buf.signature_help,             desc = "Signature documentation",    mode = { "i" } },
-    { "<leader>cc", vim.lsp.codelens.run,                   desc = "Run Codelens",               mode = { "n", "v" } },
-    { "<leader>cC", vim.lsp.codelens.refresh,               desc = "Refresh & Display Codelens", mode = { "n" } },
-    { "<leader>cr", vim.lsp.buf.rename,                     desc = "Rename" },
-    { "<leader>ca", vim.lsp.buf.code_action,                desc = "Code action" },
-    { "<leader>w",  group = "Workspace" },
-    { "<leader>wa", vim.lsp.buf.add_workspace_folder,       desc = "Add folder" },
-    { "<leader>wr", vim.lsp.buf.remove_workspace_folder,    desc = "Remove folder" },
-    { "<leader>wl", list_workspace_folders,                 desc = "List folders" },
-    { "<leader>l",  group = "Lsp" },
-    { "<leader>lr", lsp_restart,                            desc = "Restart" },
-    { "<leader>lf", vim.lsp.buf.format,                     desc = "Format" },
+    { "g", group = "Go to" },
+    { "gd", telescope_builtin.lsp_definitions, desc = "Definition" },
+    { "gt", telescope_builtin.lsp_type_definitions, desc = "Type definition" },
+    { "gr", telescope_builtin.lsp_references, desc = "References" },
+    { "gI", telescope_builtin.lsp_implementation, desc = "Implementation" },
+    { "gD", vim.lsp.buf.declaration, desc = "Declaration" },
+    -- { "K",          vim.lsp.buf.hover,                      desc = "Hover documentation" },
+    { "gK", vim.lsp.buf.signature_help, desc = "Signature documentation" },
+    { "<c-k>", vim.lsp.buf.signature_help, desc = "Signature documentation", mode = { "i" } },
+    { "<leader>cl", vim.lsp.codelens.run, desc = "Run Codelens", mode = { "n", "v" } },
+    { "<leader>clr", vim.lsp.codelens.refresh, desc = "Refresh & Display Codelens", mode = { "n" } },
+    { "<leader>cr", vim.lsp.buf.rename, desc = "Rename" },
+    { "<leader>ca", vim.lsp.buf.code_action, desc = "Code action" },
+    { "<leader>w", group = "Workspace" },
+    { "<leader>wa", vim.lsp.buf.add_workspace_folder, desc = "Add folder" },
+    { "<leader>wr", vim.lsp.buf.remove_workspace_folder, desc = "Remove folder" },
+    { "<leader>wl", list_workspace_folders, desc = "List folders" },
+    { "<leader>l", group = "Lsp" },
+    { "<leader>lr", lsp_restart, desc = "Restart" },
+    { "<leader>lf", vim.lsp.buf.format, desc = "Format" },
   })
 
   -- Create a command `:Format` local to the LSP buffer
@@ -92,7 +92,7 @@ return {
       "williamboman/mason-lspconfig.nvim",
       config = function(_, opts)
         local capabilities = vim.lsp.protocol.make_client_capabilities()
-        capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
+        capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
         -- capabilities.textDocument.completion.completionItem.snippetSupport = false
         require("mason-tool-installer").setup({ ensure_installed = vim.tbl_keys(servers() or {}) })
         require("mason-lspconfig").setup({
@@ -103,11 +103,11 @@ return {
               config.on_attach = on_attach
               require("lspconfig")[server_name].setup(config)
             end,
-          }
+          },
         })
       end,
       dependencies = {
-        'WhoIsSethDaniel/mason-tool-installer.nvim',
+        "WhoIsSethDaniel/mason-tool-installer.nvim",
         -- Additional lua configuration, makes nvim stuff amazing!
         { "folke/neodev.nvim", opts = {} },
       },

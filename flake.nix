@@ -3,7 +3,7 @@
 
   inputs = {
     # Specify the sources of nixpkgs, nix-darwin and home-manager
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/master";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-23.11";
     darwin = {
       url = "github:LnL7/nix-darwin";

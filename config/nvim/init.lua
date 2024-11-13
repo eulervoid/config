@@ -74,13 +74,14 @@ require("lazy").setup({
   {
     "NeogitOrg/neogit",
     dependencies = {
-      "nvim-lua/plenary.nvim",         -- required
-      "sindrets/diffview.nvim",        -- optional, diff integration
+      "nvim-lua/plenary.nvim", -- required
+      "sindrets/diffview.nvim", -- optional, diff integration
       "nvim-telescope/telescope.nvim", -- optional
     },
-    config = true
+    opts = {},
   },
 
+  -- <leader>j for joining lines
   {
     "Wansmer/treesj",
     keys = {
@@ -176,6 +177,55 @@ require("lazy").setup({
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require("mini.surround").setup()
     end,
+  },
+
+  -- AI helper
+  {
+    "olimorris/codecompanion.nvim",
+    event = "VeryLazy",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+      "hrsh7th/nvim-cmp", -- Optional: For using slash commands and variables in the chat buffer
+      "nvim-telescope/telescope.nvim", -- Optional: For using slash commands
+      { "stevearc/dressing.nvim", opts = {} }, -- Optional: Improves `vim.ui.select`
+    },
+    opts = {
+      display = {
+        action_palette = {
+          provider = "default", -- "telescope",
+        },
+        diff = {
+          provider = "default", -- "mini_diff",
+        },
+      },
+      strategies = {
+        chat = {
+          adapter = "anthropic",
+        },
+        inline = {
+          adapter = "anthropic",
+        },
+      },
+      adapters = {
+        anthropic = function()
+          return require("codecompanion.adapters").extend("anthropic", {
+            env = {
+              api_key = 'cmd:op read "op://Personal/Anthropic API Key/credential" --no-newline',
+            },
+          })
+        end,
+      },
+    },
+    config = function(_, opts)
+      require("codecompanion").setup(opts)
+      vim.cmd([[cab cc CodeCompanion]])
+    end,
+    keys = {
+      { "cc", group = "CodeCompanion", desc = "CodeCompanion" },
+      { "<leader>cca", mode = "n", "<cmd>CodeCompanionActions<cr>", desc = "CodeCompanion Actions" },
+      { "<leader>ccc", mode = "n", "<cmd>CodeCompanionChat Toggle<cr>", desc = "CodeCompanion Chat" },
+    },
   },
 
   { import = "plugins" },
