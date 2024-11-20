@@ -146,7 +146,11 @@ in
     '';
   };
 
-  programs.fzf.enable = true;
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    enableBashIntegration = true;
+  };
 
   programs.nushell = {
     enable = true;
@@ -168,6 +172,7 @@ in
     enable = true;
     enableZshIntegration = true;
     enableNushellIntegration = true;
+    enableBashIntegration = true;
     settings = {
       add_newline = true;
       scan_timeout = 5;
@@ -196,6 +201,13 @@ in
         "$character"
       ];
     };
+  };
+
+  programs.carapace = {
+    enable = true;
+    enableZshIntegration = true;
+    enableNushellIntegration = true;
+    enableBashIntegration = true;
   };
 
   programs.atuin = {
