@@ -51,7 +51,7 @@ return { -- Autoformat
         return {
           command = "prettierd",
           -- only run when prettierrc is in root
-          cwd = require("conform.util").root_file({ ".prettierrc.mjs" }),
+          cwd = require("conform.util").root_file({ ".prettierrc.mjs", ".prettierrc.cjs" }),
           require_cwd = true,
         }
       end,
