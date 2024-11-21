@@ -81,22 +81,6 @@ require("lazy").setup({
     opts = {},
   },
 
-  -- <leader>j for joining lines
-  {
-    "Wansmer/treesj",
-    keys = {
-      {
-        "<leader>j",
-        mode = { "n" },
-        function()
-          require("treesj").toggle()
-        end,
-        desc = "Join Toggle",
-      },
-    },
-    opts = { use_default_keymaps = false },
-  },
-
   -- Jump around
   {
     "folke/flash.nvim",
@@ -113,11 +97,43 @@ require("lazy").setup({
   },
 
   -- Step through diagnostics
-  -- Needs keymaps..
   {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {},
+    keys = {
+      { "x", group = "Trouble" },
+      {
+        "<leader>xx",
+        "<cmd>Trouble diagnostics toggle<cr>",
+        desc = "Diagnostics (Trouble)",
+      },
+      {
+        "<leader>xX",
+        "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+        desc = "Buffer Diagnostics (Trouble)",
+      },
+      {
+        "<leader>xs",
+        "<cmd>Trouble symbols toggle focus=false<cr>",
+        desc = "Symbols (Trouble)",
+      },
+      {
+        "<leader>xl",
+        "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+        desc = "LSP Definitions / references / ... (Trouble)",
+      },
+      {
+        "<leader>xL",
+        "<cmd>Trouble loclist toggle<cr>",
+        desc = "Location List (Trouble)",
+      },
+      {
+        "<leader>xQ",
+        "<cmd>Trouble qflist toggle<cr>",
+        desc = "Quickfix List (Trouble)",
+      },
+    },
   },
 
   -- Set lualine as statusline
@@ -140,12 +156,15 @@ require("lazy").setup({
     keys = {
       { "<leader>t", mode = "n", "<cmd>NvimTreeToggle<cr>", desc = "Toggle Tree" },
     },
-    opts = {},
+    opts = {
+      view = { signcolumn = "no" },
+    },
   },
 
   -- Add indentation guides even on blank lines
   {
     "lukas-reineke/indent-blankline.nvim",
+    event = { "BufReadPost", "BufNewFile" },
     main = "ibl",
     opts = {
       indent = {
@@ -176,6 +195,8 @@ require("lazy").setup({
       -- - sd'   - [S]urround [D]elete [']quotes
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require("mini.surround").setup()
+      require("mini.bracketed").setup()
+      require("mini.splitjoin").setup()
     end,
   },
 
@@ -341,8 +362,6 @@ vim.keymap.set("n", "<up>", "<C-w>k")
 vim.keymap.set("n", "<right>", "<C-w>l")
 
 -- Diagnostics
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Floating diagnostic message" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
 
