@@ -40,7 +40,6 @@ in
     bacon
     rclone
     restic
-    comma
     tree
     diskonaut
     difftastic

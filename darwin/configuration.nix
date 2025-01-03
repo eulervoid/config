@@ -32,6 +32,7 @@
       "notion"
       "keka"
       "soulseek"
+      "ghostty"
     ];
   };
 

@@ -1,0 +1,15 @@
+theme = tokyonight
+background = 111111
+font-size = 13
+font-style = "Medium"
+font-style-bold = "Bold"
+font-thicken = false
+window-padding-x = 0
+window-padding-y = 0
+window-step-resize = true
+shell-integration-features = no-cursor
+cursor-style = block
+cursor-color = 4466ff
+adjust-cursor-height = -2
+adjust-cursor-thickness = 2
+macos-option-as-alt = right

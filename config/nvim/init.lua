@@ -314,6 +314,14 @@ require("lazy").setup({
         theme = "auto",
         component_separators = "",
         section_separators = "",
+        disabled_filetypes = {
+          statusline = { "NvimTree", "codecompanion" },
+        },
+      },
+      sections = {
+        lualine_a = { { "mode", color = { gui = "bold" } } },
+        lualine_z = { { "location", color = { gui = "bold" } } },
+        lualine_x = { "encoding", "filetype" },
       },
     },
   },
