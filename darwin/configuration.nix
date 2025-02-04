@@ -11,9 +11,10 @@
   homebrew = {
     enable = true;
     casks = [
+      "ghostty"
       "alacritty"
-      "wezterm"
       "raycast"
+      "mullvadvpn"
       "1password"
       "1password-cli"
       "telegram"
@@ -32,7 +33,6 @@
       "notion"
       "keka"
       "soulseek"
-      "ghostty"
     ];
   };
 

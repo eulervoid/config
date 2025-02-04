@@ -41,7 +41,6 @@ in
     rclone
     restic
     tree
-    diskonaut
     difftastic
     lazygit
     lazydocker
@@ -60,7 +59,6 @@ in
     nodejs_22
     pnpm
     bun
-    rustup
     go
     gleam
     uv
@@ -222,6 +220,14 @@ in
     enable = true;
     enableZshIntegration = true;
     enableNushellIntegration = true;
+  };
+
+  programs.ssh = {
+    enable = true;
+    extraConfig = ''
+      Host *
+        IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    '';
   };
 
   # programs.beets = {
