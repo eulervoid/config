@@ -68,9 +68,9 @@
   # Enable official NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
+  hardware.nvidia.open = true;
   hardware.opengl = {
     enable = true;
-    driSupport = true;
     driSupport32Bit = true;
     extraPackages = with pkgs; [
       nvidia-vaapi-driver
@@ -119,7 +119,6 @@
   hardware.logitech.wireless.enableGraphical = true;
 
   # Enable sound with pipewire.
-  sound.enable = true;
   hardware.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -144,7 +143,7 @@
     packages = with pkgs; [
       (blender.override { cudaSupport = true; })
       telegram-desktop
-      gnome.gnome-software
+      gnome-software
     ];
     shell = pkgs.zsh;
   };

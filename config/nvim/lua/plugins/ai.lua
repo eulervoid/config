@@ -1,6 +1,6 @@
 return {
   "sourcegraph/sg.nvim",
-  dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+  dependencies = { "nvim-lua/plenary.nvim" },
   config = function()
     require("sg").setup({})
   end,

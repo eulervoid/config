@@ -1,6 +1,10 @@
 { username, ... }:
 
 {
+  nix.settings = {
+    trusted-users = [ "root" "eulervoid" ];
+  };
+
   users.users.${username} = {
     name = "${username}";
     home = "/Users/${username}";
@@ -37,7 +41,6 @@
   };
 
   services.nix-daemon.enable = true;
-
   system.stateVersion = 5;
 }
 

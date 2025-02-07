@@ -12,7 +12,7 @@ in
   );
 
   # Check release notes before updating 
-  home.stateVersion = "23.05";
+  home.stateVersion = "24.11";
 
   home.packages = with pkgs; [
     gh                # github cli
@@ -222,13 +222,13 @@ in
     enableNushellIntegration = true;
   };
 
-  programs.ssh = {
-    enable = true;
-    extraConfig = ''
-      Host *
-        IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-    '';
-  };
+  # programs.ssh = {
+  #   enable = true;
+  #   extraConfig = ''
+  #     Host *
+  #       IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+  #   '';
+  # };
 
   # programs.beets = {
   #   enable = true;

@@ -39,7 +39,6 @@ end
 
 local on_attach = function(client, bufnr)
   local wk = require("which-key")
-  local telescope_builtin = require("telescope.builtin")
 
   local list_workspace_folders = function()
     print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
@@ -51,19 +50,19 @@ local on_attach = function(client, bufnr)
 
   wk.add({
     buffer = bufnr,
-    { "gK", vim.lsp.buf.signature_help, desc = "Signature documentation" },
-    { "<c-k>", vim.lsp.buf.signature_help, desc = "Signature documentation", mode = { "i" } },
-    { "<leader>cl", vim.lsp.codelens.run, desc = "Run Codelens", mode = { "n", "v" } },
-    { "<leader>clr", vim.lsp.codelens.refresh, desc = "Refresh & Display Codelens", mode = { "n" } },
-    { "<leader>cr", vim.lsp.buf.rename, desc = "Rename" },
-    { "<leader>ca", vim.lsp.buf.code_action, desc = "Code action" },
-    { "<leader>w", group = "Workspace" },
-    { "<leader>wa", vim.lsp.buf.add_workspace_folder, desc = "Add folder" },
-    { "<leader>wr", vim.lsp.buf.remove_workspace_folder, desc = "Remove folder" },
-    { "<leader>wl", list_workspace_folders, desc = "List folders" },
-    { "<leader>l", group = "Lsp" },
-    { "<leader>lr", lsp_restart, desc = "Restart" },
-    { "<leader>lf", vim.lsp.buf.format, desc = "Format" },
+    { "gK",          vim.lsp.buf.signature_help,          desc = "Signature documentation" },
+    { "<c-k>",       vim.lsp.buf.signature_help,          desc = "Signature documentation",    mode = { "i" } },
+    { "<leader>cl",  vim.lsp.codelens.run,                desc = "Run Codelens",               mode = { "n", "v" } },
+    { "<leader>clr", vim.lsp.codelens.refresh,            desc = "Refresh & Display Codelens", mode = { "n" } },
+    { "<leader>cr",  vim.lsp.buf.rename,                  desc = "Rename" },
+    { "<leader>ca",  vim.lsp.buf.code_action,             desc = "Code action" },
+    { "<leader>w",   group = "Workspace" },
+    { "<leader>wa",  vim.lsp.buf.add_workspace_folder,    desc = "Add folder" },
+    { "<leader>wr",  vim.lsp.buf.remove_workspace_folder, desc = "Remove folder" },
+    { "<leader>wl",  list_workspace_folders,              desc = "List folders" },
+    { "<leader>l",   group = "Lsp" },
+    { "<leader>lr",  lsp_restart,                         desc = "Restart" },
+    { "<leader>lf",  vim.lsp.buf.format,                  desc = "Format" },
   })
 
   -- Create a command `:Format` local to the LSP buffer

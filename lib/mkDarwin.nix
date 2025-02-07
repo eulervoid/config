@@ -1,7 +1,7 @@
 hostname: { darwin
           , nixpkgs
           , home-manager
-          , system
+          , platform
           , username
           , homeModules
           , systemModules
@@ -12,13 +12,12 @@ let
   homeConfiguration = nixpkgs.lib.mkMerge homeModules;
 in
 darwin.lib.darwinSystem {
-  inherit system;
-
   modules = [
-    # Apply overlays 
-    { nixpkgs.overlays = overlays; }
-
-    # Setup home-manager with input modules
+    {
+      nixpkgs.hostPlatform = nixpkgs.lib.mkDefault "${platform}";
+      nixpkgs.overlays = overlays;
+      nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    }
     home-manager.darwinModules.home-manager
     {
       home-manager.useGlobalPkgs = true;
@@ -26,15 +25,7 @@ darwin.lib.darwinSystem {
       home-manager.users.${username} = homeConfiguration;
       home-manager.extraSpecialArgs = { inherit username; };
     }
-
-    # Set minimal configuration
-    {
-      nix.settings.experimental-features = [ "nix-command" "flakes" ];
-      nixpkgs.config.allowUnsupportedSystem = true;
-    }
-  ]
-  # Add additional system configuration modules
-  ++ systemModules;
+  ] ++ systemModules;
 
   specialArgs = { inherit username; };
 }
