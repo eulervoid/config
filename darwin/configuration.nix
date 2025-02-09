@@ -37,6 +37,7 @@
       "notion"
       "keka"
       "soulseek"
+      "utm"
     ];
   };
 

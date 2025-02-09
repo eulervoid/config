@@ -169,6 +169,8 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Plugins
 require("lazy").setup({
+  -- Autodetect shiftwidth etc.
+  'tpope/vim-sleuth',
 
   -- Adds git releated signs to the gutter
   {
@@ -359,8 +361,8 @@ require("lazy").setup({
           Snacks.toggle.diagnostics():map("<leader>ud")
           Snacks.toggle.line_number():map("<leader>ul")
           Snacks.toggle
-            .option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
-            :map("<leader>uc")
+              .option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
+              :map("<leader>uc")
           Snacks.toggle.treesitter():map("<leader>uT")
           Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
           Snacks.toggle.inlay_hints():map("<leader>uh")
@@ -833,9 +835,9 @@ require("lazy").setup({
       vim.cmd([[cab cc CodeCompanion]])
     end,
     keys = {
-      { "cc", group = "CodeCompanion", desc = "CodeCompanion" },
-      { "<leader>cca", mode = "n", "<cmd>CodeCompanionActions<cr>", desc = "CodeCompanion Actions" },
-      { "<leader>ccc", mode = "n", "<cmd>CodeCompanionChat Toggle<cr>", desc = "CodeCompanion Chat" },
+      { "cc",          group = "CodeCompanion", desc = "CodeCompanion" },
+      { "<leader>cca", mode = "n",              "<cmd>CodeCompanionActions<cr>",     desc = "CodeCompanion Actions" },
+      { "<leader>ccc", mode = "n",              "<cmd>CodeCompanionChat Toggle<cr>", desc = "CodeCompanion Chat" },
     },
   },
 
