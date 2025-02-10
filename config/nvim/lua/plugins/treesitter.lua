@@ -1,3 +1,25 @@
+local function add_d2()
+  local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+  parser_config.d2 = {
+    install_info = {
+      url = "https://github.com/ravsii/tree-sitter-d2",
+      files = { "src/parser.c" },
+      branch = "main"
+    },
+    filetype = "d2",
+  }
+
+  vim.filetype.add({
+    extension = {
+      d2 = function()
+        return "d2", function(bufnr)
+          vim.bo[bufnr].commentstring = "# %s"
+        end
+      end,
+    },
+  })
+end
+
 -- Highlight, edit, and navigate code
 return {
   'nvim-treesitter/nvim-treesitter',
@@ -10,6 +32,9 @@ return {
   ---@type TSConfig
   opts = {
     -- Add languages to be installed here that you want installed for treesitter
+    ignore_install = {},
+    sync_install = false,
+    modules = {},
     ensure_installed = {
       'c',
       'cpp',
@@ -47,49 +72,11 @@ return {
         node_decremental = '<bs>',
       },
     },
-    textobjects = {
-      select = {
-        enable = true,
-        lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
-        keymaps = {
-          -- You can use the capture groups defined in textobjects.scm
-          ['tap'] = '@parameter.outer',
-          ['tip'] = '@parameter.inner',
-          ['taf'] = '@function.outer',
-          ['tif'] = '@function.inner',
-          ['tac'] = '@class.outer',
-          ['tic'] = '@class.inner',
-        },
-      },
-      move = {
-        enable = true,
-        set_jumps = true, -- whether to set jumps in the jumplist
-        goto_next_start = {
-          ['mf'] = '@function.outer',
-          ['mc'] = '@class.outer',
-        },
-        goto_previous_start = {
-          ['Mf'] = '@function.outer',
-          ['Mc'] = '@class.outer',
-        },
-        goto_previous_end = {
-          ['Mfe'] = '@function.outer',
-          ['Mce'] = '@class.outer',
-        },
-      },
-      swap = {
-        enable = true,
-        swap_next = {
-          ['<leader>a'] = '@parameter.inner',
-        },
-        swap_previous = {
-          ['<leader>A'] = '@parameter.inner',
-        },
-      },
-    },
   },
   ---@param opts TSConfig
   config = function(_, opts)
     require('nvim-treesitter.configs').setup(opts)
+    local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+    add_d2(parser_config)
   end,
 }

@@ -170,7 +170,7 @@ vim.opt.rtp:prepend(lazypath)
 -- Plugins
 require("lazy").setup({
   -- Autodetect shiftwidth etc.
-  'tpope/vim-sleuth',
+  "tpope/vim-sleuth",
 
   -- Adds git releated signs to the gutter
   {
@@ -792,6 +792,49 @@ require("lazy").setup({
       require("mini.bracketed").setup()
       require("mini.operators").setup()
     end,
+  },
+
+  -- Nice hovering
+  {
+    "lewis6991/hover.nvim",
+    lazy = false,
+    opts = {
+      init = function()
+        -- Require providers
+        require("hover.providers.lsp")
+        require("hover.providers.diagnostic")
+        -- require('hover.providers.gh')
+        -- require('hover.providers.gh_user')
+        -- require('hover.providers.jira')
+        -- require('hover.providers.dap')
+        -- require('hover.providers.fold_preview')
+        -- require('hover.providers.man')
+        -- require('hover.providers.dictionary')
+      end,
+      preview_opts = {
+        border = "single",
+      },
+      -- Whether the contents of a currently open hover window should be moved
+      -- to a :h preview-window when pressing the hover keymap.
+      preview_window = false,
+      title = true,
+      mouse_providers = {
+        "LSP",
+      },
+      mouse_delay = 1000,
+    },
+    config = function(_, opts)
+      require("hover").setup(opts)
+      -- Mouse support
+      -- vim.keymap.set("n", "<MouseMove>", require("hover").hover_mouse, { desc = "hover.nvim (mouse)" })
+      -- vim.o.mousemoveevent = true
+    end,
+    keys = {
+      { "K",     function() require("hover").hover() end,                  desc = "Hover",                   mode = "n" },
+      { "gK",    function() require("hover").hover_select() end,           desc = "Hover (select)",          mode = "n" },
+      { "<c-p>", function() require("hover").hover_switch("previous") end, desc = "Hover (previous source)", mode = "n" },
+      { "<c-n>", function() require("hover").hover_switch("next") end,     desc = "Hover (next source)",     mode = "n" },
+    }
   },
 
   -- AI helper
