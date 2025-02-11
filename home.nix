@@ -34,7 +34,7 @@ in
     fd
     ripgrep
     ast-grep
-    # ripgrep-all
+    ripgrep-all
     eza
     croc
     bacon
@@ -63,41 +63,28 @@ in
     gleam
     uv
 
+    # nerd font
     nerd-fonts.jetbrains-mono
-
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
   ];
 
-  # Home Manager is pretty good at managing dotfiles. The primary way to manage
-  # plain files is through 'home.file'.
   home.file = {
-    # # Building this configuration will create a copy of 'dotfiles/screenrc' in
-    # # the Nix store. Activating the configuration will then make '~/.screenrc' a
-    # # symlink to the Nix store copy.
-    # ".screenrc".source = dotfiles/screenrc;
+    ".ssh/git_key.pub".text = ''
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrAsylfsskRpp/VpzZW+kEDGUMTWnIzbaLZbE7lbijl
+    '';
 
-    # # You can also set the file content immediately.
-    # ".gradle/gradle.properties".text = ''
-    #   org.gradle.console=verbose
-    #   org.gradle.daemon.idletimeout=3600000
-    # '';
+    ".ssh/server4_hetzner_key.pub".text = ''
+      ssh-ed25519 REDACTED_KEY
+    '';
+
+    ".ssh/server1_hetzner_key.pub".text = ''
+      ssh-ed25519 REDACTED_KEY
+    '';
+
+    ".ssh/local_key.pub".text = ''
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPlqa7Q1fgZVJwbkOJFqhB3dkZxQeq4k3/Cv6mafvn5
+    '';
   };
 
-  # You can also manage environment variables but you will have to manually
-  # source
-  #
-  #  ~/.nix-profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  /etc/profiles/per-user/josh/etc/profile.d/hm-session-vars.sh
-  #
-  # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
     EDITOR = "nvim";
     RCLONE_CONFIG_DBX_TYPE = "dropbox";
@@ -226,16 +213,26 @@ in
     enable = true;
     extraConfig = ''
       IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-      IdentitiesOnly yes
     '';
 
     matchBlocks = {
       "github.com" = {
         user = "git";
-        extraOptions = {
-          "IdentitiesOnly" = "no";
-        };
+        identityFile = "~/.ssh/git_key.pub";
       };
+      # "server4-hetzner" = {
+      #   hostname = "";
+      #   identityFile = "~/.ssh/server4_hetzner_key.pub";
+      # };
+      "server1-hetzner" = {
+        hostname = "REDACTED_IP";
+        identityFile = "~/.ssh/server1_hetzner_key.pub";
+      };
+      "local-network" = {
+        hostname = "192.168.178.*";
+        identityFile = "~/.ssh/local_key.pub";
+      };
+
     };
   };
 
