@@ -86,7 +86,6 @@ return {
         local capabilities = vim.lsp.protocol.make_client_capabilities()
         capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
         -- capabilities.textDocument.completion.completionItem.snippetSupport = false
-        require("mason-tool-installer").setup({ ensure_installed = vim.tbl_keys(servers() or {}) })
         require("mason-lspconfig").setup({
           handlers = {
             function(server_name)
@@ -96,23 +95,10 @@ return {
               require("lspconfig")[server_name].setup(config)
             end,
           },
+          ensure_installed = vim.tbl_keys(servers() or {}),
+          automatic_installation = false,
         })
       end,
-      dependencies = {
-        "WhoIsSethDaniel/mason-tool-installer.nvim",
-        {
-          -- Set lua lsp up for config development
-          "folke/lazydev.nvim",
-          ft = "lua", -- only load on lua files
-          opts = {
-            library = {
-              -- See the configuration section for more details
-              -- Load luvit types when the `vim.uv` word is found
-              { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-            },
-          },
-        },
-      },
     },
 
     -- Useful status updates

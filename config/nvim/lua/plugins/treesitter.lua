@@ -1,5 +1,5 @@
-local function add_d2()
-  local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+---@param parser_config table<string, ParserInfo>
+local function add_d2(parser_config)
   parser_config.d2 = {
     install_info = {
       url = "https://github.com/ravsii/tree-sitter-d2",
@@ -7,6 +7,7 @@ local function add_d2()
       branch = "main"
     },
     filetype = "d2",
+    maintainers = {},
   }
 
   vim.filetype.add({

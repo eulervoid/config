@@ -41,8 +41,7 @@
     ];
   };
 
-  services.nix-daemon.enable = true;
-  system.stateVersion = 5;
+  system.stateVersion = 4;
 }
 
 

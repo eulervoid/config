@@ -147,10 +147,6 @@ in
     nix-direnv.enable = true;
   };
 
-  programs.zellij = {
-    enable = true;
-    enableZshIntegration = false;
-  };
 
   programs.starship = {
     enable = true;
@@ -228,11 +224,9 @@ in
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_hetzner_key.pub";
       };
-      "local-network" = {
-        hostname = "192.168.178.*";
+      "192.168.178.*" = {
         identityFile = "~/.ssh/local_key.pub";
       };
-
     };
   };
 

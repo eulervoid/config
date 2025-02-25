@@ -180,24 +180,16 @@ require("lazy").setup({
     },
   },
 
-  -- Highlighting for TODO comments
+  -- Set lua lsp up for config development
   {
-    "folke/todo-comments.nvim",
-    optional = true,
-    keys = {
-      {
-        "<leader>st",
-        function()
-          Snacks.picker.todo_comments()
-        end,
-        desc = "Todo",
-      },
-      {
-        "<leader>sT",
-        function()
-          Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } })
-        end,
-        desc = "Todo/Fix/Fixme",
+    "folke/lazydev.nvim",
+    ft = "lua", -- only load on lua files
+    opts = {
+      library = {
+        -- See the configuration section for more details
+        -- Load luvit types when the `vim.uv` word is found
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        { path = "snacks.nvim", words = { "Snacks" } },
       },
     },
   },
@@ -361,8 +353,8 @@ require("lazy").setup({
           Snacks.toggle.diagnostics():map("<leader>ud")
           Snacks.toggle.line_number():map("<leader>ul")
           Snacks.toggle
-              .option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
-              :map("<leader>uc")
+            .option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
+            :map("<leader>uc")
           Snacks.toggle.treesitter():map("<leader>uT")
           Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
           Snacks.toggle.inlay_hints():map("<leader>uh")
@@ -770,6 +762,28 @@ require("lazy").setup({
     },
   },
 
+  -- Highlighting for TODO comments
+  {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      {
+        "<leader>st",
+        function()
+          Snacks.picker.pick("todo_comments")
+        end,
+        desc = "Todo",
+      },
+      {
+        "<leader>sT",
+        function()
+          Snacks.picker.pick("todo_comments", { keywords = { "TODO", "FIX", "FIXME" } })
+        end,
+        desc = "Todo/Fix/Fixme",
+      },
+    },
+  },
+
   { -- Collection of various small independent plugins/modules
     "echasnovski/mini.nvim",
     config = function()
@@ -830,11 +844,39 @@ require("lazy").setup({
       -- vim.o.mousemoveevent = true
     end,
     keys = {
-      { "K",     function() require("hover").hover() end,                  desc = "Hover",                   mode = "n" },
-      { "gK",    function() require("hover").hover_select() end,           desc = "Hover (select)",          mode = "n" },
-      { "<c-p>", function() require("hover").hover_switch("previous") end, desc = "Hover (previous source)", mode = "n" },
-      { "<c-n>", function() require("hover").hover_switch("next") end,     desc = "Hover (next source)",     mode = "n" },
-    }
+      {
+        "K",
+        function()
+          require("hover").hover()
+        end,
+        desc = "Hover",
+        mode = "n",
+      },
+      {
+        "gK",
+        function()
+          require("hover").hover_select()
+        end,
+        desc = "Hover (select)",
+        mode = "n",
+      },
+      {
+        "<c-p>",
+        function()
+          require("hover").hover_switch("previous")
+        end,
+        desc = "Hover (previous source)",
+        mode = "n",
+      },
+      {
+        "<c-n>",
+        function()
+          require("hover").hover_switch("next")
+        end,
+        desc = "Hover (next source)",
+        mode = "n",
+      },
+    },
   },
 
   -- AI helper
@@ -878,9 +920,9 @@ require("lazy").setup({
       vim.cmd([[cab cc CodeCompanion]])
     end,
     keys = {
-      { "cc",          group = "CodeCompanion", desc = "CodeCompanion" },
-      { "<leader>cca", mode = "n",              "<cmd>CodeCompanionActions<cr>",     desc = "CodeCompanion Actions" },
-      { "<leader>ccc", mode = "n",              "<cmd>CodeCompanionChat Toggle<cr>", desc = "CodeCompanion Chat" },
+      { "cc", group = "CodeCompanion", desc = "CodeCompanion" },
+      { "<leader>cca", mode = "n", "<cmd>CodeCompanionActions<cr>", desc = "CodeCompanion Actions" },
+      { "<leader>ccc", mode = "n", "<cmd>CodeCompanionChat Toggle<cr>", desc = "CodeCompanion Chat" },
     },
   },
 

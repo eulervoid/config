@@ -12,18 +12,21 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
   };
 
-  outputs = { nixpkgs, home-manager, darwin, ... }:
+  outputs = { nixpkgs, home-manager, darwin, ... }@inputs:
     let
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
-      overlays = [ ];
+      overlays = [ inputs.neovim-nightly-overlay.overlays.default ];
       homeModules = [
         ./home.nix
         ./modules/git.nix
         ./modules/nvim.nix
         ./modules/alacritty.nix
+        ./modules/ghostty.nix
+        ./modules/zellij.nix
       ];
     in
     {
@@ -34,22 +37,22 @@
       };
 
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
-        inherit nixpkgs home-manager darwin overlays homeModules;
-        platform = "x86_64-darwin";
+        inherit nixpkgs home-manager darwin overlays homeModules inputs;
+        system = "x86_64-darwin";
         username = "josh";
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       darwinConfigurations.namioka = mkDarwin "namioka" {
-        inherit nixpkgs home-manager darwin overlays homeModules;
-        platform = "aarch64-darwin";
+        inherit nixpkgs home-manager darwin overlays homeModules inputs;
+        system = "aarch64-darwin";
         username = "eulervoid";
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       nixosConfigurations.nixos = mkNixos "nixos" {
-        inherit nixpkgs home-manager overlays;
-        platform = "x86_64-linux";
+        inherit nixpkgs home-manager overlays inputs;
+        system = "x86_64-linux";
         username = "eulervoid";
         homeModules = homeModules ++ [ 
           ./modules/gnome.nix 

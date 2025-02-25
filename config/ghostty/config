@@ -1,6 +1,7 @@
 theme = tokyonight
 background = 111111
 font-size = 13
+font-family = "JetBrains Mono"
 font-style = "Medium"
 font-style-bold = "Bold"
 font-thicken = false
