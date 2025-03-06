@@ -1,4 +1,4 @@
-{ username, ... }:
+{ pkgs, username, ... }:
 
 {
   nix.settings = {
@@ -8,6 +8,7 @@
   users.users.${username} = {
     name = "${username}";
     home = "/Users/${username}";
+    shell = pkgs.nushell;
   };
 
   programs.zsh.enable = true;
