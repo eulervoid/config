@@ -38,6 +38,10 @@
       "keka"
       "soulseek"
       "utm"
+      "keeper-password-manager"
+    ];
+    brews = [
+      "keeper-commander"
     ];
   };
 
