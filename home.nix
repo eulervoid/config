@@ -127,6 +127,9 @@ in
       
       # Add cargo bin directory to PATH
       export PATH="$PATH:$HOME/.cargo/bin"
+
+      # Add bun bin directory to PATH
+      export PATH="$PATH:$HOME/.bun/bin"
     '';
   };
 
@@ -162,8 +165,8 @@ in
       add_newline = true;
       scan_timeout = 5;
       character = {
-        success_symbol = "[—⟶](green)";
-        error_symbol = "[—⟶](red)";
+        success_symbol = "[->](green)";
+        error_symbol = "[->](red)";
       };
       nodejs.symbol = "🐢 ";
       deno.symbol = "🦕 ";
