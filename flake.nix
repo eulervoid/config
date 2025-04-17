@@ -12,14 +12,16 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+    # neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
   };
 
   outputs = { nixpkgs, home-manager, darwin, ... }@inputs:
     let
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
-      overlays = [ inputs.neovim-nightly-overlay.overlays.default ];
+      overlays = [ 
+        # inputs.neovim-nightly-overlay.overlays.default 
+      ];
       homeModules = [
         ./home.nix
         ./modules/git.nix
