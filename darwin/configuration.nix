@@ -39,11 +39,8 @@
       "keka"
       "soulseek"
       "utm"
-      "keeper-password-manager"
     ];
-    brews = [
-      "keeper-commander"
-    ];
+    brews = [];
   };
 
   system.stateVersion = 4;
