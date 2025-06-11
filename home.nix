@@ -28,6 +28,7 @@ in
     rnr               # batch renamer
     hurl              # http client and testing
     serpl             # project wide search and replace
+    gdu               # disk usage explorer
     direnv 
     unzip
     du-dust
@@ -37,7 +38,6 @@ in
     ripgrep-all
     eza
     croc
-    bacon
     rclone
     restic
     tree
@@ -119,7 +119,7 @@ in
       ll = "eza -l";
       lt = "eza --tree";
     };
-    initExtra = ''
+    initContent = ''
       # Make sure brew is on the PATH for Apple Silicon
       if [[ $(uname -m) == 'arm64' ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"

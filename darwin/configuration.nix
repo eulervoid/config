@@ -5,6 +5,8 @@
     trusted-users = [ "root" "eulervoid" ];
   };
 
+  system.primaryUser = "eulervoid";
+
   users.users.${username} = {
     name = "${username}";
     home = "/Users/${username}";

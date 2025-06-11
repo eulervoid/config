@@ -29,6 +29,7 @@
         ./modules/alacritty.nix
         ./modules/ghostty.nix
         ./modules/zellij.nix
+        ./modules/lsp.nix
       ];
     in
     {
