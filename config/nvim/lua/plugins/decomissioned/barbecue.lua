@@ -1,5 +1,5 @@
 -- LSP based breadcrumb
-return    {
+return {
   "utilyre/barbecue.nvim",
   name = "barbecue",
   version = "*",

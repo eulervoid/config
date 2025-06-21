@@ -9,6 +9,7 @@ let servers = [
     "nil_ls"
     "nushell"
     "biome"
+    "zls"
 ]
 
 let script_dir = $env.FILE_PWD
