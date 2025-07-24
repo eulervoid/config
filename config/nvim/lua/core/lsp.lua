@@ -9,6 +9,7 @@ vim.lsp.enable({
   "nil_ls",
   "nushell",
   "biome",
+  "zls",
 })
 
 vim.diagnostic.config({

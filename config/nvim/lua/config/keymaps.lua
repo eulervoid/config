@@ -43,3 +43,20 @@ vim.keymap.set("n", "<right>", "<C-w>l")
 -- Diagnostics
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Floating diagnostic message" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
+
+local function toggle_virtual_lines()
+  local config = vim.diagnostic.config()
+  if config and config.virtual_lines then
+    vim.diagnostic.config({ virtual_lines = false })
+    vim.notify("Virtual Lines Disabled")
+  else
+    vim.diagnostic.config({ virtual_lines = true })
+    vim.notify("Virtual Lines Enabled")
+  end
+end
+
+vim.keymap.set("n", "<leader>uv", toggle_virtual_lines, {
+  noremap = true,
+  silent = true,
+  desc = "Toggle Virtual Lines",
+})

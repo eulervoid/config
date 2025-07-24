@@ -2,7 +2,10 @@
 
 {
   nix.settings = {
-    trusted-users = [ "root" "eulervoid" ];
+    trusted-users = [
+      "root"
+      "eulervoid"
+    ];
   };
 
   system.primaryUser = "eulervoid";
@@ -41,11 +44,10 @@
       "keka"
       "soulseek"
       "utm"
+      "discord"
     ];
-    brews = [];
+    brews = [ ];
   };
 
   system.stateVersion = 4;
 }
-
-

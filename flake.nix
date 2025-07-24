@@ -2,7 +2,6 @@
   description = "eulervoid systems config";
 
   inputs = {
-    # Specify the sources of nixpkgs, nix-darwin and home-manager
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     darwin = {
       url = "github:LnL7/nix-darwin";
@@ -12,15 +11,20 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
   };
 
-  outputs = { nixpkgs, home-manager, darwin, ... }@inputs:
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      darwin,
+      ...
+    }@inputs:
     let
       mkDarwin = import ./lib/mkDarwin.nix;
       mkNixos = import ./lib/mkNixos.nix;
-      overlays = [ 
-        # inputs.neovim-nightly-overlay.overlays.default 
+      overlays = [
+        # inputs.neovim-nightly-overlay.overlays.default
       ];
       homeModules = [
         ./home.nix
@@ -30,6 +34,7 @@
         ./modules/ghostty.nix
         ./modules/zellij.nix
         ./modules/lsp.nix
+        ./modules/ssh.nix
       ];
     in
     {
@@ -40,26 +45,45 @@
       };
 
       darwinConfigurations.taniyama = mkDarwin "taniyama" {
-        inherit nixpkgs home-manager darwin overlays homeModules inputs;
+        inherit
+          nixpkgs
+          home-manager
+          darwin
+          overlays
+          homeModules
+          inputs
+          ;
         system = "x86_64-darwin";
         username = "josh";
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       darwinConfigurations.namioka = mkDarwin "namioka" {
-        inherit nixpkgs home-manager darwin overlays homeModules inputs;
+        inherit
+          nixpkgs
+          home-manager
+          darwin
+          overlays
+          homeModules
+          inputs
+          ;
         system = "aarch64-darwin";
         username = "eulervoid";
         systemModules = [ ./darwin/configuration.nix ];
       };
 
       nixosConfigurations.nixos = mkNixos "nixos" {
-        inherit nixpkgs home-manager overlays inputs;
+        inherit
+          nixpkgs
+          home-manager
+          overlays
+          inputs
+          ;
         system = "x86_64-linux";
         username = "eulervoid";
-        homeModules = homeModules ++ [ 
-          ./modules/gnome.nix 
-          ./modules/chromium.nix 
+        homeModules = homeModules ++ [
+          ./modules/gnome.nix
+          ./modules/chromium.nix
           ./modules/rust.nix
         ];
         systemModules = [ ./linux/configuration.nix ];

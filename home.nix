@@ -1,36 +1,34 @@
-{ lib, pkgs, username, ... }:
+{
+  lib,
+  pkgs,
+  username,
+  ...
+}:
 let
   inherit (pkgs) stdenv;
 in
 {
   home.username = "${username}";
-  home.homeDirectory = (
-    if stdenv.isDarwin then
-      "/Users/${username}"
-    else
-      "/home/${username}"
-  );
+  home.homeDirectory = if stdenv.isDarwin then "/Users/${username}" else "/home/${username}";
 
-  # Check release notes before updating 
+  # Check release notes before updating
   home.stateVersion = "24.11";
 
   home.packages = with pkgs; [
-    gh                # github cli
-    bat               # cat with syntax highlighting
-    xh                # send http requests
-    jq                # json query tool
-    jd-diff-patch     # json diff and patch
-    jless             # less for json with folding
-    fx                # better jless with the option to view strings
-    htmlq             # html query tool
-    yazi              # cli file browser
-    kondo             # clean up build artifacts
-    rnr               # batch renamer
-    hurl              # http client and testing
-    serpl             # project wide search and replace
-    gdu               # disk usage explorer
-    direnv 
-    unzip
+    gh # github cli
+    bat # cat with syntax highlighting
+    xh # send http requests
+    jq # json query tool
+    jd-diff-patch # json diff and patch
+    jless # less for json with folding
+    fx # better jless with the option to view strings
+    htmlq # html query tool
+    yazi # cli file browser
+    kondo # clean up build artifacts
+    hurl # http client and testing
+    serpl # project wide search and replace
+    gdu # disk usage explorer
+    direnv
     du-dust
     fd
     ripgrep
@@ -47,48 +45,44 @@ in
     age
     wget
     ffmpeg
-    ouch            # compression
+    ouch # compression
     nix-init
     nix-update
     nurl
     helix
     hledger
+    btop
+
+    # image tools
+    imagemagick
+    tectonic
+    ghostscript
+    mermaid-cli
+
+    # beets
 
     # programming languages
     deno
-    nodejs_22
-    pnpm
     bun
     go
     gleam
     uv
+    zig
+    zls
+
+    caligula # write disk images to usb sticks
+    pastel # color palette tool
 
     # nerd font
     nerd-fonts.jetbrains-mono
   ];
 
-  home.file = {
-    ".ssh/git_key.pub".text = ''
-      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrAsylfsskRpp/VpzZW+kEDGUMTWnIzbaLZbE7lbijl
-    '';
-
-    ".ssh/server4_hetzner_key.pub".text = ''
-      ssh-ed25519 REDACTED_KEY
-    '';
-
-    ".ssh/server1_hetzner_key.pub".text = ''
-      ssh-ed25519 REDACTED_KEY
-    '';
-
-    ".ssh/local_key.pub".text = ''
-      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPlqa7Q1fgZVJwbkOJFqhB3dkZxQeq4k3/Cv6mafvn5
-    '';
-  };
-
   home.sessionVariables = {
     EDITOR = "nvim";
+    # rclone dropbox
     RCLONE_CONFIG_DBX_TYPE = "dropbox";
     RCLONE_CONFIG_DBX_TOKEN = "op://Personal/Dropbox/rclone-token";
+    # rclone eulervoid.com
     RCLONE_CONFIG_WEB_TYPE = "sftp";
     RCLONE_CONFIG_WEB_HOST = "op://Personal/eulervoid.com/URL";
     RCLONE_CONFIG_WEB_USER = "op://Personal/eulervoid.com/username";
@@ -112,7 +106,7 @@ in
       searchDownKey = "^[[B";
       searchUpKey = "^[[A";
     };
-    shellAliases = { 
+    shellAliases = {
       rclone = "op run -- rclone";
       nvim-live = "NVIM_APPNAME=nvim-live nvim";
       ls = "eza";
@@ -124,7 +118,7 @@ in
       if [[ $(uname -m) == 'arm64' ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"
       fi
-      
+
       # Add cargo bin directory to PATH
       export PATH="$PATH:$HOME/.cargo/bin"
 
@@ -154,7 +148,6 @@ in
     enableNushellIntegration = true;
     nix-direnv.enable = true;
   };
-
 
   programs.starship = {
     enable = true;
@@ -211,31 +204,6 @@ in
     enable = true;
     enableZshIntegration = true;
     enableNushellIntegration = true;
-  };
-
-  programs.ssh = {
-    enable = true;
-    extraConfig = ''
-      IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-    '';
-
-    matchBlocks = {
-      "github.com" = {
-        user = "git";
-        identityFile = "~/.ssh/git_key.pub";
-      };
-      # "server4-hetzner" = {
-      #   hostname = "";
-      #   identityFile = "~/.ssh/server4_hetzner_key.pub";
-      # };
-      "server1-hetzner" = {
-        hostname = "REDACTED_IP";
-        identityFile = "~/.ssh/server1_hetzner_key.pub";
-      };
-      "192.168.178.*" = {
-        identityFile = "~/.ssh/local_key.pub";
-      };
-    };
   };
 
   # programs.beets = {
