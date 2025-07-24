@@ -42,5 +42,9 @@ _: {
     ".ssh/local_key.pub".text = ''
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPlqa7Q1fgZVJwbkOJFqhB3dkZxQeq4k3/Cv6mafvn5
     '';
+
+    ".ssh/server3_key.pub".text = ''
+      ssh-ed25519 REDACTED_KEY
+    '';
   };
 }
