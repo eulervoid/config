@@ -19,6 +19,11 @@ _: {
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_hetzner_key.pub";
       };
+      "server1-aws" = {
+        user = "ubuntu";
+        hostname = "REDACTED_IP";
+        identityFile = "~/.ssh/server1_aws_key.pub";
+      };
       "192.168.178.*" = {
         identityFile = "~/.ssh/local_key.pub";
       };
@@ -37,6 +42,10 @@ _: {
 
     ".ssh/server1_hetzner_key.pub".text = ''
       ssh-ed25519 REDACTED_KEY
+    '';
+
+    ".ssh/server1_aws_key.pub".text = ''
+      ssh-rsa REDACTED_KEY
     '';
 
     ".ssh/local_key.pub".text = ''
