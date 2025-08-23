@@ -60,3 +60,6 @@ vim.keymap.set("n", "<leader>uv", toggle_virtual_lines, {
   silent = true,
   desc = "Toggle Virtual Lines",
 })
+
+-- Neotree
+vim.keymap.set("n", "<leader>t", ":Neotree filesystem reveal toggle<CR>")
