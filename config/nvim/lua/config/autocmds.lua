@@ -12,25 +12,52 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("LspAttachGroup", { clear = true }),
   callback = function(event)
-    local list_workspace_folders = function()
-      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+    local function list_workspace_folders()
+      local folders = vim.lsp.buf.list_workspace_folders()
+      if #folders == 0 then
+        vim.notify("No workspace folders", vim.log.levels.INFO)
+        return
+      end
+      local message = "Workspace folders:\n" .. table.concat(folders, "\n")
+      vim.notify(message, vim.log.levels.INFO)
     end
 
     local lsp_restart = function()
       vim.cmd("LspRestart " .. event.data.client_id)
     end
 
-    -- LSP keybindings
-    vim.keymap.set("n", "gK", vim.lsp.buf.signature_help, { buffer = event.buf, desc = "Signature documentation" })
-    vim.keymap.set("i", "<c-k>", vim.lsp.buf.signature_help, { buffer = event.buf, desc = "Signature documentation" })
-    vim.keymap.set({ "n", "v" }, "<leader>cl", vim.lsp.codelens.run, { buffer = event.buf, desc = "Run Codelens" })
-    vim.keymap.set("n", "<leader>clr", vim.lsp.codelens.refresh, { buffer = event.buf, desc = "Refresh & Display Codelens" })
-    vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { buffer = event.buf, desc = "Rename" })
-    vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = event.buf, desc = "Code action" })
-    vim.keymap.set("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, { buffer = event.buf, desc = "Add folder" })
-    vim.keymap.set("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, { buffer = event.buf, desc = "Remove folder" })
-    vim.keymap.set("n", "<leader>wl", list_workspace_folders, { buffer = event.buf, desc = "List folders" })
-    vim.keymap.set("n", "<leader>lr", lsp_restart, { buffer = event.buf, desc = "Restart" })
-    vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, { buffer = event.buf, desc = "Format" })
+    local map = function(mode, lhs, rhs, desc)
+      local opts = { noremap = true, silent = true, buffer = event.buf, desc = desc }
+      vim.keymap.set(mode, lhs, rhs, opts)
+    end
+
+    -- Navigation
+    map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+    map("n", "gd", require("telescope.builtin").lsp_definitions, "Go to definition")
+    map("n", "gr", require("telescope.builtin").lsp_references, "Go to references")
+    map("n", "gi", require("telescope.builtin").lsp_implementations, "Go to implementation")
+    map("n", "gt", require("telescope.builtin").lsp_type_definitions, "Go to type definition")
+    map("n", "gci", require("telescope.builtin").lsp_incoming_calls, "Go to incoming calls")
+    map("n", "gco", require("telescope.builtin").lsp_outgoing_calls, "Go to outgoing calls")
+
+    -- Information
+    map({ "n", "i" }, "<C-k>", vim.lsp.buf.signature_help, "Signature help")
+
+    -- Actions
+    map("n", "<leader>a", vim.lsp.buf.code_action, "Code action")
+    map("n", "<leader>r", vim.lsp.buf.rename, "Rename")
+    map("n", "<leader>lf", vim.lsp.buf.format, "Format")
+
+    -- Codelens
+    map({ "n", "v" }, "<leader>cl", vim.lsp.codelens.run, "Run codelens")
+    map("n", "<leader>clr", vim.lsp.codelens.refresh, "Refresh codelens")
+
+    -- Workspace
+    map("n", "<leader>wl", list_workspace_folders, "List workspace folders")
+    map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
+    map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
+
+    -- Restart
+    map("n", "<leader>lr", lsp_restart, "Restart")
   end,
 })

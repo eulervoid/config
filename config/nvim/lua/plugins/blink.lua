@@ -87,9 +87,6 @@ return {
     },
 
     fuzzy = { implementation = "prefer_rust_with_warning" },
-    highlights = {
-      BlinkCmpLabelDescription = { default = true },
-    },
   },
   opts_extend = { "sources.default" },
 }
