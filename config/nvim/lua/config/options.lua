@@ -10,7 +10,12 @@ vim.g.maplocalleader = " "
 vim.g.have_nerd_font = true
 
 -- Show global status line
--- vim.opt.laststatus = 3
+vim.opt.laststatus = 3
+
+-- Disable mode because it is already in the status line
+vim.opt.showmode = false
+
+-- Hide command prompt when not in use
 vim.opt.cmdheight = 0
 
 -- Set highlight on search
@@ -22,9 +27,6 @@ vim.opt.numberwidth = 5
 
 -- Enable mouse mode
 vim.opt.mouse = "a"
-
--- Disable mode because it is already in the status line
-vim.opt.showmode = false
 
 -- Sync clipboard between OS and Neovim.
 -- See `:help 'clipboard'`
@@ -63,7 +65,7 @@ vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 
--- Preview substitutions live, as you type!
+-- Preview substitutions (%s/aaa/bbb/g)
 vim.opt.inccommand = "split"
 
 -- Show which line your cursor is on
@@ -71,3 +73,25 @@ vim.opt.cursorline = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
+
+-- Create state directories if they don't exist
+local function ensure_dir(path)
+  if vim.fn.isdirectory(path) == 0 then
+    vim.fn.mkdir(path, "p")
+  end
+end
+ensure_dir(vim.fn.stdpath("state") .. "/backup")
+ensure_dir(vim.fn.stdpath("state") .. "/undo")
+
+-- Enable automatic backups
+vim.opt.backup = true
+vim.opt.backupdir = vim.fn.stdpath("state") .. "/backup//"
+
+-- Enable persistent undo
+vim.opt.undofile = true
+vim.opt.undodir = vim.fn.stdpath("state") .. "/undo//"
+vim.opt.undolevels = 1000
+vim.opt.undoreload = 10000
+
+-- Disable swap files
+vim.opt.swapfile = false

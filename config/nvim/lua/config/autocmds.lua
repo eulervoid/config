@@ -1,6 +1,4 @@
--- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
-
+-- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("TextYankPostGroup", { clear = true }),
   callback = function()
@@ -9,6 +7,19 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   pattern = "*",
 })
 
+-- Auto-refresh neo-tree after git operations
+vim.api.nvim_create_autocmd("FocusGained", {
+  callback = function()
+    vim.schedule(function()
+      local success, manager = pcall(require, "neo-tree.sources.manager")
+      if success then
+        manager.refresh("filesystem")
+      end
+    end)
+  end,
+})
+
+-- Set keybindings on LspAttach
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("LspAttachGroup", { clear = true }),
   callback = function(event)

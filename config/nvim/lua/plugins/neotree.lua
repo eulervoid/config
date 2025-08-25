@@ -8,6 +8,7 @@ return {
       "nvim-tree/nvim-web-devicons",
     },
     opts = {
+      use_libuv_file_watcher = true,
       close_if_last_window = true,
       window = {
         mappings = {

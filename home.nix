@@ -25,7 +25,7 @@ in
     htmlq # html query tool
     yazi # cli file browser
     kondo # clean up build artifacts
-    hurl # http client and testing
+    # hurl # http client and testing
     serpl # project wide search and replace
     gdu # disk usage explorer
     direnv
@@ -56,7 +56,7 @@ in
 
     # image tools
     imagemagick
-    tectonic
+    # tectonic
     ghostscript
     mermaid-cli
 
@@ -199,6 +199,8 @@ in
     enableNushellIntegration = true;
     settings = {
       style = "compact";
+      invert = true;
+      show_help = false;
     };
   };
 
