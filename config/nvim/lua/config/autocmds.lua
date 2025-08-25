@@ -19,6 +19,22 @@ vim.api.nvim_create_autocmd("FocusGained", {
   end,
 })
 
+-- Hack to clear flash highlights in neotree
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "neo-tree",
+  callback = function()
+    vim.schedule(function()
+      vim.keymap.set("n", "<esc>", function()
+        return "<esc>"
+      end, {
+        expr = true,
+        buffer = true,
+        nowait = true,
+      })
+    end)
+  end,
+})
+
 -- Set keybindings on LspAttach
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("LspAttachGroup", { clear = true }),

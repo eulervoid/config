@@ -1,14 +1,8 @@
 return {
   "folke/flash.nvim",
   event = "VeryLazy",
-  opts = {
-    ---@type table<string, Flash.Config>
-    modes = {
-      char = {
-        enabled = true,
-      },
-    },
-  },
+  ---@type Flash.Config
+  opts = {},
   keys = {
     {
       "<leader>j",
