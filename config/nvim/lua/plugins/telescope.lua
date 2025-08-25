@@ -67,6 +67,7 @@ return {
     end
 
     -- Find keybindings
+    vim.keymap.set("n", "<leader><leader>", find_files, { desc = "Find file" })
     vim.keymap.set("n", "<leader>ff", find_files, { desc = "Find file" })
     vim.keymap.set("n", "<leader>fa", find_all, { desc = "Find all" })
     vim.keymap.set("n", "<leader>fr", builtin.oldfiles, { desc = "Find recent" })

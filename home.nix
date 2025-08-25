@@ -52,6 +52,7 @@ in
     helix
     hledger
     btop
+    television
 
     # image tools
     imagemagick
@@ -108,10 +109,11 @@ in
     };
     shellAliases = {
       rclone = "op run -- rclone";
-      nvim-live = "NVIM_APPNAME=nvim-live nvim";
+      vil = "NVIM_APPNAME=nvim-live nvim";
       ls = "eza";
       ll = "eza -l";
       lt = "eza --tree";
+      cd = "z";
     };
     initContent = ''
       # Make sure brew is on the PATH for Apple Silicon

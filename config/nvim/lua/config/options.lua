@@ -14,7 +14,7 @@ vim.g.have_nerd_font = true
 vim.opt.cmdheight = 0
 
 -- Set highlight on search
-vim.opt.hlsearch = false
+vim.opt.hlsearch = true
 
 -- Make line numbers default
 vim.opt.number = true

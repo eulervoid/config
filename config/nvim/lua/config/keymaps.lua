@@ -5,19 +5,20 @@ vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = tr
 vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Better escape using jk in insert and terminal mode
--- vim.keymap.set("i", "jk", "<ESC>")
--- vim.keymap.set("t", "jk", "<C-\\><C-n>")
+vim.keymap.set("i", "jk", "<esc>")
+vim.keymap.set("t", "jk", "<C-\\><C-n>")
 
 -- Better indent
 vim.keymap.set("v", "<", "<gv")
 vim.keymap.set("v", ">", ">gv")
 
--- Switch buffer
-vim.keymap.set("n", "<S-h>", ":bprevious<CR>")
-vim.keymap.set("n", "<S-l>", ":bnext<CR>")
+-- New lines without insert mode
+vim.keymap.set("n", "<CR>", "o<Esc>", { desc = "New line below" })
+vim.keymap.set("n", "<S-CR>", "O<Esc>", { desc = "New line above" })
 
--- Cancel search highlighting with ESC
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+-- Fast buffer switching
+vim.keymap.set("n", "<S-l>", ":bnext<cr>")
+vim.keymap.set("n", "<S-h>", ":bprev<cr>")
 
 -- Move selected line / block of text in visual mode
 vim.keymap.set("x", "K", ":move '<-2<CR>gv-gv")
@@ -44,22 +45,27 @@ vim.keymap.set("n", "<right>", "<C-w>l")
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Floating diagnostic message" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
 
+-- Virual lines
 local function toggle_virtual_lines()
   local config = vim.diagnostic.config()
   if config and config.virtual_lines then
     vim.diagnostic.config({ virtual_lines = false })
-    vim.notify("Virtual Lines Disabled")
+    vim.notify("[toggle:disabled] virtual lines")
   else
     vim.diagnostic.config({ virtual_lines = true })
-    vim.notify("Virtual Lines Enabled")
+    vim.notify("[toggle:enabled] virtual lines")
   end
 end
-
 vim.keymap.set("n", "<leader>uv", toggle_virtual_lines, {
-  noremap = true,
-  silent = true,
-  desc = "Toggle Virtual Lines",
+  desc = "Toggle virtual lines",
 })
 
 -- Neotree
-vim.keymap.set("n", "<leader>t", ":Neotree filesystem reveal toggle<CR>")
+vim.keymap.set("n", "<leader>t", ":Neotree filesystem reveal toggle<CR>", { desc = "Neotree" })
+
+-- Clear highlights on <esc> while still triggering <esc> key
+-- (needed so that e.g. flash can still handle it)
+vim.keymap.set("n", "<esc>", function()
+  vim.cmd("nohlsearch")
+  return "<esc>"
+end, { expr = true })

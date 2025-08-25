@@ -11,8 +11,8 @@ return {
       window = {
         config = {
           anchor = "NE",
-          col = vim.o.columns - 1,
-          row = 0,
+          col = vim.o.columns - 2,
+          row = 1,
         },
       },
     })
