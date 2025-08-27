@@ -1,15 +1,16 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    lua-language-server 
+    lua-language-server
+    stylua
+    typescript-language-server
+    tailwindcss-language-server
     pyright
     ruff
-    typescript-language-server
     gopls
     rust-analyzer
     nil
     biome
     prettierd
-    stylua
   ];
 }

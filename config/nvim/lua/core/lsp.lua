@@ -3,6 +3,7 @@ vim.lsp.enable({
   "pyright",
   "ruff",
   "ts_ls",
+  "tailwindcss",
   "gopls",
   "rust_analyzer",
   "denols",
