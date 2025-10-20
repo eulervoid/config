@@ -53,6 +53,7 @@ in
     hledger
     btop
     television
+    watchexec
 
     # image tools
     imagemagick

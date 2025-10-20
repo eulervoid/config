@@ -1,11 +1,15 @@
 _: {
   programs.ssh = {
     enable = true;
-    extraConfig = ''
-      IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-    '';
+    enableDefaultConfig = false;
 
     matchBlocks = {
+      "*" = {
+        identityAgent = ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
+        compression = true;
+        serverAliveInterval = 60;
+        serverAliveCountMax = 3;
+      };
       "github.com" = {
         user = "git";
         identityFile = "~/.ssh/git_key.pub";
@@ -18,14 +22,17 @@ _: {
       "server1-hetzner" = {
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_hetzner_key.pub";
+        forwardAgent = true;
       };
       "server1-aws" = {
         user = "ubuntu";
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_aws_key.pub";
+        forwardAgent = true;
       };
       "192.168.178.*" = {
         identityFile = "~/.ssh/local_key.pub";
+        forwardAgent = true;
       };
     };
   };
