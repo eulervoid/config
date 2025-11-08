@@ -29,7 +29,7 @@ in
     serpl # project wide search and replace
     gdu # disk usage explorer
     direnv
-    du-dust
+    dust
     fd
     ripgrep
     ast-grep
@@ -54,6 +54,7 @@ in
     btop
     television
     watchexec
+    grex
 
     # image tools
     imagemagick

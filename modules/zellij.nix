@@ -1,4 +1,4 @@
-_:
+{ ... }:
 {
   home.file.".config/zellij" = {
     source = ../config/zellij;
