@@ -66,6 +66,18 @@ vim.keymap.set("n", "<leader>t", ":Neotree filesystem reveal toggle<CR>", { desc
 -- Clear highlights on <esc> while still triggering <esc> key
 -- (needed so that e.g. flash can still handle it)
 vim.keymap.set("n", "<esc>", function()
-  vim.cmd("nohlsearch")
+  vim.schedule(function()
+    -- Close floating windows
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+      if vim.api.nvim_win_is_valid(win) then
+        local ok, config = pcall(vim.api.nvim_win_get_config, win)
+        if ok and config.relative ~= "" then
+          pcall(vim.api.nvim_win_close, win, false)
+        end
+      end
+    end
+    -- Clear search highlights
+    vim.cmd("nohlsearch")
+  end)
   return "<esc>"
 end, { expr = true })

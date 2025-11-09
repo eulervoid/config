@@ -45,9 +45,20 @@ return {
 
     -- (Default) Only show the documentation popup when manually triggered
     completion = {
-      documentation = { auto_show = false },
+      ghost_text = { enabled = true },
+      documentation = {
+        -- draw = function(opts)
+        --   if opts.item and opts.item.documentation and opts.item.documentation.value then
+        --     local out = require("pretty_hover.parser").parse(opts.item.documentation.value)
+        --     opts.item.documentation.value = out:string()
+        --   end
+        --   opts.default_implementation(opts)
+        -- end,
+        auto_show = false,
+      },
       menu = {
         draw = {
+          treesitter = { "lsp" },
           columns = { { "kind_icon", "label", "label_description", gap = 1 } },
           components = {
             kind_icon = {
@@ -70,6 +81,14 @@ return {
             },
             label_description = {
               highlight = "Comment",
+            },
+            label = {
+              text = function(ctx)
+                return require("colorful-menu").blink_components_text(ctx)
+              end,
+              highlight = function(ctx)
+                return require("colorful-menu").blink_components_highlight(ctx)
+              end,
             },
           },
         },

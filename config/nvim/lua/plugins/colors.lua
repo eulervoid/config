@@ -1,4 +1,6 @@
-local bg = "#111111"
+local bg = "#101011"
+local bg_dark = "#0b0b0b"
+local bg_light = "#15151f"
 
 return {
   {
@@ -15,7 +17,8 @@ return {
         colors.bg = bg
         colors.bg_dark = bg
         colors.bd_dark1 = bg
-        colors.bg_float = bg
+        colors.bg_float = bg_dark
+        colors.border_highlight = "#34889d"
       end,
       on_highlights = function(highlights, colors)
         -- Explicitly set Neotree highlights
@@ -23,7 +26,10 @@ return {
         highlights.NeoTreeNormalNC = { bg = colors.bg }
         highlights.NeoTreeEndOfBuffer = { bg = colors.bg, fg = colors.bg }
         highlights.NeoTreeSignColumn = { bg = colors.bg }
-        highlights.CursorLine = { bg = "#1a1b2d" }
+        highlights.CursorLine = { bg = "#15151f" }
+        -- Set the highlight group to use bold without color change
+        highlights.BlinkCmpLabelMatch = { bold = true, bg = "#0a0a0a", fg = nil }
+        highlights.BlinkCmpScrollBarGutter = { bg = bg_light }
       end,
     },
     init = function()
