@@ -26,10 +26,12 @@ return {
         highlights.NeoTreeNormalNC = { bg = colors.bg }
         highlights.NeoTreeEndOfBuffer = { bg = colors.bg, fg = colors.bg }
         highlights.NeoTreeSignColumn = { bg = colors.bg }
-        highlights.CursorLine = { bg = "#15151f" }
+        highlights.CursorLine = { bg = bg_light }
         -- Set the highlight group to use bold without color change
         highlights.BlinkCmpLabelMatch = { bold = true, bg = "#0a0a0a", fg = nil }
         highlights.BlinkCmpScrollBarGutter = { bg = bg_light }
+        highlights.WhichKeyNormal = { bg = colors.bg_float }
+        highlights.WhichKeyTitle = { bg = colors.bg_float, fg = colors.orange }
       end,
     },
     init = function()

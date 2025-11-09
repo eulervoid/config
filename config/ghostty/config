@@ -1,5 +1,5 @@
 theme = tokyonight
-background = 111111
+background = 101011
 font-size = 13
 font-family = "JetBrains Mono"
 font-style = "Medium"
@@ -8,6 +8,8 @@ font-thicken = false
 window-padding-x = 0
 window-padding-y = 0
 window-step-resize = true
+window-padding-color = extend
+window-padding-balance = true
 shell-integration-features = no-cursor,sudo,title
 cursor-style = block
 cursor-color = #4466ff
