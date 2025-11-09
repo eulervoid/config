@@ -24,7 +24,7 @@
       "ghostty"
       "alacritty"
       "raycast"
-      "mullvadvpn"
+      "mullvad-vpn"
       "1password"
       "1password-cli"
       "telegram"
