@@ -45,7 +45,7 @@ return {
 
     -- (Default) Only show the documentation popup when manually triggered
     completion = {
-      ghost_text = { enabled = true },
+      ghost_text = { enabled = false },
       documentation = {
         -- draw = function(opts)
         --   if opts.item and opts.item.documentation and opts.item.documentation.value then

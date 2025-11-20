@@ -15,7 +15,7 @@ return {
         { "mode", color = { gui = "bold", fg = "#000000" } },
       },
       lualine_b = {
-        { "branch" },
+        { "branch", color = { gui = "bold" } },
         { "diff" },
         { "diagnostics", sources = { "nvim_diagnostic" } },
       },
@@ -31,26 +31,25 @@ return {
   config = function(_, opts)
     -- Get the colors from tokyonight
     local colors = require("tokyonight.colors").setup()
-
     local theme = require("lualine.themes.tokyonight")
-    -- vim.notify(vim.inspect(colors))
+    -- Customize theme
     local nbg = "#131924"
     local ibg = "#141f19"
     local ifg = "#8ca697"
     local vbg = "#1f151f"
     local vfg = "#a5919d"
     local rbg = "#23191b"
-    theme.normal.b = { bg = nbg }
+    theme.normal.b = { bg = nbg, fg = colors.blue }
     theme.normal.c = { bg = nbg }
     theme.normal.x = { bg = nbg }
-    theme.insert.b = { bg = ibg, fg = ifg }
+    theme.insert.b = { bg = ibg, fg = colors.green }
     theme.insert.c = { bg = ibg, fg = ifg }
     theme.insert.x = { bg = ibg, fg = ifg }
-    theme.visual.b = { bg = vbg, fg = vfg }
+    theme.visual.b = { bg = vbg, fg = colors.purple }
     theme.visual.c = { bg = vbg, fg = vfg }
     theme.visual.x = { bg = vbg, fg = vfg }
+    theme.replace.b = { bg = rbg, fg = colors.red }
     theme.replace.c = { bg = rbg, fg = vfg }
-    theme.replace.b = { bg = rbg, fg = vfg }
     theme.replace.x = { bg = rbg, fg = vfg }
     opts.options.theme = theme
     require("lualine").setup(opts)
