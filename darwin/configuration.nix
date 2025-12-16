@@ -45,6 +45,7 @@
       "soulseek"
       "utm"
       "discord"
+      "keymapp"
     ];
     brews = [ ];
   };
