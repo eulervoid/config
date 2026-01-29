@@ -1,3 +1,7 @@
+vim.lsp.config("oxlint", {
+  cmd = { "oxlint", "--lsp" },
+})
+
 vim.lsp.enable({
   "lua_ls",
   "pyright",
@@ -10,6 +14,7 @@ vim.lsp.enable({
   "nil_ls",
   "nushell",
   "biome",
+  "oxlint",
   "zls",
 })
 

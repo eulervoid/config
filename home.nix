@@ -67,6 +67,7 @@ in
     # programming languages
     deno
     bun
+    nodejs_24
     go
     gleam
     uv
@@ -97,10 +98,12 @@ in
 
   programs.zsh = {
     enable = true;
-    autosuggestion.enable = true;
     enableCompletion = true;
+    enableVteIntegration = true;
+    autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     history = {
+      ignoreDups = true;
       expireDuplicatesFirst = true;
       extended = true;
     };
@@ -118,6 +121,13 @@ in
       cd = "z";
     };
     initContent = ''
+      # Setup zsh
+      bindkey -v
+      export KEYTIMEOUT=1
+      autoload -U edit-command-line
+      zle -N edit-command-line
+      bindkey -M vicmd v edit-command-line
+
       # Make sure brew is on the PATH for Apple Silicon
       if [[ $(uname -m) == 'arm64' ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"

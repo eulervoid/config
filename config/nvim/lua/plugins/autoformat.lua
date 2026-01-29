@@ -40,11 +40,11 @@ return { -- Autoformat
     formatters_by_ft = {
       lua = { "stylua" },
       python = { "ruff_format", "ruff_organize_imports" },
-      javascript = { "prettierd", "biome", stop_after_first = true },
-      javascriptreact = { "prettierd", "biome", stop_after_first = true },
-      typescript = { "prettierd", "biome", stop_after_first = true },
-      typescriptreact = { "prettierd", "biome", stop_after_first = true },
-      json = { "prettierd", "biome", stop_after_first = true },
+      javascript = { "oxfmt", "prettierd", "biome", stop_after_first = true },
+      javascriptreact = { "oxfmt", "prettierd", "biome", stop_after_first = true },
+      typescript = { "oxfmt", "prettierd", "biome", stop_after_first = true },
+      typescriptreact = { "oxfmt", "prettierd", "biome", stop_after_first = true },
+      json = { "oxfmt", "prettierd", "biome", stop_after_first = true },
     },
     formatters = {
       prettierd = function()
