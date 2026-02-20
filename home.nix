@@ -20,16 +20,12 @@ in
     xh # send http requests
     jq # json query tool
     jd-diff-patch # json diff and patch
-    jless # less for json with folding
     fx # better jless with the option to view strings
     htmlq # html query tool
     yazi # cli file browser
     kondo # clean up build artifacts
-    # hurl # http client and testing
     serpl # project wide search and replace
-    gdu # disk usage explorer
     direnv
-    dust
     fd
     ripgrep
     ast-grep
@@ -48,17 +44,16 @@ in
     ouch # compression
     nix-init
     nix-update
-    nurl
-    helix
     hledger
     btop
+    dua # disk usage analyzer
+    duf # disk usage (system wide)
     television
     watchexec
     grex
 
     # image tools
     imagemagick
-    # tectonic
     ghostscript
     mermaid-cli
 

@@ -16,6 +16,7 @@ vim.lsp.enable({
   "biome",
   "oxlint",
   "zls",
+  "gleam",
 })
 
 vim.diagnostic.config({
