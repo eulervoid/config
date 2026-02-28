@@ -1,4 +1,11 @@
-{ ... }:
+{ pkgs, ... }:
+let
+  opSshSignPath =
+    if pkgs.stdenv.isDarwin then
+      "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+    else
+      "${pkgs._1password-gui}/bin/op-ssh-sign";
+in
 {
   programs.git = {
     enable = true;
@@ -14,7 +21,7 @@
       user.email = "joshua.peschke@gmail.com";
       init.defaultBranch = "main";
       gpg.format = "ssh";
-      gpg.ssh.program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+      gpg.ssh.program = opSshSignPath;
       push.default = "simple";
       push.autoSetupRemote = true;
       rebase.updateRefs = true;

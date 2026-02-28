@@ -30,7 +30,6 @@
         ./home.nix
         ./modules/git.nix
         ./modules/nvim.nix
-        ./modules/alacritty.nix
         ./modules/ghostty.nix
         ./modules/zellij.nix
         ./modules/lsp.nix
@@ -86,7 +85,10 @@
           ./modules/chromium.nix
           ./modules/rust.nix
         ];
-        systemModules = [ ./linux/configuration.nix ];
+        systemModules = [
+          ./linux/configuration.nix
+          ./modules/steam.nix
+        ];
       };
     };
 }

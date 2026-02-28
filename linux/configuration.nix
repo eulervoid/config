@@ -2,24 +2,26 @@
 
 {
 
-  imports =
-    [
-      # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # Enable Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nixos";
-  # networking.networkmanager.enable = true;
+  networking.networkmanager.enable = true;
   # networking.wireless.enable = true;
 
   # Set your time zone.
@@ -69,13 +71,13 @@
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
   hardware.nvidia.open = true;
-  hardware.opengl = {
+  hardware.graphics = {
     enable = true;
-    driSupport32Bit = true;
+    enable32Bit = true;
     extraPackages = with pkgs; [
       nvidia-vaapi-driver
       libvdpau-va-gl
-      vaapiVdpau
+      libva-vdpau-driver
     ];
   };
 
@@ -86,11 +88,11 @@
   # Configure keymap in X11
   services.xserver = {
     layout = "us-german";
-    xkbVariant = "";
-    xkbOptions = "";
+    xkb.variant = "";
+    xkb.options = "";
     extraLayouts.us-german = {
       description = "US with German Umlauts";
-      languages   = [ "eng" ];
+      languages = [ "eng" ];
       symbolsFile = pkgs.writeText "us-german" ''
         partial alphanumeric_keys
         xkb_symbols "us-german"
@@ -107,19 +109,27 @@
       '';
     };
   };
-  
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
   # Enable flatpak
   services.flatpak.enable = true;
 
+  # Add flatpak repo
+  systemd.services.flatpak-repo = {
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.flatpak ];
+    script = ''
+      flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+    '';
+  };
+
   # Enable logitech support
   hardware.logitech.wireless.enable = true;
   hardware.logitech.wireless.enableGraphical = true;
 
   # Enable sound with pipewire.
-  hardware.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -129,20 +139,22 @@
     jack.enable = false;
   };
 
-  # Docker 
-  virtualisation.docker = {
-    enable = true;
-    enableNvidia = true;
-  };
+  # Docker
+  virtualisation.docker.enable = true;
+  hardware.nvidia-container-toolkit.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.eulervoid = {
     isNormalUser = true;
     description = "Euler Void";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     packages = with pkgs; [
-      (blender.override { cudaSupport = true; })
-      telegram-desktop
+      # (blender.override { cudaSupport = true; })
+      # telegram-desktop
       gnome-software
     ];
     shell = pkgs.zsh;
@@ -165,15 +177,7 @@
     ffmpeg
     pciutils
     file
-    gnumake
     gcc
-    cudatoolkit
-    xorg.xhost
-    xorg.xkbcomp
-    xorg.setxkbmap
-    adw-gtk3
-    gnomeExtensions.appindicator
-    gnomeExtensions.legacy-gtk3-theme-scheme-auto-switcher
     polkit
     polkit_gnome
     xclip
@@ -183,10 +187,6 @@
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "nvidia";
   };
-
-  services.udev.packages = with pkgs; [
-    gnome.gnome-settings-daemon
-  ];
 
   # Enable the OpenSSH daemon.
   services.openssh = {
@@ -200,6 +200,5 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  system.stateVersion = "23.05"; # Leave in place
-
+  system.stateVersion = "24.11";
 }
