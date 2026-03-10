@@ -5,9 +5,9 @@
     recursive = true;
   };
 
-  programs.ghostty = {
-    enable = true;
-    enableBashIntegration = true;
-    enableZshIntegration = true;
-  };
+  # programs.ghostty = {
+  #   enable = true;
+  #   enableBashIntegration = true;
+  #   enableZshIntegration = true;
+  # };
 }

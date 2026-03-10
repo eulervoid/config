@@ -28,7 +28,6 @@ in
     direnv
     fd
     ripgrep
-    ast-grep
     ripgrep-all
     eza
     croc
