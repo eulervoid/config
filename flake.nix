@@ -25,6 +25,15 @@
       mkNixos = import ./lib/mkNixos.nix;
       overlays = [
         # inputs.neovim-nightly-overlay.overlays.default
+        # Fix: direnv build failure on darwin due to -linkmode=external with CGO disabled
+        # Remove once https://github.com/NixOS/nixpkgs/pull/502769 propagates to nixpkgs-unstable
+        (final: prev: {
+          direnv = prev.direnv.overrideAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace GNUmakefile --replace-fail " -linkmode=external" ""
+            '';
+          });
+        })
       ];
       homeModules = [
         ./home.nix

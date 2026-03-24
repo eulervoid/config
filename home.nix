@@ -24,17 +24,17 @@ in
     htmlq # html query tool
     yazi # cli file browser
     kondo # clean up build artifacts
-    serpl # project wide search and replace
-    direnv
+    # disabled because test of ast-grep was failing
+    # serpl # project wide search and replace
     fd
     ripgrep
-    ripgrep-all
     eza
     croc
     rclone
     restic
     tree
     difftastic
+    delta
     lazygit
     lazydocker
     age
