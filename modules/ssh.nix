@@ -4,7 +4,7 @@
     enable = true;
     enableDefaultConfig = false;
 
-    matchBlocks = {
+    settings = {
       "*" = {
         identityAgent = ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
         compression = true;
@@ -21,6 +21,7 @@
         identityFile = "~/.ssh/server3_key.pub";
       };
       "server1-hetzner" = {
+        user = "root";
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_hetzner_key.pub";
         forwardAgent = true;
@@ -29,6 +30,12 @@
         user = "ubuntu";
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_aws_key.pub";
+        forwardAgent = true;
+      };
+      "server2" = {
+        user = "root";
+        hostname = "REDACTED_IP";
+        identityFile = "~/.ssh/server2_hetzner_key.pub";
         forwardAgent = true;
       };
       "192.168.178.*" = {
@@ -61,6 +68,10 @@
     '';
 
     ".ssh/server3_key.pub".text = ''
+      ssh-ed25519 REDACTED_KEY
+    '';
+
+    ".ssh/server2_hetzner_key.pub".text = ''
       ssh-ed25519 REDACTED_KEY
     '';
   };

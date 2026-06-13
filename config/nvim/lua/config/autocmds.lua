@@ -1,3 +1,11 @@
+-- Start treesitter
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("TreeSitterStartGroup", { clear = true }),
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf, args.match)
+  end,
+})
+
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("TextYankPostGroup", { clear = true }),

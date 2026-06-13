@@ -25,7 +25,8 @@ in
     yazi # cli file browser
     kondo # clean up build artifacts
     # disabled because test of ast-grep was failing
-    # serpl # project wide search and replace
+    serpl # project wide search and replace
+    jujutsu # git compatible vcs
     fd
     ripgrep
     eza
