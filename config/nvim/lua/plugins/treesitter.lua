@@ -31,8 +31,29 @@ return {
   build = ":TSUpdate",
   lazy = false,
   init = function()
-    local ts = require("nvim-treesitter")
-    ts.install({
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "TSUpdate",
+      callback = function()
+        require("nvim-treesitter.parsers").surrealql = {
+          install_info = {
+            url = "https://github.com/surrealdb/surrealql-tree-sitter",
+            revision = "aa7d25d852754e7e482aa15ffe5ff49fb3106a88",
+            branch = "main",
+            generate = false,
+            generate_from_json = false,
+            queries = "queries",
+          },
+          tier = 1,
+        }
+      end,
+    })
+    vim.treesitter.language.register("surrealql", { "surql" })
+    vim.filetype.add({
+      extension = {
+        ["surql"] = "surrealql",
+      },
+    })
+    require("nvim-treesitter").install({
       "c",
       "cpp",
       "go",
@@ -56,6 +77,7 @@ return {
       "json",
       "nix",
       "regex",
+      "surrealql",
     })
   end,
 }

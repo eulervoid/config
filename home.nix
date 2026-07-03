@@ -30,7 +30,7 @@ in
     fd
     ripgrep
     eza
-    croc
+    # croc
     rclone
     restic
     tree
@@ -201,14 +201,15 @@ in
   };
 
   programs.atuin = {
-    enable = true;
-    enableZshIntegration = true;
-    enableNushellIntegration = true;
-    settings = {
-      style = "compact";
-      invert = true;
-      show_help = false;
-    };
+    enable = false;
+    # enable = true;
+    # enableZshIntegration = true;
+    # enableNushellIntegration = true;
+    # settings = {
+    #   style = "compact";
+    #   invert = true;
+    #   show_help = false;
+    # };
   };
 
   programs.zoxide = {
