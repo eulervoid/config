@@ -30,7 +30,7 @@ in
     fd
     ripgrep
     eza
-    # croc
+    croc
     rclone
     restic
     tree
@@ -51,6 +51,7 @@ in
     television
     watchexec
     grex
+    harper
 
     # image tools
     imagemagick
@@ -69,7 +70,7 @@ in
     zig
     zls
 
-    caligula # write disk images to usb sticks
+    caligula # Write disk images to USB sticks
     pastel # color palette tool
 
     # nerd font

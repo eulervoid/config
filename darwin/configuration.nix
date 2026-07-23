@@ -22,7 +22,6 @@
     enable = true;
     casks = [
       "ghostty"
-      "alacritty"
       "raycast"
       "mullvad-vpn"
       "1password"
@@ -33,7 +32,6 @@
       "spotify"
       "dropbox"
       "figma"
-      "framer"
       "obsidian"
       "blender"
       "transmission"

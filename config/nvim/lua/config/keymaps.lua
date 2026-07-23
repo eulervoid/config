@@ -45,7 +45,7 @@ vim.keymap.set("n", "<right>", "<C-w>l")
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
 
--- Virual lines
+-- Virtual lines
 local function toggle_virtual_lines()
   local config = vim.diagnostic.config()
   if config and config.virtual_lines then
@@ -58,6 +58,21 @@ local function toggle_virtual_lines()
 end
 vim.keymap.set("n", "<leader>uv", toggle_virtual_lines, {
   desc = "Toggle virtual lines",
+})
+
+-- Harper
+local function toggle_harper_ls()
+  local clients = vim.lsp.get_clients({ name = "harper_ls" })
+  if #clients > 0 then
+    vim.lsp.enable("harper_ls", false)
+    vim.notify("[toggle:disabled] harper-ls")
+  else
+    vim.lsp.enable("harper_ls", true)
+    vim.notify("[toggle:enabled] harper-ls")
+  end
+end
+vim.keymap.set("n", "<leader>us", toggle_harper_ls, {
+  desc = "Toggle harper-ls",
 })
 
 -- Neotree

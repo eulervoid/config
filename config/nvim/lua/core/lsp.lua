@@ -17,6 +17,7 @@ vim.lsp.enable({
   "oxlint",
   "zls",
   "gleam",
+  "harper_ls",
 })
 
 vim.diagnostic.config({
