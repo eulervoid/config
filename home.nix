@@ -63,12 +63,16 @@ in
     # programming languages
     deno
     bun
-    nodejs_24
+    nodejs_26
     go
     gleam
     uv
     zig
     zls
+
+    # typesetting
+    typst
+    tinymist
 
     caligula # Write disk images to USB sticks
     pastel # color palette tool
@@ -167,27 +171,95 @@ in
     settings = {
       add_newline = true;
       scan_timeout = 5;
+
       character = {
         success_symbol = "[->](green)";
         error_symbol = "[->](red)";
       };
+
       nodejs.symbol = "🐢 ";
       deno.symbol = "🦕 ";
       rust.symbol = "🦀 ";
       golang.symbol = "🐹 ";
+
+      git_branch.disabled = true;
+      git_status.disabled = true;
+
+      custom = {
+        git_branch = {
+          when = "! jj root --ignore-working-copy >/dev/null 2>&1";
+          command = "starship module git_branch";
+          style = "";
+          format = "$output ";
+        };
+
+        git_status = {
+          when = "! jj root --ignore-working-copy >/dev/null 2>&1";
+          command = "starship module git_status";
+          style = "";
+          format = "$output ";
+        };
+
+        jj_change = {
+          description = "The current jj change";
+          when = "jj root --ignore-working-copy";
+          ignore_timeout = true;
+          command = ''
+            jj log \
+              --color always \
+              --config 'colors.prompt_bookmark={fg="magenta",bold=true}' \
+              --config 'colors.prompt_parenthesis={fg="bright black"}' \
+              --revisions @ --no-graph --ignore-working-copy --limit 1 \
+              --template '
+                separate(" ",
+                  label("prompt_bookmark", "◆"),
+                  label("prompt_bookmark", bookmarks),
+                  surround(
+                    label("prompt_parenthesis", "("),
+                    label("prompt_parenthesis", ")"),
+                    change_id.shortest(8)
+                  ),
+                )
+              '
+          '';
+        };
+
+        jj_status = {
+          description = "The current jj working copy status";
+          when = "jj root --ignore-working-copy";
+          ignore_timeout = true;
+          command = ''
+            jj log \
+              --color always \
+              --config 'colors.prompt_status_desc={fg="green",bold=true}' \
+              --config 'colors.prompt_status_nodesc={fg="yellow",bold=true}' \
+              --revisions @ --no-graph --ignore-working-copy --limit 1 \
+              --template '
+                label(
+                  if(description, "prompt_status_desc", "prompt_status_nodesc"),
+                  surround("[", "]", concat(if(conflict, "="), if(empty, "", "!"))),
+                )
+              '
+          '';
+        };
+      };
+
       format = lib.concatStrings [
         "$username"
         "$hostname"
         "$directory"
         "$nix_shell"
-        "$git_branch"
-        "$git_status"
+        "\${custom.git_branch}"
+        "\${custom.git_status}"
+        "\${custom.jj_change}"
+        "\${custom.jj_status}"
         "$package"
         "$deno"
         "$nodejs"
         "$golang"
         "$lua"
         "$rust"
+        "$zig"
         "\n"
         "$character"
       ];

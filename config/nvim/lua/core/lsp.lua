@@ -18,6 +18,7 @@ vim.lsp.enable({
   "zls",
   "gleam",
   "harper_ls",
+  "tinymist",
 })
 
 vim.diagnostic.config({
