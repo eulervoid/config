@@ -1,13 +1,14 @@
-{ ... }:
+{ pkgs, ... }:
 {
   home.file.".config/ghostty" = {
     source = ../config/ghostty;
     recursive = true;
   };
 
-  # programs.ghostty = {
-  #   enable = true;
-  #   enableBashIntegration = true;
-  #   enableZshIntegration = true;
-  # };
+  programs.ghostty = {
+    # installed via homebrew on MacOS
+    enable = if pkgs.stdenv.isDarwin then false else true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+  };
 }
