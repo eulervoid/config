@@ -9,7 +9,8 @@ let
 in
 {
   home.username = "${username}";
-  home.homeDirectory = if stdenv.isDarwin then "/Users/${username}" else "/home/${username}";
+  home.homeDirectory =
+    if stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}";
 
   # Check release notes before updating
   home.stateVersion = "24.11";

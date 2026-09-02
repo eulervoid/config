@@ -51,6 +51,7 @@
       "utm"
       "discord"
       "keymapp"
+      "blackhole-2ch"
     ];
     brews = [ ];
   };
