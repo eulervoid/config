@@ -7,7 +7,7 @@
 
   programs.ghostty = {
     # installed via homebrew on MacOS
-    enable = if pkgs.stdenv.isDarwin then false else true;
+    enable = if pkgs.stdenv.hostPlatform.isDarwin then false else true;
     enableBashIntegration = true;
     enableZshIntegration = true;
   };
