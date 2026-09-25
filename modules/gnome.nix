@@ -13,9 +13,16 @@
       ];
     };
     "org/gnome/desktop/wm/keybindings" = {
+      switch-input-source = [ ];
+      switch-input-source-backward = [ ];
       switch-to-workspace-left = [ "<Ctrl>Left" ];
       switch-to-workspace-right = [ "<Ctrl>Right" ];
-      toggle-overview = [ "<Super>Up" "<Super>Space" ];
+    };
+    "org/gnome/shell/keybindings" = {
+      toggle-overview = [
+        "<Ctrl>Up"
+        "<Super>Space"
+      ];
     };
   };
 }
