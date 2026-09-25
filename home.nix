@@ -2,6 +2,7 @@
   lib,
   pkgs,
   username,
+  inputs,
   ...
 }:
 let
@@ -15,72 +16,78 @@ in
   # Check release notes before updating
   home.stateVersion = "24.11";
 
-  home.packages = with pkgs; [
-    gh # github cli
-    bat # cat with syntax highlighting
-    xh # send http requests
-    jq # json query tool
-    jd-diff-patch # json diff and patch
-    fx # better jless with the option to view strings
-    htmlq # html query tool
-    yazi # cli file browser
-    kondo # clean up build artifacts
-    # disabled because test of ast-grep was failing
-    serpl # project wide search and replace
-    jujutsu # git compatible vcs
-    fd
-    ripgrep
-    eza
-    croc
-    rclone
-    restic
-    tree
-    difftastic
-    delta
-    lazygit
-    lazydocker
-    age
-    wget
-    ffmpeg
-    ouch # compression
-    nix-init
-    nix-update
-    hledger
-    btop
-    dua # disk usage analyzer
-    duf # disk usage (system wide)
-    television
-    watchexec
-    grex
-    harper
+  home.packages =
+    with pkgs;
+    [
+      gh # github cli
+      bat # cat with syntax highlighting
+      xh # send http requests
+      jq # json query tool
+      jd-diff-patch # json diff and patch
+      fx # better jless with the option to view strings
+      htmlq # html query tool
+      yazi # cli file browser
+      kondo # clean up build artifacts
+      serpl # project wide search and replace
+      jujutsu # git compatible vcs
+      fd
+      ripgrep
+      eza
+      croc
+      rclone
+      restic
+      tree
+      difftastic
+      delta
+      lazygit
+      lazydocker
+      age
+      wget
+      ffmpeg
+      ouch # compression
+      nix-init
+      nix-update
+      btop
+      dua # disk usage analyzer
+      duf # disk usage (system wide)
+      television
+      watchexec
+      grex
+      harper
 
-    # image tools
-    imagemagick
-    ghostscript
-    mermaid-cli
+      hledger
 
-    # beets
+      # image tools
+      imagemagick
+      ghostscript
+      mermaid-cli
 
-    # programming languages
-    deno
-    bun
-    nodejs_26
-    go
-    gleam
-    uv
-    zig
-    zls
+      # beets
 
-    # typesetting
-    typst
-    tinymist
+      # programming languages
+      deno
+      bun
+      nodejs_26
+      go
+      gleam
+      uv
+      zig
+      zls
 
-    caligula # Write disk images to USB sticks
-    pastel # color palette tool
+      # typesetting
+      typst
+      tinymist
 
-    # nerd font
-    nerd-fonts.jetbrains-mono
-  ];
+      caligula # Write disk images to USB sticks
+      pastel # color palette tool
+
+      # nerd font
+      nerd-fonts.jetbrains-mono
+    ]
+    ++ [
+      # hledger language server, built from source via flake
+      inputs.hledger-lsp.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
 
   home.sessionVariables = {
     EDITOR = "nvim";

@@ -1,3 +1,17 @@
+vim.filetype.add({
+  extension = {
+    journal = "ledger",
+    hledger = "ledger",
+    ledger = "ledger",
+  },
+})
+
+vim.lsp.config("hledger_lsp", {
+  cmd = { "hledger-lsp" },
+  filetypes = { "ledger" },
+  root_markers = { ".git" },
+})
+
 vim.lsp.config("oxlint", {
   cmd = { "oxlint", "--lsp" },
 })
@@ -19,6 +33,7 @@ vim.lsp.enable({
   "gleam",
   "harper_ls",
   "tinymist",
+  "hledger_lsp",
 })
 
 vim.diagnostic.config({

@@ -11,6 +11,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hledger-lsp = {
+      url = "path:flakes/hledger-lsp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
