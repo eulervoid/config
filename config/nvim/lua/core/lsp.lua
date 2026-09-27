@@ -1,15 +1,16 @@
 vim.filetype.add({
   extension = {
-    journal = "ledger",
-    hledger = "ledger",
-    ledger = "ledger",
+    hledger = "hledger",
+    journal = "hledger",
+    rules = "hledger",
   },
 })
 
 vim.lsp.config("hledger_lsp", {
   cmd = { "hledger-lsp" },
-  filetypes = { "ledger" },
+  filetypes = { "hledger" },
   root_markers = { ".git" },
+  single_file_support = true,
 })
 
 vim.lsp.config("oxlint", {
