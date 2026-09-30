@@ -1,13 +1,16 @@
 pane_frames false
 
-theme "default"
+theme "ao"
 simplified_ui true
 show_startup_tips false
+session_serialization false
 
 default_mode "locked"
-default_layout "default"
+default_layout "compact"
 plugins {
-    compact-bar location="zellij:compact-bar"
+    compact-bar location="zellij:compact-bar" {
+        tooltip "F1"
+    }
     configuration location="zellij:configuration"
     plugin-manager location="zellij:plugin-manager"
     status-bar location="zellij:status-bar"

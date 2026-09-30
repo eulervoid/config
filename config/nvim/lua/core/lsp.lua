@@ -32,9 +32,10 @@ vim.lsp.enable({
   "oxlint",
   "zls",
   "gleam",
-  "harper_ls",
   "tinymist",
   "hledger_lsp",
+  -- only enabled on demand
+  -- "harper_ls",
 })
 
 vim.diagnostic.config({

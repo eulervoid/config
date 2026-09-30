@@ -10,5 +10,7 @@
     enable = if pkgs.stdenv.hostPlatform.isDarwin then false else true;
     enableBashIntegration = true;
     enableZshIntegration = true;
+    installBatSyntax = true;
+    installVimSyntax = true;
   };
 }

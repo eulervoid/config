@@ -20,7 +20,6 @@ in
     with pkgs;
     [
       gh # github cli
-      bat # cat with syntax highlighting
       xh # send http requests
       jq # json query tool
       jd-diff-patch # json diff and patch
@@ -36,9 +35,7 @@ in
       croc
       rclone
       restic
-      tree
       difftastic
-      delta
       lazygit
       lazydocker
       age
@@ -126,15 +123,15 @@ in
       ls = "eza";
       ll = "eza -l";
       lt = "eza --tree";
+      tree = "eza --tree";
       cd = "z";
     };
     initContent = ''
       # Setup zsh
       bindkey -v
-      export KEYTIMEOUT=1
       autoload -U edit-command-line
       zle -N edit-command-line
-      bindkey -M vicmd v edit-command-line
+      bindkey -M vicmd e edit-command-line
 
       # Make sure brew is on the PATH for Apple Silicon
       if [[ $(uname -m) == 'arm64' ]]; then
@@ -178,11 +175,15 @@ in
     enableBashIntegration = true;
     settings = {
       add_newline = true;
-      scan_timeout = 5;
+      scan_timeout = 10;
 
       character = {
-        success_symbol = "[->](green)";
-        error_symbol = "[->](red)";
+        success_symbol = "[->](bold green)";
+        error_symbol = "[->](bold red)";
+        vimcmd_symbol = "[<-](bold blue)";
+        vimcmd_replace_one_symbol = "[<-](bold red)";
+        vimcmd_replace_symbol = "[<-](bold red)";
+        vimcmd_visual_symbol = "[<-](bold purple)";
       };
 
       nodejs.symbol = "🐢 ";

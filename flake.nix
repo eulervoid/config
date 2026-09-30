@@ -31,6 +31,8 @@
       homeModules = [
         ./home.nix
         ./modules/git.nix
+        ./modules/delta.nix
+        ./modules/bat.nix
         ./modules/nvim.nix
         ./modules/ghostty.nix
         ./modules/zellij.nix
