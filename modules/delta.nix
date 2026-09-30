@@ -17,6 +17,7 @@ in
       navigate = true;
       line-numbers = true;
       side-by-side = true;
+      wrap-max-lines = 0;
       file-decoration-style = "${gutter} ol";
       hunk-header-decoration-style = "${gutter} box";
       line-numbers-left-style = gutter;
