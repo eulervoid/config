@@ -30,17 +30,6 @@ vim.keymap.set("n", "<right>", "<nop>")
 vim.keymap.set("n", "<up>", "<nop>")
 vim.keymap.set("n", "<down>", "<nop>")
 
--- Window navigation
-vim.keymap.set("n", "<C-h>", "<C-w>h")
-vim.keymap.set("n", "<C-j>", "<C-w>j")
-vim.keymap.set("n", "<C-k>", "<C-w>k")
-vim.keymap.set("n", "<C-l>", "<C-w>l")
-
-vim.keymap.set("n", "<left>", "<C-w>h")
-vim.keymap.set("n", "<down>", "<C-w>j")
-vim.keymap.set("n", "<up>", "<C-w>k")
-vim.keymap.set("n", "<right>", "<C-w>l")
-
 -- Diagnostics
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
@@ -96,3 +85,21 @@ vim.keymap.set("n", "<esc>", function()
   end)
   return "<esc>"
 end, { expr = true })
+
+-- Smart Splits
+-- moving
+vim.keymap.set("n", "<A-h>", require("smart-splits").move_cursor_left)
+vim.keymap.set("n", "<A-j>", require("smart-splits").move_cursor_down)
+vim.keymap.set("n", "<A-k>", require("smart-splits").move_cursor_up)
+vim.keymap.set("n", "<A-l>", require("smart-splits").move_cursor_right)
+vim.keymap.set("n", "<A-\\>", require("smart-splits").move_cursor_previous)
+-- resize
+vim.keymap.set("n", "<C-h>", require("smart-splits").resize_left)
+vim.keymap.set("n", "<C-j>", require("smart-splits").resize_down)
+vim.keymap.set("n", "<C-k>", require("smart-splits").resize_up)
+vim.keymap.set("n", "<C-l>", require("smart-splits").resize_right)
+-- swapping buffers
+vim.keymap.set("n", "<leader><leader>h", require("smart-splits").swap_buf_left)
+vim.keymap.set("n", "<leader><leader>j", require("smart-splits").swap_buf_down)
+vim.keymap.set("n", "<leader><leader>k", require("smart-splits").swap_buf_up)
+vim.keymap.set("n", "<leader><leader>l", require("smart-splits").swap_buf_right)

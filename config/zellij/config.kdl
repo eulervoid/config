@@ -15,6 +15,7 @@ plugins {
     plugin-manager location="zellij:plugin-manager"
     status-bar location="zellij:status-bar"
     tab-bar location="zellij:tab-bar"
+    vim-zellij-navigator location="https://github.com/hiasr/vim-zellij-navigator/releases/download/0.3.0/vim-zellij-navigator.wasm"
 }
 
 load_plugins {}
@@ -150,21 +151,9 @@ keybinds clear-defaults=true {
         }
     }
     shared_among "normal" "locked" {
-        bind "Alt left" { MoveFocusOrTab "left"; }
-        bind "Alt down" { MoveFocus "down"; }
-        bind "Alt up" { MoveFocus "up"; }
-        bind "Alt right" { MoveFocusOrTab "right"; }
-        bind "Alt +" { Resize "Increase"; }
-        bind "Alt -" { Resize "Decrease"; }
-        bind "Alt =" { Resize "Increase"; }
         bind "Alt [" { PreviousSwapLayout; }
         bind "Alt ]" { NextSwapLayout; }
         bind "Alt f" { ToggleFloatingPanes; }
-        bind "Alt h" { MoveFocusOrTab "left"; }
-        bind "Alt i" { MoveTab "left"; }
-        bind "Alt j" { MoveFocus "down"; }
-        bind "Alt k" { MoveFocus "up"; }
-        bind "Alt l" { MoveFocusOrTab "right"; }
         bind "Alt n" { NewPane; }
         bind "Alt o" { MoveTab "right"; }
     }
@@ -226,5 +215,68 @@ keybinds clear-defaults=true {
     }
     renamepane {
         bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
+    }
+    // vim-zellij-navigator
+    shared_among "normal" "locked" {
+        bind "Alt h" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "move_focus_or_tab";
+                payload "left";
+                move_mod "alt";
+                use_arrow_keys "false";
+            };
+        }
+        bind "Alt j" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "move_focus";
+                payload "down";
+                move_mod "alt";
+                use_arrow_keys "false";
+            };
+        }
+        bind "Alt k" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "move_focus";
+                payload "up";
+                move_mod "alt";
+                use_arrow_keys "false";
+            };
+        }
+        bind "Alt l" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "move_focus_or_tab";
+                payload "right";
+                move_mod "alt";
+                use_arrow_keys "false";
+            };
+        }
+        bind "Ctrl h" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "resize";
+                payload "left";
+                resize_mod "ctrl"; 
+            };
+        }
+        bind "Ctrl j" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "resize";
+                payload "down";
+                resize_mod "ctrl"; 
+            };
+        }
+        bind "Ctrl k" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "resize";
+                payload "up";
+                resize_mod "ctrl"; 
+            };
+        }
+        bind "Ctrl l" {
+            MessagePlugin "vim-zellij-navigator" {
+                name "resize";
+                payload "right";
+                resize_mod "ctrl"; 
+            };
+        }
     }
 }
