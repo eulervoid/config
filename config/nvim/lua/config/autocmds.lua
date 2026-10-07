@@ -18,18 +18,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   pattern = "*",
 })
 
--- Auto-refresh neo-tree after git operations
-vim.api.nvim_create_autocmd("FocusGained", {
-  callback = function()
-    vim.schedule(function()
-      local success, manager = pcall(require, "neo-tree.sources.manager")
-      if success then
-        manager.refresh("filesystem")
-      end
-    end)
-  end,
-})
-
 -- Hack to clear flash highlights in neotree
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "neo-tree",
@@ -61,7 +49,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     local lsp_restart = function()
-      vim.cmd("LspRestart " .. event.data.client_id)
+      vim.cmd("lsp restart " .. event.data.client_id)
     end
 
     local map = function(mode, lhs, rhs, desc)
@@ -88,7 +76,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Codelens
     map({ "n", "v" }, "<leader>cl", vim.lsp.codelens.run, "Run codelens")
-    map("n", "<leader>clr", vim.lsp.codelens.refresh, "Refresh codelens")
 
     -- Workspace
     map("n", "<leader>wl", list_workspace_folders, "List workspace folders")

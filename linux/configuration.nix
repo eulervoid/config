@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
 
@@ -44,28 +44,6 @@
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
-
-  # Enable keyd for nice keyboard remapping
-  # services.keyd = {
-  #   enable = true;
-  #   keyboards.default = {
-  #     ids = [ "*" ];
-  #     settings = {
-  #       main = {
-  #         capslock = "esc";
-  #         leftalt = "layer(meta)";
-  #         leftmeta = "layer(german)";
-  #       };
-  #       "german:A" = {
-  #         a = "G-a";
-  #         o = "G-o";
-  #         u = "G-u";
-  #         s = "G-s";
-  #         e = "G-e";
-  #       };
-  #     };
-  #   };
-  # };
 
   # Enable official NVIDIA drivers
   services.xserver.videoDrivers = [ "nvidia" ];
