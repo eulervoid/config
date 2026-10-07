@@ -19,7 +19,9 @@ return {
     },
   },
   {
-    "antosha417/nvim-lsp-file-operations",
+    -- use custom lsp-file-operations for now, until PR is merged
+    -- the log rotation timer leaked a file descriptor every 30s
+    "eulervoid/nvim-lsp-file-operations",
     dependencies = {
       "nvim-lua/plenary.nvim",
       -- makes sure that this loads after Neo-tree.
