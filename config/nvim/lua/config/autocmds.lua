@@ -34,6 +34,18 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Auto-refresh neo-tree after git operations
+vim.api.nvim_create_autocmd("FocusGained", {
+  callback = function()
+    vim.schedule(function()
+      local success, manager = pcall(require, "neo-tree.sources.manager")
+      if success then
+        manager.refresh("filesystem")
+      end
+    end)
+  end,
+})
+
 -- Set keybindings on LspAttach
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("LspAttachGroup", { clear = true }),
