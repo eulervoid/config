@@ -4,5 +4,16 @@ return {
   opts = {
     backend = "kitty",
     processor = "magick_cli",
+    integrations = {
+      markdown = { enabled = false },
+      asciidoc = { enabled = false },
+      typst = { enabled = false },
+      neorg = { enabled = false },
+      syslang = { enabled = false },
+      html = { enabled = false },
+      css = { enabled = false },
+      org = { enabled = false },
+      rst = { enabled = false },
+    },
   },
 }
