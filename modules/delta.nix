@@ -16,8 +16,8 @@ in
       syntax-theme = "ansi";
       navigate = true;
       line-numbers = true;
-      side-by-side = true;
-      wrap-max-lines = 0;
+      side-by-side = false;
+      wrap-max-lines = 4;
       file-decoration-style = "${gutter} ol";
       hunk-header-decoration-style = "${gutter} box";
       line-numbers-left-style = gutter;
