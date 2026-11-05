@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.file.".config/nvim" = {
-    source = ../config/nvim;
+    source = ../../config/nvim;
     recursive = true;
   };
 
@@ -15,8 +15,8 @@
     ruff
     gopls
     rust-analyzer
-    nil
-    biome
+    nixd
+    nixfmt
     prettierd
     oxlint
     oxfmt

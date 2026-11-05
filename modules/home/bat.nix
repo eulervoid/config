@@ -1,7 +1,7 @@
 { ... }:
 {
   home.file.".config/bat" = {
-    source = ../config/bat;
+    source = ../../config/bat;
     recursive = true;
   };
 

@@ -5,16 +5,11 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../modules/system/steam.nix
   ];
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # Enable Flakes
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -105,7 +100,7 @@
 
   # Enable logitech support
   hardware.logitech.wireless.enable = true;
-  hardware.logitech.wireless.enableGraphical = true;
+  programs.solaar.enable = true;
 
   # Enable sound with pipewire.
   security.rtkit.enable = true;
@@ -138,12 +133,23 @@
     shell = pkgs.zsh;
   };
 
-  programs.zsh.enable = true;
   programs.dconf.enable = true;
   programs._1password.enable = true;
   programs._1password-gui = {
     enable = true;
     polkitPolicyOwners = [ "eulervoid" ];
+  };
+  # Let the 1Password browser extension in Zen talk to the desktop app (unlock, biometrics).
+  # 1Password only trusts browsers it knows by process name; mode makes it a real
+  # root-owned file instead of a store symlink, which 1Password requires.
+  environment.etc."1password/custom_allowed_browsers" = {
+    text = ''
+      zen
+      zen-beta
+      .zen-wrapped
+      .zen-beta-wrapped
+    '';
+    mode = "0755";
   };
   security.polkit.enable = true;
 
@@ -178,5 +184,5 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  system.stateVersion = "24.11";
+  system.stateVersion = "26.11";
 }

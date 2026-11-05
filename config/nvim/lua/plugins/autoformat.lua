@@ -40,13 +40,23 @@ return { -- Autoformat
     formatters_by_ft = {
       lua = { "stylua" },
       python = { "ruff_format", "ruff_organize_imports" },
-      javascript = { "oxfmt", "prettierd", "biome", stop_after_first = true },
-      javascriptreact = { "oxfmt", "prettierd", "biome", stop_after_first = true },
-      typescript = { "oxfmt", "prettierd", "biome", stop_after_first = true },
-      typescriptreact = { "oxfmt", "prettierd", "biome", stop_after_first = true },
-      json = { "oxfmt", "prettierd", "biome", stop_after_first = true },
+      javascript = { "oxfmt", "prettierd", stop_after_first = true },
+      javascriptreact = { "oxfmt", "prettierd", stop_after_first = true },
+      typescript = { "oxfmt", "prettierd", stop_after_first = true },
+      typescriptreact = { "oxfmt", "prettierd", stop_after_first = true },
+      json = { "oxfmt", "prettierd", stop_after_first = true },
+      nix = { "nixfmt" },
+      scheme = { "cordial_fmt" },
     },
     formatters = {
+      -- cordial's own formatter. `cordial fmt` formats files in place, so conform hands it a copy
+      -- of the buffer in a temporary file and reads that back.
+      cordial_fmt = {
+        command = vim.fn.expand("~/Developer/Projects/cordial/target/release/cordial"),
+        args = { "fmt", "$FILENAME" },
+        stdin = false,
+      },
+
       prettierd = function()
         return {
           command = "prettierd",

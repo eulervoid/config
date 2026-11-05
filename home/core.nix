@@ -1,116 +1,57 @@
+# Shell and basic CLI setup, shared by every host including servers.
 {
   lib,
+  options,
   pkgs,
   username,
-  inputs,
   ...
 }:
-let
-  inherit (pkgs) stdenv;
-in
 {
-  home.username = "${username}";
+  home.username = username;
   home.homeDirectory =
-    if stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}";
+    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}";
 
-  # Check release notes before updating
-  home.stateVersion = "24.11";
-
-  home.packages =
-    with pkgs;
-    [
-      gh # github cli
-      xh # send http requests
-      jq # json query tool
-      jd-diff-patch # json diff and patch
-      fx # better jless with the option to view strings
-      htmlq # html query tool
-      yazi # cli file browser
-      kondo # clean up build artifacts
-      serpl # project wide search and replace
-      jujutsu # git compatible vcs
-      fd
-      ripgrep
-      eza
-      croc
-      rclone
-      restic
-      difftastic
-      lazygit
-      lazydocker
-      age
-      wget
-      ffmpeg
-      ouch # compression
-      nix-init
-      nix-update
-      btop
-      dua # disk usage analyzer
-      duf # disk usage (system wide)
-      television
-      watchexec
-      grex
-      harper
-
-      hledger
-
-      # image tools
-      imagemagick
-      ghostscript
-      mermaid-cli
-
-      # beets
-
-      # programming languages
-      deno
-      bun
-      nodejs_26
-      go
-      gleam
-      uv
-      zig
-      zls
-
-      # typesetting
-      typst
-      tinymist
-
-      caligula # Write disk images to USB sticks
-      pastel # color palette tool
-
-      # nerd font
-      nerd-fonts.jetbrains-mono
-    ]
-    ++ [
-      # hledger language server, built from source via flake
-      inputs.hledger-lsp.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-
-  home.sessionVariables = {
-    EDITOR = "nvim";
-    # rclone dropbox
-    RCLONE_CONFIG_DBX_TYPE = "dropbox";
-    RCLONE_CONFIG_DBX_TOKEN = "op://Personal/Dropbox/rclone-token";
-    # rclone eulervoid.com
-    RCLONE_CONFIG_WEB_TYPE = "sftp";
-    RCLONE_CONFIG_WEB_HOST = "op://Personal/eulervoid.com/URL";
-    RCLONE_CONFIG_WEB_USER = "op://Personal/eulervoid.com/username";
-    RCLONE_CONFIG_WEB_PASS = "op://Personal/eulervoid.com/password-rclone-obscured";
-  };
+  home.packages = with pkgs; [
+    jq
+    fd
+    ripgrep
+    eza
+    btop
+    nerd-fonts.jetbrains-mono
+  ];
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+  # Identity only; commit signing via 1Password lives in modules/home/git.nix
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "Joshua Peschke";
+      user.email = "joshua.peschke@gmail.com";
+      init.defaultBranch = "main";
+      push.autoSetupRemote = true;
+    };
+  };
 
   programs.zsh = {
     enable = true;
     enableCompletion = true;
     enableVteIntegration = true;
-    autosuggestion.enable = true;
+    autosuggestion = {
+      enable = true;
+      strategy = [
+        "history"
+        "completion"
+      ];
+    };
     syntaxHighlighting.enable = true;
     history = {
       ignoreDups = true;
       expireDuplicatesFirst = true;
       extended = true;
+      share = false;
+      append = true;
     };
     historySubstringSearch = {
       enable = true;
@@ -118,31 +59,37 @@ in
       searchUpKey = "^[[A";
     };
     shellAliases = {
-      rclone = "op run -- rclone";
-      vil = "NVIM_APPNAME=nvim-live nvim";
       ls = "eza";
       ll = "eza -l";
       lt = "eza --tree";
       tree = "eza --tree";
       cd = "z";
     };
-    initContent = ''
+    initContent = lib.mkOrder 1010 ''
       # Setup zsh
       bindkey -v
       autoload -U edit-command-line
       zle -N edit-command-line
       bindkey -M vicmd e edit-command-line
 
-      # Make sure brew is on the PATH for Apple Silicon
-      if [[ $(uname -m) == 'arm64' ]]; then
-        eval "$(/opt/homebrew/bin/brew shellenv)"
-      fi
+      # Write each command to the history file when it finishes,
+      # instead of only when the shell exits (with its duration)
+      setopt INC_APPEND_HISTORY_TIME
 
-      # Add cargo bin directory to PATH
-      export PATH="$PATH:$HOME/.cargo/bin"
-
-      # Add bun bin directory to PATH
-      export PATH="$PATH:$HOME/.bun/bin"
+      # Ctrl-R searches the whole history file, including commands 
+      # from other open shells. fc -ap swaps in a temporary history 
+      # list that is dropped on return, so up/down stays local to 
+      # this shell.
+      fzf-history-widget-global() {
+        local file=$HISTFILE
+        fc -ap
+        fc -R "$file"
+        zle fzf-history-widget
+      }
+      zle -N fzf-history-widget-global
+      bindkey -M emacs '^R' fzf-history-widget-global
+      bindkey -M viins '^R' fzf-history-widget-global
+      bindkey -M vicmd '^R' fzf-history-widget-global
     '';
   };
 
@@ -159,6 +106,10 @@ in
         $env.config.show_banner = false
       '';
     };
+  }
+  # Option is new in home-manager 26.11; taniyama is still on 26.05
+  // lib.optionalAttrs (options.programs.nushell ? loadSessionVariables) {
+    loadSessionVariables = true;
   };
 
   programs.direnv = {
@@ -299,26 +250,4 @@ in
     enableZshIntegration = true;
     enableNushellIntegration = true;
   };
-
-  # programs.beets = {
-  #   enable = true;
-  #   settings = {
-  #     directory = "~/Music/Beets";
-  #     library = "~/Music/Beets/library.db";
-  #     import = { copy = true; };
-  #     paths = {
-  #       default = "$artist/$artist - $title";
-  #       comp = "$artist/$artist - $title";
-  #       singleton = "$artist/$artist - $title";
-  #     };
-  #     plugins = ["spotify" "fromfilename" "smartplaylist"];
-  #     smartplaylist = {
-  #       playlist_dir = "~/Music/Beets/_Playlists";
-  #       playlists = [{
-  #         name = "shell_only.m3u";
-  #         query = "comments:shell_only";
-  #       }];
-  #     };
-  #   };
-  # };
 }

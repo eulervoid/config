@@ -15,77 +15,60 @@
       url = "path:flakes/hledger-lsp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
+    # 26.05 pins for taniyama: nixpkgs 26.11 dropped x86_64-darwin
+    nixpkgs-2605.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    darwin-2605 = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-2605";
+    };
+    home-manager-2605 = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-2605";
+    };
+    hledger-lsp-2605 = {
+      url = "path:flakes/hledger-lsp";
+      inputs.nixpkgs.follows = "nixpkgs-2605";
+    };
   };
 
   outputs =
-    {
-      nixpkgs,
-      home-manager,
-      darwin,
-      ...
-    }@inputs:
+    inputs:
     let
-      mkDarwin = import ./lib/mkDarwin.nix;
-      mkNixos = import ./lib/mkNixos.nix;
-      overlays = [ ];
-      homeModules = [
-        ./home.nix
-        ./modules/git.nix
-        ./modules/delta.nix
-        ./modules/bat.nix
-        ./modules/nvim.nix
-        ./modules/ghostty.nix
-        ./modules/zellij.nix
-        ./modules/ssh.nix
-      ];
+      mkHost = import ./lib/mkHost.nix { inherit inputs; };
     in
     {
-      darwinConfigurations.taniyama = mkDarwin "taniyama" {
-        inherit
-          nixpkgs
-          home-manager
-          darwin
-          overlays
-          homeModules
-          inputs
-          ;
-        system = "x86_64-darwin";
-        username = "josh";
-        systemModules = [ ./darwin/configuration.nix ];
+      darwinConfigurations = {
+        namioka = mkHost "namioka" {
+          system = "aarch64-darwin";
+          username = "eulervoid";
+        };
+        taniyama = mkHost "taniyama" {
+          system = "x86_64-darwin";
+          username = "josh";
+          inputOverrides = {
+            nixpkgs = inputs.nixpkgs-2605;
+            darwin = inputs.darwin-2605;
+            home-manager = inputs.home-manager-2605;
+            hledger-lsp = inputs.hledger-lsp-2605;
+          };
+        };
       };
 
-      darwinConfigurations.namioka = mkDarwin "namioka" {
-        inherit
-          nixpkgs
-          home-manager
-          darwin
-          overlays
-          homeModules
-          inputs
-          ;
-        system = "aarch64-darwin";
-        username = "eulervoid";
-        systemModules = [ ./darwin/configuration.nix ];
-      };
-
-      nixosConfigurations.nixos = mkNixos "nixos" {
-        inherit
-          nixpkgs
-          home-manager
-          overlays
-          inputs
-          ;
-        system = "x86_64-linux";
-        username = "eulervoid";
-        homeModules = homeModules ++ [
-          ./modules/gnome.nix
-          ./modules/chromium.nix
-          ./modules/rust.nix
-        ];
-        systemModules = [
-          ./linux/configuration.nix
-          ./modules/steam.nix
-        ];
+      nixosConfigurations = {
+        nixos = mkHost "nixos" {
+          system = "x86_64-linux";
+          username = "eulervoid";
+        };
+        minis = mkHost "minis" {
+          system = "x86_64-linux";
+          username = "eulervoid";
+        };
       };
     };
 }

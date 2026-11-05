@@ -27,27 +27,26 @@ in
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server3_key.pub";
       };
-      "server1-hetzner" = {
+      "server1-hetzner-cloud" = {
         user = "root";
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_hetzner_key.pub";
-        forwardAgent = true;
+      };
+      "server1-hetzner-web" = {
+        user = "REDACTED_USER";
+        hostname = "REDACTED_HOST";
+        port = 222;
+        identityFile = "~/.ssh/server1_hetzner_key.pub";
       };
       "server1-aws" = {
         user = "ubuntu";
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server1_aws_key.pub";
-        forwardAgent = true;
       };
       "server2" = {
         user = "root";
         hostname = "REDACTED_IP";
         identityFile = "~/.ssh/server2_hetzner_key.pub";
-        forwardAgent = true;
-      };
-      "192.168.178.*" = {
-        identityFile = "~/.ssh/local_key.pub";
-        forwardAgent = true;
       };
     };
   };

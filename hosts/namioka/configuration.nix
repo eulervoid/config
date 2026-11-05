@@ -1,10 +1,10 @@
-{ pkgs, username, ... }:
+{ username, ... }:
 
 {
   nix.settings = {
     trusted-users = [
       "root"
-      "eulervoid"
+      username
     ];
     substituters = [
       "https://cache.nixos.org"
@@ -16,18 +16,16 @@
     ];
   };
 
-  system.primaryUser = "eulervoid";
+  system.primaryUser = username;
 
   users.users.${username} = {
-    name = "${username}";
+    name = username;
     home = "/Users/${username}";
-    shell = pkgs.nushell;
   };
-
-  programs.zsh.enable = true;
 
   homebrew = {
     enable = true;
+    enableZshIntegration = true;
     casks = [
       "ghostty"
       "raycast"
@@ -45,7 +43,6 @@
       "transmission"
       "vlc"
       "obs"
-      "notion"
       "keka"
       "soulseek"
       "utm"
@@ -56,5 +53,6 @@
     brews = [ ];
   };
 
-  system.stateVersion = 4;
+  system.stateVersion = 7;
+  ids.gids.nixbld = 30000;
 }
