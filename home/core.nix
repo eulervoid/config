@@ -52,7 +52,6 @@
       ll = "eza -l";
       lt = "eza --tree";
       tree = "eza --tree";
-      cd = "z";
     };
     initContent = lib.mkOrder 1010 ''
       # Setup zsh
