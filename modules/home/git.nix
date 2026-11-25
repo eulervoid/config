@@ -18,9 +18,13 @@ in
     };
 
     settings = {
+      user.name = "Joshua Peschke";
+      user.email = "joshua.peschke@gmail.com";
+      init.defaultBranch = "main";
+      push.default = "simple";
+      push.autoSetupRemote = true;
       gpg.format = "ssh";
       gpg.ssh.program = opSshSignPath;
-      push.default = "simple";
       rebase.updateRefs = true;
     };
   };

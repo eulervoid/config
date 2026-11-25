@@ -23,17 +23,6 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-  # Identity only; commit signing via 1Password lives in modules/home/git.nix
-  programs.git = {
-    enable = true;
-    settings = {
-      user.name = "Joshua Peschke";
-      user.email = "joshua.peschke@gmail.com";
-      init.defaultBranch = "main";
-      push.autoSetupRemote = true;
-    };
-  };
-
   programs.zsh = {
     enable = true;
     enableCompletion = true;
