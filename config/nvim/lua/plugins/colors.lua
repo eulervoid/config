@@ -32,6 +32,12 @@ return {
         highlights.BlinkCmpScrollBarGutter = { bg = bg_light }
         highlights.WhichKeyNormal = { bg = colors.bg_float }
         highlights.WhichKeyTitle = { bg = colors.bg_float, fg = colors.orange }
+        -- ui2 message/cmdline area (bottom line after e.g. :w): match the editor instead of
+        -- tokyonight's dimmed fg + NormalFloat bg fallback
+        highlights.MsgArea = { fg = colors.fg, bg = colors.bg }
+        -- tiny-cmdline's centered float (links to MsgArea by default)
+        highlights.TinyCmdlineNormal = { fg = colors.fg, bg = colors.bg_float }
+        highlights.TinyCmdlineBorder = { fg = colors.border_highlight, bg = colors.bg_float }
       end,
     },
     init = function()

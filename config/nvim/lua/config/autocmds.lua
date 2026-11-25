@@ -79,7 +79,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gco", require("telescope.builtin").lsp_outgoing_calls, "Go to outgoing calls")
 
     -- Information
-    map({ "n", "i" }, "<C-k>", vim.lsp.buf.signature_help, "Signature help")
+    map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
 
     -- Actions
     map("n", "<leader>a", vim.lsp.buf.code_action, "Code action")

@@ -13,6 +13,7 @@ return {
       { "<leader>g", group = "Git" },
       { "<leader>c", group = "Code" },
       { "<leader>w", group = "Workspace" },
+      { "<leader>s", group = "Swap" },
       { "<leader>l", group = "Lsp" },
     })
   end,

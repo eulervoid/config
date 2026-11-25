@@ -34,13 +34,15 @@ vim.keymap.set("n", "<down>", "<nop>")
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
 
--- Virtual lines
+-- Virtual lines, swapped with tiny-inline-diagnostic so a diagnostic isn't shown twice
 local function toggle_virtual_lines()
   local config = vim.diagnostic.config()
   if config and config.virtual_lines then
     vim.diagnostic.config({ virtual_lines = false })
+    require("tiny-inline-diagnostic").enable()
     vim.notify("[toggle:disabled] virtual lines")
   else
+    require("tiny-inline-diagnostic").disable()
     vim.diagnostic.config({ virtual_lines = true })
     vim.notify("[toggle:enabled] virtual lines")
   end
@@ -88,17 +90,17 @@ end, { expr = true })
 
 -- Smart Splits
 -- moving
-vim.keymap.set("n", "<A-h>", require("smart-splits").move_cursor_left)
-vim.keymap.set("n", "<A-j>", require("smart-splits").move_cursor_down)
-vim.keymap.set("n", "<A-k>", require("smart-splits").move_cursor_up)
-vim.keymap.set("n", "<A-l>", require("smart-splits").move_cursor_right)
+vim.keymap.set("n", "<C-h>", require("smart-splits").move_cursor_left)
+vim.keymap.set("n", "<C-j>", require("smart-splits").move_cursor_down)
+vim.keymap.set("n", "<C-k>", require("smart-splits").move_cursor_up)
+vim.keymap.set("n", "<C-l>", require("smart-splits").move_cursor_right)
 -- resize
-vim.keymap.set("n", "<C-h>", require("smart-splits").resize_left)
-vim.keymap.set("n", "<C-j>", require("smart-splits").resize_down)
-vim.keymap.set("n", "<C-k>", require("smart-splits").resize_up)
-vim.keymap.set("n", "<C-l>", require("smart-splits").resize_right)
+vim.keymap.set("n", "<C-S-h>", require("smart-splits").resize_left)
+vim.keymap.set("n", "<C-S-j>", require("smart-splits").resize_down)
+vim.keymap.set("n", "<C-S-k>", require("smart-splits").resize_up)
+vim.keymap.set("n", "<C-S-l>", require("smart-splits").resize_right)
 -- swapping buffers
-vim.keymap.set("n", "<leader><leader>h", require("smart-splits").swap_buf_left)
-vim.keymap.set("n", "<leader><leader>j", require("smart-splits").swap_buf_down)
-vim.keymap.set("n", "<leader><leader>k", require("smart-splits").swap_buf_up)
-vim.keymap.set("n", "<leader><leader>l", require("smart-splits").swap_buf_right)
+vim.keymap.set("n", "<leader>sh", require("smart-splits").swap_buf_left)
+vim.keymap.set("n", "<leader>sj", require("smart-splits").swap_buf_down)
+vim.keymap.set("n", "<leader>sk", require("smart-splits").swap_buf_up)
+vim.keymap.set("n", "<leader>sl", require("smart-splits").swap_buf_right)
