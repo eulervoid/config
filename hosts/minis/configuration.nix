@@ -2,7 +2,7 @@
 {
   imports = [ ./hardware-configuration.nix ];
 
-  networking.hostName = "homeserver";
+  networking.hostName = "minis";
   time.timeZone = "Europe/Berlin";
   i18n.defaultLocale = "en_US.UTF-8";
 
@@ -19,7 +19,7 @@
 
   zramSwap.enable = true;
 
-  # Reach the box as homeserver.local
+  # Reach the box as minis.local
   services.avahi = {
     enable = true;
     nssmdns4 = true;

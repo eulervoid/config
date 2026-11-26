@@ -10,10 +10,12 @@ return {
   end,
   config = function()
     local cmdline = require("tiny-cmdline")
+    ---@diagnostic disable: missing-fields
     cmdline.setup({
       width = { value = "70%" },
-      native_types = {}, -- show search in the floating window too
       on_reposition = cmdline.adapters.blink,
+      -- native_types = {}, -- show search in the floating window too
     })
+    ---@diagnostic enable: missing-fields
   end,
 }

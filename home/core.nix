@@ -1,4 +1,4 @@
-# Shell and basic CLI setup, shared by every host including servers.
+# Shell and basic CLI setup, shared by every host.
 {
   lib,
   options,
