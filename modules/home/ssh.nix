@@ -11,6 +11,10 @@ in
     enable = true;
     enableDefaultConfig = false;
 
+    # Include hosts from 1Password SSH bookmarks
+    # (ssh:// URLs on the SSH key items)
+    includes = [ "~/.ssh/1Password/config" ];
+
     settings = {
       "*" = {
         identityAgent = opIdentityAgent;
@@ -22,32 +26,6 @@ in
         user = "git";
         identityFile = "~/.ssh/git_key.pub";
       };
-      "server3" = {
-        user = "ubuntu";
-        hostname = "REDACTED_IP";
-        identityFile = "~/.ssh/server3_key.pub";
-      };
-      "server1-hetzner-cloud" = {
-        user = "root";
-        hostname = "REDACTED_IP";
-        identityFile = "~/.ssh/server1_hetzner_key.pub";
-      };
-      "server1-hetzner-web" = {
-        user = "REDACTED_USER";
-        hostname = "REDACTED_HOST";
-        port = 222;
-        identityFile = "~/.ssh/server1_hetzner_key.pub";
-      };
-      "server1-aws" = {
-        user = "ubuntu";
-        hostname = "REDACTED_IP";
-        identityFile = "~/.ssh/server1_aws_key.pub";
-      };
-      "server2" = {
-        user = "root";
-        hostname = "REDACTED_IP";
-        identityFile = "~/.ssh/server2_hetzner_key.pub";
-      };
     };
   };
 
@@ -57,28 +35,8 @@ in
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrAsylfsskRpp/VpzZW+kEDGUMTWnIzbaLZbE7lbijl
     '';
 
-    ".ssh/server4_hetzner_key.pub".text = ''
-      ssh-ed25519 REDACTED_KEY
-    '';
-
-    ".ssh/server1_hetzner_key.pub".text = ''
-      ssh-ed25519 REDACTED_KEY
-    '';
-
-    ".ssh/server1_aws_key.pub".text = ''
-      ssh-rsa REDACTED_KEY
-    '';
-
     ".ssh/local_key.pub".text = ''
       ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPlqa7Q1fgZVJwbkOJFqhB3dkZxQeq4k3/Cv6mafvn5
-    '';
-
-    ".ssh/server3_key.pub".text = ''
-      ssh-ed25519 REDACTED_KEY
-    '';
-
-    ".ssh/server2_hetzner_key.pub".text = ''
-      ssh-ed25519 REDACTED_KEY
     '';
   };
 }
