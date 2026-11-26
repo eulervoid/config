@@ -13,7 +13,10 @@ in
 
     # Include hosts from 1Password SSH bookmarks
     # (ssh:// URLs on the SSH key items)
-    includes = [ "~/.ssh/1Password/config" ];
+    includes = [
+      "~/.ssh/hosts"
+      "~/.ssh/1Password/config"
+    ];
 
     settings = {
       "*" = {
