@@ -1,7 +1,6 @@
 # Shell and basic CLI setup, shared by every host.
 {
   lib,
-  options,
   pkgs,
   username,
   ...
@@ -94,17 +93,7 @@
         $env.config.show_banner = false
       '';
     };
-  }
-  # Option is new in home-manager 26.11; taniyama is still on 26.05
-  // lib.optionalAttrs (options.programs.nushell ? loadSessionVariables) {
     loadSessionVariables = true;
-  };
-
-  programs.direnv = {
-    enable = true;
-    enableZshIntegration = true;
-    enableNushellIntegration = true;
-    nix-direnv.enable = true;
   };
 
   programs.starship = {
@@ -219,18 +208,6 @@
     enableZshIntegration = true;
     enableNushellIntegration = true;
     enableBashIntegration = true;
-  };
-
-  programs.atuin = {
-    enable = false;
-    # enable = true;
-    # enableZshIntegration = true;
-    # enableNushellIntegration = true;
-    # settings = {
-    #   style = "compact";
-    #   invert = true;
-    #   show_help = false;
-    # };
   };
 
   programs.zoxide = {

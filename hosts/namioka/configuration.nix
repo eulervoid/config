@@ -14,11 +14,6 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };
-  nix.gc = {
-    automatic = true;
-    options = "--delete-older-than 14d";
-  };
-  nix.optimise.automatic = true;
 
   system.primaryUser = username;
 

@@ -1,6 +1,5 @@
 # Builds a NixOS or nix-darwin system (picked from `system`) for hosts/<hostname>,
-# which must contain configuration.nix and home.nix. `inputOverrides` swaps flake inputs for
-# one host (e.g. an older nixpkgs); its modules still see them under the usual names.
+# which must contain configuration.nix and home.nix.
 {
   inputs,
   overlays ? [ ],
@@ -10,11 +9,9 @@ hostname:
   system,
   username,
   extraModules ? [ ],
-  inputOverrides ? { },
 }:
 let
-  hostInputs = inputs // inputOverrides;
-  inherit (hostInputs) nixpkgs home-manager darwin;
+  inherit (inputs) nixpkgs home-manager darwin;
   isDarwin = nixpkgs.lib.hasSuffix "darwin" system;
   mkSystem = if isDarwin then darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
   homeManagerModule =
@@ -24,8 +21,7 @@ let
       home-manager.nixosModules.home-manager;
   hostDir = ../hosts + "/${hostname}";
   specialArgs = {
-    inherit username hostname;
-    inputs = hostInputs;
+    inherit username hostname inputs;
   };
 in
 mkSystem {

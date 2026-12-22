@@ -6,6 +6,11 @@
     "flakes"
     "pipe-operators"
   ];
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
 
   # Needed system-wide for zsh as login shell and nix-darwin's PATH setup in /etc/zshenv.
   # Shell config itself (plugins, prompt, completion) lives in home/core.nix.

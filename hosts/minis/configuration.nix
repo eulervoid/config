@@ -59,12 +59,7 @@
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
   nix.settings.trusted-users = [ "@wheel" ];
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 14d";
-  };
-  nix.optimise.automatic = true;
+  nix.gc.dates = "weekly";
 
   system.stateVersion = "26.05";
 }

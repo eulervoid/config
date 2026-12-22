@@ -131,6 +131,10 @@
       gnome-software
     ];
     shell = pkgs.zsh;
+    # Same key as ~/.ssh/local_key.pub in modules/home/ssh.nix
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPlqa7Q1fgZVJwbkOJFqhB3dkZxQeq4k3/Cv6mafvn5"
+    ];
   };
 
   programs.dconf.enable = true;
@@ -176,6 +180,11 @@
   services.openssh = {
     enable = true;
     openFirewall = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
   };
 
   # Open ports in the firewall.
@@ -183,6 +192,8 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
+
+  nix.gc.dates = "weekly";
 
   system.stateVersion = "26.11";
 }
