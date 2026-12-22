@@ -22,7 +22,20 @@ return {
       lualine_c = {
         { "filename", path = 1 },
       },
-      lualine_x = { "encoding", "filetype" },
+      -- cmdheight = 0 leaves no room for these, so show them here:
+      -- "%S" is the pending command (d3, "a, ...; needs showcmdloc = "statusline")
+      lualine_x = {
+        {
+          function()
+            local reg = vim.fn.reg_recording()
+            return reg ~= "" and ("recording @" .. reg) or ""
+          end,
+          color = { fg = "#ff9e64", gui = "bold" },
+        },
+        "%S",
+        "encoding",
+        "filetype",
+      },
       lualine_y = {
         { "progress" },
       },
@@ -53,5 +66,14 @@ return {
     theme.replace.x = { bg = rbg, fg = vfg }
     opts.options.theme = theme
     require("lualine").setup(opts)
+    -- lualine doesn't refresh on these by itself (it would lag up to 1s).
+    -- On RecordingLeave reg_recording() still returns the register, so defer the refresh.
+    vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+      callback = function()
+        vim.schedule(function()
+          require("lualine").refresh({ place = { "statusline" } })
+        end)
+      end,
+    })
   end,
 }

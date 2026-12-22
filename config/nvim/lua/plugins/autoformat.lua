@@ -21,7 +21,7 @@ return { -- Autoformat
       lsp_format = "fallback",
     },
     format_on_save = function(bufnr)
-      -- Disable "format_on_save lsp_fallback" for languages that don"t
+      -- Disable LSP formatting on save for languages that don't
       -- have a well standardized coding style. You can add additional
       -- languages here or re-enable it for the disabled ones.
       local disable_filetypes = {
@@ -34,17 +34,18 @@ return { -- Autoformat
       }
       return {
         timeout_ms = 500,
-        lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
+        lsp_format = disable_filetypes[vim.bo[bufnr].filetype] and "never" or "fallback",
       }
     end,
     formatters_by_ft = {
       lua = { "stylua" },
       python = { "ruff_format", "ruff_organize_imports" },
-      javascript = { "oxfmt", "prettierd", stop_after_first = true },
-      javascriptreact = { "oxfmt", "prettierd", stop_after_first = true },
-      typescript = { "oxfmt", "prettierd", stop_after_first = true },
-      typescriptreact = { "oxfmt", "prettierd", stop_after_first = true },
-      json = { "oxfmt", "prettierd", stop_after_first = true },
+      -- prettierd only runs in projects with a prettier config, everything else gets oxfmt
+      javascript = { "prettierd", "oxfmt", stop_after_first = true },
+      javascriptreact = { "prettierd", "oxfmt", stop_after_first = true },
+      typescript = { "prettierd", "oxfmt", stop_after_first = true },
+      typescriptreact = { "prettierd", "oxfmt", stop_after_first = true },
+      json = { "prettierd", "oxfmt", stop_after_first = true },
       nix = { "nixfmt" },
       scheme = { "cordial_fmt" },
     },
@@ -57,14 +58,8 @@ return { -- Autoformat
         stdin = false,
       },
 
-      prettierd = function()
-        return {
-          command = "prettierd",
-          -- only run when prettierrc is in root
-          cwd = require("conform.util").root_file({ ".prettierrc.mjs", ".prettierrc.cjs" }),
-          require_cwd = true,
-        }
-      end,
+      -- skip unless a prettier config is found
+      prettierd = { require_cwd = true },
     },
   },
 }

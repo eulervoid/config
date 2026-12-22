@@ -17,6 +17,8 @@ vim.opt.showmode = false
 
 -- Hide command prompt when not in use
 vim.opt.cmdheight = 0
+-- Show pending commands in the statusline
+vim.opt.showcmdloc = "statusline"
 
 -- Set highlight on search
 vim.opt.hlsearch = true
@@ -70,6 +72,8 @@ vim.opt.cursorline = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
+-- ...also at the end of the file, instead of the last line sticking to the bottom
+vim.opt.scrolloffpad = 1
 
 -- Create state directories if they don't exist
 local function ensure_dir(path)

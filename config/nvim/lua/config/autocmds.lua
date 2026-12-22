@@ -9,13 +9,12 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Highlight on yank
-vim.api.nvim_create_autocmd("TextYankPost", {
+-- Highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   group = vim.api.nvim_create_augroup("TextYankPostGroup", { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op()
   end,
-  pattern = "*",
 })
 
 -- Hack to clear flash highlights in neotree
@@ -72,11 +71,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Navigation
     map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
     map("n", "gd", require("telescope.builtin").lsp_definitions, "Go to definition")
-    map("n", "gr", require("telescope.builtin").lsp_references, "Go to references")
+    map("n", "gR", require("telescope.builtin").lsp_references, "Go to references")
     map("n", "gi", require("telescope.builtin").lsp_implementations, "Go to implementation")
     map("n", "gt", require("telescope.builtin").lsp_type_definitions, "Go to type definition")
-    map("n", "gci", require("telescope.builtin").lsp_incoming_calls, "Go to incoming calls")
-    map("n", "gco", require("telescope.builtin").lsp_outgoing_calls, "Go to outgoing calls")
+    map("n", "gCi", require("telescope.builtin").lsp_incoming_calls, "Go to incoming calls")
+    map("n", "gCo", require("telescope.builtin").lsp_outgoing_calls, "Go to outgoing calls")
 
     -- Information
     map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")

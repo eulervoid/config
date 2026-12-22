@@ -12,9 +12,15 @@ vim.keymap.set("t", "jk", "<C-\\><C-n>")
 vim.keymap.set("v", "<", "<gv")
 vim.keymap.set("v", ">", ">gv")
 
--- New lines without insert mode
-vim.keymap.set("n", "<CR>", "o<Esc>", { desc = "New line below" })
-vim.keymap.set("n", "<S-CR>", "O<Esc>", { desc = "New line above" })
+-- New lines without insert mode. Only in normal files, so that <CR> still
+-- jumps to the entry in quickfix/location lists and runs the line in q:
+local function new_line(keys, fallback)
+  return function()
+    return vim.bo.buftype == "" and keys or fallback
+  end
+end
+vim.keymap.set("n", "<CR>", new_line("o<Esc>", "<CR>"), { expr = true, desc = "New line below" })
+vim.keymap.set("n", "<S-CR>", new_line("O<Esc>", "<S-CR>"), { expr = true, desc = "New line above" })
 
 -- Fast buffer switching
 vim.keymap.set("n", "<S-l>", ":bnext<cr>")
