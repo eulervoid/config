@@ -3,6 +3,7 @@
   imports = [
     ../../home
     ../../modules/home/gnome.nix
+    ../../modules/home/niri.nix
     ../../modules/home/zen.nix
     ../../modules/home/rust.nix
   ];

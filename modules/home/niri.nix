@@ -18,7 +18,13 @@
   programs.noctalia = {
     enable = true;
     settings = {
-      theme.mode = "dark";
+      theme = {
+        mode = "dark";
+        # Writes the theme colors to noctalia.kdl
+        templates.builtin_ids = [ "niri" ];
+      };
+      # Blurred wallpaper in niri's overview
+      backdrop.enabled = true;
     };
   };
 }

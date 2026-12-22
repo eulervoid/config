@@ -20,6 +20,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # The cachix branch is the latest commit with prebuilt binaries. Don't let nixpkgs
+    # follow ours, that would miss the cache (see modules/system/niri.nix).
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
   };
 
   outputs =
