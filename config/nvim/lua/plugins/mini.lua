@@ -5,7 +5,10 @@ return {
     require("mini.surround").setup()
     require("mini.bracketed").setup()
     require("mini.splitjoin").setup()
-    require("mini.operators").setup()
+    -- Replace is on cr instead of gr, which is the prefix for Neovim's LSP mappings.
+    -- In visual mode it stays on gr, because cr there would delay a plain c.
+    require("mini.operators").setup({ replace = { prefix = "" } })
+    require("mini.operators").make_mappings("replace", { textobject = "cr", line = "crr", selection = "gr" })
 
     require("mini.pairs").setup()
     -- In lisps ' and ` are quote prefixes, not string delimiters, so don't pair them.
