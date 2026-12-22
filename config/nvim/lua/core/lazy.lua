@@ -8,7 +8,12 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end ---@diagnostic disable-next-line: undefined-field
 vim.opt.rtp:prepend(lazypath)
 
+-- Keep the lockfile in the config repo, so plugin versions are shared between machines
+local repo_config = vim.fn.expand("~/Developer/Config/config/nvim")
+local lock_dir = vim.fn.isdirectory(repo_config) == 1 and repo_config or vim.fn.stdpath("config")
+
 require("lazy").setup({ import = "plugins" }, {
+  lockfile = lock_dir .. "/lazy-lock.json",
   install = {
     missing = true,
   },

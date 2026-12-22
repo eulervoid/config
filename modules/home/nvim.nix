@@ -1,7 +1,13 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   home.file.".config/nvim" = {
-    source = ../../config/nvim;
+    # lazy.nvim writes its lockfile straight to the repo, see config/nvim/lua/core/lazy.lua
+    source = lib.fileset.toSource {
+      root = ../../config/nvim;
+      fileset = lib.fileset.difference ../../config/nvim (
+        lib.fileset.maybeMissing ../../config/nvim/lazy-lock.json
+      );
+    };
     recursive = true;
   };
 
