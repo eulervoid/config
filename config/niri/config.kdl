@@ -8,18 +8,10 @@
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
     keyboard {
+        repeat-delay 250
+        repeat-rate 40
+
         xkb {
-            // You can set rules, model, layout, variant and options.
-            // For more information, see xkeyboard-config(7).
-
-            // For example:
-            // layout "us,ru"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
-            // If this section is empty, niri will fetch xkb settings
-            // from org.freedesktop.locale1. You can control these using
-            // localectl set-x11-keymap.
-
             // Custom layout defined in hosts/nixos/configuration.nix
             layout "us-german"
             options "compose:menu"
@@ -48,7 +40,7 @@ input {
 
     mouse {
         // off
-        // natural-scroll
+        natural-scroll
         // accel-speed 0.2
         // accel-profile "flat"
         // scroll-method "no-scroll"
@@ -115,7 +107,10 @@ input {
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 16
+    // Just enough room for the 1px dividers, which are drawn by the shadow below.
+    // 0.8 logical pixels are exactly 1 physical pixel at scale 1.25. With 1, the lines come out
+    // 1 or 2 pixels wide depending on their position.
+    gaps 0.8
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -163,7 +158,7 @@ layout {
         // off
 
         // How many logical pixels the ring extends out from the windows.
-        width 4
+        width 0.8
 
         // Colors can be set in a variety of ways:
         // - CSS named colors: "red"
@@ -216,10 +211,11 @@ layout {
         // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
 
-    // You can enable drop shadows for windows.
+    // Used as 1px dividers: a hard shadow that fills the gap between windows.
+    // Unlike borders, the shadows of adjacent windows overlap, so they do not add up to 2px.
+    // The focus ring is drawn on top.
     shadow {
-        // Uncomment the next line to enable shadows.
-        // on
+        on
 
         // By default, the shadow draws only around its window, and not behind it.
         // Uncomment this setting to make the shadow draw behind its window.
@@ -241,16 +237,16 @@ layout {
         // pixels and match the CSS box-shadow properties.
 
         // Softness controls the shadow blur radius.
-        softness 30
+        softness 0
 
         // Spread expands the shadow.
-        spread 5
+        spread 0.8
 
         // Offset moves the shadow relative to the window.
-        offset x=0 y=5
+        offset x=0 y=0
 
         // You can also change the shadow color and opacity.
-        color "#0007"
+        color "#3b4261"
     }
 
     // Struts shrink the area occupied by windows, similarly to layer-shell panels.
@@ -343,10 +339,14 @@ window-rule {
     // block-out-from "screencast"
 }
 
-// Rounded corners for all windows.
+// Square corners for tiled windows, so that they meet the dividers. Rounded for floating ones.
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 0
     clip-to-geometry true
+}
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 12
 }
 
 // Floating Noctalia settings window.

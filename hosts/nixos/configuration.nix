@@ -12,6 +12,19 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # hid-parser requires flit_core <4, but nixpkgs builds it with 4.x. It's a dependency
+  # of solaar, which also provides the udev rules for hardware.logitech.wireless.
+  # Drop this once it's fixed in nixpkgs.
+  nixpkgs.overlays = [
+    (_final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (pyFinal: pyPrev: {
+          hid-parser = pyPrev.hid-parser.override { flit-core = pyFinal.flit-core_3; };
+        })
+      ];
+    })
+  ];
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 8;
@@ -74,7 +87,10 @@
         xkb_symbols "us-german"
         {
           include "us(basic)"
-          include "level3(ralt_switch)"
+          // Left Alt types umlauts and Right Alt is Alt, like macos-option-as-alt = right
+          // in the ghostty config. The Voyager has the two keys on opposite sides.
+          include "level3(lalt_switch)"
+          key <RALT> { [ Alt_R, Meta_R ] };
 
           key <LatS> { [ s, S, ssharp ] };
           key <LatE> { [ e, E, EuroSign ] };
@@ -103,7 +119,7 @@
 
   # Enable logitech support
   hardware.logitech.wireless.enable = true;
-  programs.solaar.enable = true;
+  # programs.solaar.enable = true;
 
   # Enable sound with pipewire.
   security.rtkit.enable = true;
