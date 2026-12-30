@@ -13,7 +13,6 @@ let
       wget
       yazi
       serpl
-      television
       watchexec
       ouch
       croc
