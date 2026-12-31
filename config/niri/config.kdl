@@ -363,14 +363,6 @@ window-rule {
     geometry-corner-radius 12
 }
 
-// Floating Wayle settings window.
-window-rule {
-    match app-id="com.wayle.settings"
-    open-floating true
-    default-column-width { fixed 1080; }
-    default-window-height { fixed 920; }
-}
-
 // Draw the wallpaper once, behind all workspaces, so that it also fills the overview.
 // The workspaces themselves are transparent, see background-color in the layout section.
 layer-rule {
@@ -383,7 +375,7 @@ overview {
     backdrop-color "#111111"
 }
 
-// Fuzzel. The corner radius has to match the one in modules/home/wayle.nix.
+// Fuzzel. The corner radius has to match the one in modules/home/desktop.nix.
 layer-rule {
     match namespace="^launcher$"
     geometry-corner-radius 14
@@ -409,7 +401,7 @@ recent-windows {
 }
 
 debug {
-    // Allows notification actions and window activation from Wayle.
+    // Allows notification actions and window activation from the shell.
     honor-xdg-activation-with-invalid-serial
 }
 
@@ -432,7 +424,6 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+Space hotkey-overlay-title="Run an Application" { spawn "fuzzel"; }
     Mod+D hotkey-overlay-title=null { spawn "fuzzel"; }
-    Mod+Shift+Comma hotkey-overlay-title="Wayle Settings" { spawn "wayle" "panel" "settings"; }
     Mod+Shift+V hotkey-overlay-title="Clipboard History" { spawn "clipboard-history"; }
     Mod+Shift+Escape hotkey-overlay-title="Session Menu" { spawn "session-menu"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "swaylock" "-f"; }
@@ -442,21 +433,7 @@ binds {
     // For example, this is a standard bind to toggle the screen reader (orca).
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
-    // Example volume keys mappings for PipeWire & WirePlumber.
-    // The allow-when-locked=true property makes them work even when the session is locked.
-    // Using spawn-sh allows to pass multiple arguments together with the command.
-    // "-l 1.0" limits the volume to 100%.
-    // Wayle shows its on-screen display when the volume changes.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wayle" "audio" "output-volume" "+5"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wayle" "audio" "output-volume" "-5"; }
-    XF86AudioMute        allow-when-locked=true { spawn "wayle" "audio" "output-mute"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn "wayle" "audio" "input-mute"; }
-
-    // Media keys, also through Wayle.
-    // This will work with any MPRIS-enabled media player.
-    XF86AudioPlay        allow-when-locked=true { spawn "wayle" "media" "play-pause"; }
-    XF86AudioPrev        allow-when-locked=true { spawn "wayle" "media" "previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn "wayle" "media" "next"; }
+    // The volume and media keys are in shell.kdl.
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
@@ -695,3 +672,6 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+// Keybindings and rules of the desktop shell. They come last to take precedence.
+include optional=true "shell.kdl"

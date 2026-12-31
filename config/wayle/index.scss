@@ -18,3 +18,13 @@ switch slider {
 .workspaces .workspace-content {
     margin: 0 6px;
 }
+
+// Wayle signals that a window wants attention by blinking its workspace at half opacity.
+// On the active workspace that looks like a glitch, so only blink the others, in red.
+.workspaces .workspace.urgent {
+    opacity: 1;
+
+    &:not(.active) .workspace-label {
+        color: var(--palette-red);
+    }
+}

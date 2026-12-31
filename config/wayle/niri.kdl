@@ -1,0 +1,25 @@
+// Parts of the niri config that are specific to Wayle. Installed as shell.kdl.
+
+// Floating Wayle settings window.
+window-rule {
+    match app-id="com.wayle.settings"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+binds {
+    Mod+Shift+Comma hotkey-overlay-title="Wayle Settings" { spawn "wayle" "panel" "settings"; }
+
+    // Wayle shows its on-screen display when the volume changes.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wayle" "audio" "output-volume" "+5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wayle" "audio" "output-volume" "-5"; }
+    XF86AudioMute        allow-when-locked=true { spawn "wayle" "audio" "output-mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "wayle" "audio" "input-mute"; }
+
+    // Media keys, also through Wayle.
+    // This will work with any MPRIS-enabled media player.
+    XF86AudioPlay        allow-when-locked=true { spawn "wayle" "media" "play-pause"; }
+    XF86AudioPrev        allow-when-locked=true { spawn "wayle" "media" "previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn "wayle" "media" "next"; }
+}
