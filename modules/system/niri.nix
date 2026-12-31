@@ -7,19 +7,11 @@
     xwayland-satellite # X11 apps, spawned by niri on demand
   ];
 
-  # Services used by Noctalia's wifi, bluetooth, battery and power profile widgets
+  # Services used by Wayle's wifi, bluetooth, battery and power profile widgets
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
-
-  # Prebuilt Noctalia binaries
-  nix.settings = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
 
   # Keep the NVIDIA driver from reserving large amounts of VRAM in niri
   # https://niri-wm.github.io/niri/Nvidia

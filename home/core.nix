@@ -17,6 +17,7 @@
     eza
     btop
     nerd-fonts.jetbrains-mono
+    (ibm-plex.override { families = [ "sans" ]; })
   ];
 
   # Let Home Manager install and manage itself.

@@ -112,6 +112,9 @@ layout {
     // 1 or 2 pixels wide depending on their position.
     gaps 0.8
 
+    // Let the wallpaper in the backdrop show through
+    background-color "transparent"
+
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
     //   or right edge of the screen.
@@ -166,13 +169,14 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#7fc8ff"
+        active-color "#82aaff"
 
         // Color of the ring on inactive monitors.
         //
         // The focus ring only draws around the active window, so the only place
         // where you can see its inactive-color is on other monitors.
-        inactive-color "#505050"
+        inactive-color "#111111"
+        urgent-color "#ff757f"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -188,6 +192,16 @@ layout {
         // To do that, set relative-to="workspace-view".
         //
         // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    tab-indicator {
+        active-color "#82aaff"
+        inactive-color "#323e58"
+        urgent-color "#ff757f"
+    }
+
+    insert-hint {
+        color "#82aaff80"
     }
 
     // You can also add a border. It's similar to the focus ring, but always visible.
@@ -267,8 +281,8 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// Noctalia shell: bar, launcher, notifications, lock screen, wallpaper.
-spawn-at-startup "noctalia"
+// The desktop shell (bar, notifications, wallpaper, ...) is started by systemd,
+// see modules/home/wayle.nix.
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -349,38 +363,53 @@ window-rule {
     geometry-corner-radius 12
 }
 
-// Floating Noctalia settings window.
+// Floating Wayle settings window.
 window-rule {
-    match app-id="dev.noctalia.Noctalia"
+    match app-id="com.wayle.settings"
     open-floating true
     default-column-width { fixed 1080; }
     default-window-height { fixed 920; }
 }
 
-// Blurred, tinted copy of the wallpaper in the overview backdrop.
+// Draw the wallpaper once, behind all workspaces, so that it also fills the overview.
+// The workspaces themselves are transparent, see background-color in the layout section.
 layer-rule {
-    match namespace="^noctalia-backdrop"
+    match namespace="^awww-daemon$"
     place-within-backdrop true
 }
 
-// Blur behind Noctalia surfaces, sampling the windows behind them rather than the wallpaper.
+// Only visible while there is no wallpaper
+overview {
+    backdrop-color "#111111"
+}
+
+// Fuzzel. The corner radius has to match the one in modules/home/wayle.nix.
 layer-rule {
-    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    match namespace="^launcher$"
+    geometry-corner-radius 14
     background-effect {
+        blur true
+        // Blur the windows below, not just the wallpaper
         xray false
+    }
+    shadow {
+        on
+        softness 40
+        spread 4
+        offset x=0 y=10
+        color "#00000080"
     }
 }
 
-layer-rule {
-    match namespace="noctalia-window-switcher"
-    background-effect {
-        blur true
-        xray false
+recent-windows {
+    highlight {
+        active-color "#82aaff"
+        urgent-color "#ff757f"
     }
 }
 
 debug {
-    // Allows notification actions and window activation from Noctalia.
+    // Allows notification actions and window activation from Wayle.
     honor-xdg-activation-with-invalid-serial
 }
 
@@ -401,13 +430,12 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+Space hotkey-overlay-title="Run an Application" { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+D hotkey-overlay-title=null { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+S hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+Shift+Comma hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
-    Mod+Shift+V hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle clipboard"; }
-    Mod+Shift+Escape hotkey-overlay-title="Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
+    Mod+Space hotkey-overlay-title="Run an Application" { spawn "fuzzel"; }
+    Mod+D hotkey-overlay-title=null { spawn "fuzzel"; }
+    Mod+Shift+Comma hotkey-overlay-title="Wayle Settings" { spawn "wayle" "panel" "settings"; }
+    Mod+Shift+V hotkey-overlay-title="Clipboard History" { spawn "clipboard-history"; }
+    Mod+Shift+Escape hotkey-overlay-title="Session Menu" { spawn "session-menu"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "swaylock" "-f"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -418,22 +446,17 @@ binds {
     // The allow-when-locked=true property makes them work even when the session is locked.
     // Using spawn-sh allows to pass multiple arguments together with the command.
     // "-l 1.0" limits the volume to 100%.
-    // Routed through Noctalia so it shows its on-screen display.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+    // Wayle shows its on-screen display when the volume changes.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wayle" "audio" "output-volume" "+5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wayle" "audio" "output-volume" "-5"; }
+    XF86AudioMute        allow-when-locked=true { spawn "wayle" "audio" "output-mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "wayle" "audio" "input-mute"; }
 
-    // Media keys, also through Noctalia.
+    // Media keys, also through Wayle.
     // This will work with any MPRIS-enabled media player.
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
-    XF86AudioStop        allow-when-locked=true { spawn-sh "noctalia msg media stop"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "noctalia msg media next"; }
-
-    // Brightness keys, also through Noctalia.
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+    XF86AudioPlay        allow-when-locked=true { spawn "wayle" "media" "play-pause"; }
+    XF86AudioPrev        allow-when-locked=true { spawn "wayle" "media" "previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn "wayle" "media" "next"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
@@ -672,7 +695,3 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
-
-// Colors generated by Noctalia's niri template (focus ring, borders, ...).
-// The file is created empty on activation and rewritten by Noctalia when the theme changes.
-include "noctalia.kdl"

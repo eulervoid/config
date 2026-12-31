@@ -1,0 +1,20 @@
+// Custom Wayle styles. Anything here overrides the built-in styling.
+// Use @import "name" to bring in _name.scss from this folder.
+
+// Fully rounded switches, everything else keeps the rounding from the settings
+switch,
+switch slider {
+    border-radius: 999px;
+}
+
+// Smaller filled background behind the workspace numbers.
+// A larger vertical margin makes it shorter, a smaller content margin narrower.
+.workspaces .workspace {
+    min-width: 0;
+    min-height: 0;
+    margin: 4px 1px;
+}
+
+.workspaces .workspace-content {
+    margin: 0 6px;
+}
