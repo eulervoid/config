@@ -29,7 +29,6 @@ in
             left = [ "niri-workspaces" ];
             center = [ "clock" ];
             right = [
-              "media"
               "systray"
               "volume"
               "network"

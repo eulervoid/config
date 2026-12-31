@@ -28,3 +28,8 @@ switch slider {
         color: var(--palette-red);
     }
 }
+
+// Show the username in the dashboard as it is, not capitalized
+.dashboard-dropdown .user-name {
+    text-transform: none;
+}
